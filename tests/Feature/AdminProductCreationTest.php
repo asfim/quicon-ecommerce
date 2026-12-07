@@ -145,6 +145,66 @@ test('variant product without main image uses uploaded variant image on storefro
         ->assertSee('View Size Chart');
 });
 
+test('variant product edit page keeps main and gallery images outside the sections hidden for variants', function () {
+    $product = Product::create([
+        'name' => 'Variant Slingback',
+        'slug' => 'variant-slingback',
+        'sku' => 'VSB-1',
+        'category_id' => $this->category->id,
+        'brand_id' => $this->brand->id,
+        'price' => 2190,
+        'stock' => 20,
+        'is_active' => true,
+        'image' => 'products/slingback-main.jpg',
+        'images' => ['products/gallery/slingback-side.jpg'],
+        'variants' => [
+            ['combo' => ['Color' => 'Maroon', 'Size' => '36'], 'sku' => 'VSB-MAR-36', 'price' => 2190, 'stock' => 20, 'active' => true, 'image' => null],
+        ],
+    ]);
+
+    $content = $this->actingAs($this->admin, 'admin')
+        ->get(route('admin.products.edit', $product))
+        ->assertSuccessful()
+        ->assertSee('id="typeVariant" value="variant" checked', false)
+        ->assertSee('storage/products/slingback-main.jpg', false)
+        ->assertSee('storage/products/gallery/slingback-side.jpg', false)
+        ->getContent();
+
+    // toggleProductType() hides every .general-inputs-section for variant products,
+    // so the image blocks must live in their own always-visible section.
+    expect($content)
+        ->toMatch('/<div class="row product-media-section">\s*<div class="col-md-6 mb-3">\s*<label class="form-label">Main Image<\/label>/')
+        ->toContain('<div class="mb-3 card p-3 product-media-section simple-only-media">');
+
+    $this->actingAs($this->admin, 'admin')
+        ->get(route('admin.products.create'))
+        ->assertSuccessful()
+        ->assertSee('<div class="row product-media-section">', false);
+});
+
+test('variant products only offer the main image: gallery fields are marked simple-only', function (string $page) {
+    $product = Product::create([
+        'name' => 'Gallery Check Pump',
+        'slug' => 'gallery-check-pump',
+        'sku' => 'GCP-1',
+        'category_id' => $this->category->id,
+        'brand_id' => $this->brand->id,
+        'price' => 1500,
+        'stock' => 5,
+        'is_active' => true,
+    ]);
+
+    $url = $page === 'create' ? route('admin.products.create') : route('admin.products.edit', $product);
+
+    $content = $this->actingAs($this->admin, 'admin')->get($url)->assertSuccessful()->getContent();
+
+    expect($content)
+        ->toMatch('/<div class="col-md-6 mb-3 simple-only-media">\s*<label class="form-label">Gallery Images/')
+        ->toContain('variant-only-hint')
+        ->toContain('function toggleVariantMedia(isVariant)')
+        ->toContain('toggleVariantMedia(isVariant);');
+})->with(['create', 'edit']);
+
 test('admin can save dynamic size chart on product and render it on product details', function () {
     $this->actingAs($this->admin, 'admin')
         ->post(route('admin.products.store'), [

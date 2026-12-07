@@ -137,7 +137,6 @@ class HomeController extends Controller
             ->withAvg('reviews', 'rating')
             ->withCount('reviews')
             ->latest()
-            ->take(12)
             ->get();
         $discountedProducts = Product::frontendActive()
             ->where(function ($q) {

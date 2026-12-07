@@ -2149,6 +2149,449 @@
         });
     }
 
+    // ------------------------------------------
+    // Home "Most Loved Pairs" shoe shelf slider
+    // Arrows, gentle auto-play (pauses on hover/touch), loops back to start, re-syncs after tab filters.
+    // ------------------------------------------
+    function initMostLovedShelf() {
+        const shelf = document.querySelector('[data-mlp-shelf]');
+        if (!shelf) {
+            return;
+        }
+
+        const track = shelf.querySelector('[data-mlp-track]');
+        const prevBtn = shelf.querySelector('[data-mlp-prev]');
+        const nextBtn = shelf.querySelector('[data-mlp-next]');
+        let autoTimer = null;
+        let paused = false;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        const step = () => {
+            const item = track.querySelector('.mlp-item:not(.hidden)');
+            const cs = getComputedStyle(track);
+            const gap = parseFloat(cs.columnGap) || 0;
+            const itemWidth = item ? item.getBoundingClientRect().width + gap : 240;
+            // Visible width excludes the side padding; the last visible item needs no trailing gap
+            const usable = track.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) + gap;
+            return Math.max(itemWidth, Math.floor(usable / itemWidth) * itemWidth);
+        };
+
+        const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+
+        const updateArrows = () => {
+            const scrollable = track.scrollWidth > track.clientWidth + 4;
+            prevBtn.disabled = !scrollable;
+            nextBtn.disabled = !scrollable;
+        };
+
+        const goNext = () => {
+            if (atEnd()) {
+                track.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                track.scrollBy({ left: step(), behavior: 'smooth' });
+            }
+        };
+
+        const goPrev = () => {
+            if (track.scrollLeft <= 4) {
+                track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+            } else {
+                track.scrollBy({ left: -step(), behavior: 'smooth' });
+            }
+        };
+
+        const startAuto = () => {
+            clearInterval(autoTimer);
+            autoTimer = setInterval(() => {
+                if (!paused && !reduceMotion.matches && !document.hidden && track.scrollWidth > track.clientWidth + 4) {
+                    goNext();
+                }
+            }, 3800);
+        };
+
+        prevBtn.addEventListener('click', () => { goPrev(); startAuto(); });
+        nextBtn.addEventListener('click', () => { goNext(); startAuto(); });
+        track.addEventListener('scroll', updateArrows, { passive: true });
+        window.addEventListener('resize', updateArrows);
+
+        shelf.addEventListener('mouseenter', () => { paused = true; });
+        shelf.addEventListener('mouseleave', () => { paused = shelf.contains(document.activeElement); });
+        shelf.addEventListener('focusin', () => { paused = true; });
+        shelf.addEventListener('focusout', (event) => {
+            if (!shelf.contains(event.relatedTarget)) {
+                paused = false;
+            }
+        });
+        shelf.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+        shelf.addEventListener('touchend', () => { setTimeout(() => { paused = false; }, 4000); }, { passive: true });
+
+        document.querySelectorAll('[data-home-tab]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                track.scrollTo({ left: 0, behavior: 'auto' });
+                requestAnimationFrame(updateArrows);
+            });
+        });
+
+        updateArrows();
+        startAuto();
+
+        shelf.classList.add('mlp-js');
+        initShoeCutouts(shelf);
+    }
+
+    // ------------------------------------------
+    // Shoe cut-outs: remove a plain studio background from product photos in the browser,
+    // then crop tight to the shoe so it rests on its display box. Busy backgrounds,
+    // cross-origin images and any failure fall back to the original photo (.is-raw).
+    // ------------------------------------------
+    const CUTOUT_MAX_SIDE = 640;
+    const CUTOUT_TIMEOUT_MS = 8000;
+
+    function isSameOriginUrl(url) {
+        try {
+            const parsed = new URL(url, window.location.href);
+            return parsed.protocol === 'data:' || parsed.protocol === 'blob:' || parsed.origin === window.location.origin;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function channelMedian(values) {
+        const sorted = Array.from(values).sort((a, b) => a - b);
+        return sorted[Math.floor(sorted.length / 2)] || 0;
+    }
+
+    /**
+     * Returns a canvas holding the cut-out shoe (transparent background, cropped to the shoe),
+     * or null when the photo background is not plain enough to remove safely.
+     */
+    function cutoutShoe(img) {
+        const naturalW = img.naturalWidth;
+        const naturalH = img.naturalHeight;
+        if (!naturalW || !naturalH) {
+            return null;
+        }
+
+        const scale = Math.min(1, CUTOUT_MAX_SIDE / Math.max(naturalW, naturalH));
+        const w = Math.max(1, Math.round(naturalW * scale));
+        const h = Math.max(1, Math.round(naturalH * scale));
+        if (w < 8 || h < 8) {
+            return null;
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) {
+            return null;
+        }
+        ctx.drawImage(img, 0, 0, w, h);
+
+        let imageData;
+        try {
+            imageData = ctx.getImageData(0, 0, w, h);
+        } catch (e) {
+            return null; // tainted canvas
+        }
+        const data = imageData.data;
+        const total = w * h;
+
+        // Border pixel indexes (each pixel once)
+        const borderIdx = [];
+        for (let x = 0; x < w; x++) {
+            borderIdx.push(x, (h - 1) * w + x);
+        }
+        for (let y = 1; y < h - 1; y++) {
+            borderIdx.push(y * w, y * w + (w - 1));
+        }
+
+        // Already transparent around the edges (e.g. PNG cut-out): just crop it
+        let transparentBorder = 0;
+        for (const p of borderIdx) {
+            if (data[p * 4 + 3] < 16) {
+                transparentBorder++;
+            }
+        }
+        const alreadyCutout = transparentBorder / borderIdx.length > 0.5;
+
+        if (!alreadyCutout) {
+            // Background colour = per-channel median of the border
+            const rs = new Uint8Array(borderIdx.length);
+            const gs = new Uint8Array(borderIdx.length);
+            const bs = new Uint8Array(borderIdx.length);
+            borderIdx.forEach((p, i) => {
+                rs[i] = data[p * 4];
+                gs[i] = data[p * 4 + 1];
+                bs[i] = data[p * 4 + 2];
+            });
+            const bgR = channelMedian(rs);
+            const bgG = channelMedian(gs);
+            const bgB = channelMedian(bs);
+
+            const distSq = (p) => {
+                const o = p * 4;
+                const dr = data[o] - bgR;
+                const dg = data[o + 1] - bgG;
+                const db = data[o + 2] - bgB;
+                return dr * dr + dg * dg + db * db;
+            };
+
+            // Plain background check: most of the border must match the background colour
+            let matching = 0;
+            let spreadSum = 0;
+            for (const p of borderIdx) {
+                const d = Math.sqrt(distSq(p));
+                if (d < 30) {
+                    matching++;
+                    spreadSum += d;
+                }
+            }
+            if (matching / borderIdx.length < 0.6) {
+                return null; // busy / textured background
+            }
+
+            const spread = matching ? spreadSum / matching : 0;
+            // Tight tolerance on uniform backgrounds so near-white shoe parts (soles, white leather) survive
+            const tol = Math.min(48, Math.max(14, spread * 3 + 12));
+            const tolSq = tol * tol;
+            // Never step across a sharp local edge, even if the next pixel is close to the background colour
+            const stepSq = 20 * 20;
+            const pixelStepSq = (a, b) => {
+                const oa = a * 4;
+                const ob = b * 4;
+                const dr = data[oa] - data[ob];
+                const dg = data[oa + 1] - data[ob + 1];
+                const db = data[oa + 2] - data[ob + 2];
+                return dr * dr + dg * dg + db * db;
+            };
+
+            // Flood fill the background from the border
+            const isBg = new Uint8Array(total);
+            const queue = new Int32Array(total);
+            let head = 0;
+            let tail = 0;
+            for (const p of borderIdx) {
+                if (!isBg[p] && distSq(p) < tolSq) {
+                    isBg[p] = 1;
+                    queue[tail++] = p;
+                }
+            }
+            while (head < tail) {
+                const p = queue[head++];
+                const x = p % w;
+                const neighbours = [
+                    x > 0 ? p - 1 : -1,
+                    x < w - 1 ? p + 1 : -1,
+                    p >= w ? p - w : -1,
+                    p < total - w ? p + w : -1,
+                ];
+                for (const n of neighbours) {
+                    if (n >= 0 && !isBg[n] && distSq(n) < tolSq && pixelStepSq(p, n) < stepSq) {
+                        isBg[n] = 1;
+                        queue[tail++] = n;
+                    }
+                }
+            }
+
+            // Enclosed background pockets (e.g. under the arch, between sole and heel) are not
+            // reachable from the border. Clear sizeable pockets that closely match the background
+            // colour; small specks are left alone so light shoe details are not punched out.
+            const pocketTolSq = (tol * 0.8) * (tol * 0.8);
+            const minPocket = Math.max(24, Math.round(total * 0.0015));
+            const pocketMark = new Uint8Array(total);
+            const pocket = new Int32Array(total);
+            for (let start = 0; start < total; start++) {
+                if (isBg[start] || pocketMark[start] || distSq(start) >= pocketTolSq) {
+                    continue;
+                }
+                let pHead = 0;
+                let pTail = 0;
+                pocketMark[start] = 1;
+                pocket[pTail++] = start;
+                while (pHead < pTail) {
+                    const p = pocket[pHead++];
+                    const x = p % w;
+                    const neighbours = [
+                        x > 0 ? p - 1 : -1,
+                        x < w - 1 ? p + 1 : -1,
+                        p >= w ? p - w : -1,
+                        p < total - w ? p + w : -1,
+                    ];
+                    for (const n of neighbours) {
+                        if (n >= 0 && !isBg[n] && !pocketMark[n] && distSq(n) < pocketTolSq && pixelStepSq(p, n) < stepSq) {
+                            pocketMark[n] = 1;
+                            pocket[pTail++] = n;
+                        }
+                    }
+                }
+                if (pTail >= minPocket) {
+                    for (let i = 0; i < pTail; i++) {
+                        isBg[pocket[i]] = 1;
+                    }
+                }
+            }
+
+            // Apply alpha: background transparent. Boundary pixels sit just ABOVE the tolerance,
+            // so fade them over a band above it and remove the background colour they were
+            // blended with (un-premultiply) so no light halo of the old backdrop remains.
+            const band = tol * 1.5;
+            for (let p = 0; p < total; p++) {
+                const o = p * 4;
+                if (isBg[p]) {
+                    data[o + 3] = 0;
+                    continue;
+                }
+                const x = p % w;
+                const touchesBg = (x > 0 && isBg[p - 1]) || (x < w - 1 && isBg[p + 1])
+                    || (p >= w && isBg[p - w]) || (p < total - w && isBg[p + w]);
+                if (!touchesBg) {
+                    continue;
+                }
+                const d = Math.sqrt(distSq(p));
+                const a = Math.max(0.15, Math.min(1, (d - tol) / band));
+                if (a < 1) {
+                    data[o] = Math.max(0, Math.min(255, Math.round((data[o] - bgR * (1 - a)) / a)));
+                    data[o + 1] = Math.max(0, Math.min(255, Math.round((data[o + 1] - bgG * (1 - a)) / a)));
+                    data[o + 2] = Math.max(0, Math.min(255, Math.round((data[o + 2] - bgB * (1 - a)) / a)));
+                }
+                data[o + 3] = Math.round(data[o + 3] * a);
+            }
+            // A clean product shot does not run off the frame. If what is left still touches the
+            // photo edges (a hand holding the shoe, an arm, a table), the cut-out would carry that
+            // object along, so show the original photo instead.
+            let opaqueBorder = 0;
+            for (const p of borderIdx) {
+                if (data[p * 4 + 3] > 24) {
+                    opaqueBorder++;
+                }
+            }
+            if (opaqueBorder / borderIdx.length > 0.03) {
+                return null;
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+        }
+
+        // Crop tight to the visible shoe
+        let minX = w;
+        let minY = h;
+        let maxX = -1;
+        let maxY = -1;
+        for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+                if (data[(y * w + x) * 4 + 3] > 24) {
+                    if (x < minX) { minX = x; }
+                    if (x > maxX) { maxX = x; }
+                    if (y < minY) { minY = y; }
+                    if (y > maxY) { maxY = y; }
+                }
+            }
+        }
+        if (maxX < 0) {
+            return null;
+        }
+        const cropW = maxX - minX + 1;
+        const cropH = maxY - minY + 1;
+        const coverage = (cropW * cropH) / total;
+        if (coverage < 0.03 || (!alreadyCutout && coverage > 0.985)) {
+            return null; // nothing found, or nothing was removed
+        }
+
+        // Solidity guard: if the fill ate through the shoe (e.g. a white sneaker on white),
+        // only fragments remain; show the original photo instead of a hollow shoe.
+        if (!alreadyCutout) {
+            let opaque = 0;
+            for (let y = minY; y <= maxY; y++) {
+                for (let x = minX; x <= maxX; x++) {
+                    if (data[(y * w + x) * 4 + 3] > 24) {
+                        opaque++;
+                    }
+                }
+            }
+            if (opaque / (cropW * cropH) < 0.18) {
+                return null;
+            }
+        }
+
+        const out = document.createElement('canvas');
+        out.width = cropW;
+        out.height = cropH;
+        out.getContext('2d').drawImage(canvas, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
+        return out;
+    }
+
+    function initShoeCutouts(root) {
+        const runWhenIdle = window.requestIdleCallback
+            ? (fn) => window.requestIdleCallback(fn, { timeout: 1200 })
+            : (fn) => setTimeout(fn, 30);
+
+        root.querySelectorAll('img[data-mlp-cutout]').forEach((img) => {
+            let settled = false;
+            const finish = (ok) => {
+                if (settled) {
+                    return;
+                }
+                settled = true;
+                img.classList.add(ok ? 'is-cutout' : 'is-raw');
+            };
+
+            const process = () => {
+                if (settled || img.dataset.mlpState) {
+                    return;
+                }
+                img.dataset.mlpState = 'working';
+
+                // Never leave a loaded shoe invisible (timer starts once the photo has loaded,
+                // so lazily-loaded shoes further along the shelf are not given up on early)
+                setTimeout(() => finish(false), CUTOUT_TIMEOUT_MS);
+
+                if (!isSameOriginUrl(img.currentSrc || img.src)) {
+                    finish(false);
+                    return;
+                }
+
+                runWhenIdle(() => {
+                    let cut = null;
+                    try {
+                        cut = cutoutShoe(img);
+                    } catch (e) {
+                        cut = null;
+                    }
+                    if (!cut) {
+                        finish(false);
+                        return;
+                    }
+                    cut.toBlob((blob) => {
+                        if (!blob || settled) {
+                            finish(false);
+                            return;
+                        }
+                        const url = URL.createObjectURL(blob);
+                        img.removeAttribute('srcset');
+                        img.addEventListener('load', () => finish(true), { once: true });
+                        img.addEventListener('error', () => {
+                            URL.revokeObjectURL(url);
+                            finish(false);
+                        }, { once: true });
+                        img.src = url;
+                    }, 'image/png');
+                });
+            };
+
+            if (img.complete) {
+                if (img.naturalWidth) {
+                    process();
+                } else {
+                    finish(false); // already failed before this ran: show it raw, never invisible
+                }
+            } else {
+                img.addEventListener('load', process, { once: true });
+                img.addEventListener('error', () => finish(false), { once: true });
+            }
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         captureUtmParams();
         updateCartBadges();
@@ -2156,6 +2599,7 @@
         initNavbar();
         initMiniCartDropdown();
         initHomePage();
+        initMostLovedShelf();
         initCatalogFilters();
         initProductDetails();
         initCartPage();

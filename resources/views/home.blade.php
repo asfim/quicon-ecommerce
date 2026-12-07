@@ -395,15 +395,34 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-10 md:gap-x-6 md:gap-y-16">
-            @forelse($bestSellingProducts as $product)
-                @include('frontend.partials.product_card', ['product' => $product, 'cardStyle' => 'home'])
-            @empty
-                <div class="col-span-full py-12 text-center text-stone-500 text-sm">
-                    No footwear available yet.
+        @if($bestSellingProducts->isNotEmpty())
+            <div class="mlp-shelf" data-mlp-shelf>
+                <button type="button" class="mlp-arrow mlp-arrow-prev" data-mlp-prev aria-label="Previous pairs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <div class="mlp-viewport" data-mlp-track>
+                    @php
+                        $shelfBranding = \App\Models\HomepageSetting::branding();
+                    @endphp
+                    @foreach($bestSellingProducts as $product)
+                        @include('frontend.partials.shelf_product', [
+                            'product' => $product,
+                            'boxLogoUrl' => $shelfBranding['has_custom_logo'] ? $shelfBranding['logo_url'] : null,
+                            'boxBrandName' => $shelfBranding['site_name'],
+                        ])
+                    @endforeach
                 </div>
-            @endforelse
-        </div>
+
+                <button type="button" class="mlp-arrow mlp-arrow-next" data-mlp-next aria-label="Next pairs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        @else
+            <div class="py-12 text-center text-stone-500 text-sm">
+                No footwear available yet.
+            </div>
+        @endif
 
         <div class="text-center mt-12">
             <a href="{{ route('shop') }}" class="qb-view-all-link">

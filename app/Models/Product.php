@@ -12,7 +12,7 @@ class Product extends Model
     protected $fillable = [
         'name', 'category_id', 'sub_category_id', 'brand_id', 'buy_price', 'price',
         'discount_type', 'discount_value', 'discount_start_date', 'discount_expiry_date',
-        'stock', 'sales_count', 'slug', 'sku', 'variants', 'image', 'images', 'video_path', 'youtube_url',
+        'stock', 'sales_count', 'slug', 'sku', 'variants', 'image', 'cutout_image', 'images', 'video_path', 'youtube_url',
         'is_active', 'is_featured', 'is_new_arrival', 'is_free_shipping',
         'short_description', 'description', 'specifications', 'size_chart',
     ];
@@ -378,6 +378,15 @@ class Product extends Model
     public function getHasVideoAttribute(): bool
     {
         return $this->video_url !== null || $this->youtube_embed_url !== null;
+    }
+
+    /**
+     * Transparent PNG of the main image with the background removed (made in the admin with AI),
+     * used to stand the shoe on its display box on the homepage.
+     */
+    public function getCutoutImageUrlAttribute(): ?string
+    {
+        return ! empty($this->cutout_image) ? $this->resolveImageUrl($this->cutout_image) : null;
     }
 
     private function resolveImageUrl(string $path): string

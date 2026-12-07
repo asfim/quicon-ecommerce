@@ -159,7 +159,7 @@
       </div>
     </div>
 
-    <div class="row general-inputs-section">
+    <div class="row product-media-section">
       <div class="col-md-6 mb-3">
         <label class="form-label">Main Image</label>
         <input type="file" name="image" id="mainImageInput" class="form-control" accept="image/*" style="border-color: #a1a1a1 !important;">
@@ -170,9 +170,11 @@
             <button type="button" class="btn btn-sm btn-danger position-absolute top-0 end-0 rounded-circle" style="transform: translate(30%, -30%); padding: 0.1rem 0.3rem; z-index: 10;" onclick="removeMainImage()" title="Remove Image"><i class="bi bi-x"></i></button>
           @endif
         </div>
+        <small class="form-text d-block mt-1 text-success variant-only-hint" style="display:none !important;"><i class="bi bi-magic me-1"></i>Shown on the homepage with its background removed, standing on a display box. Use a side-view shoe photo on a plain white background (or a transparent PNG), without hands.</small>
         <input type="hidden" name="remove_main_image" id="removeMainImageInput" value="0">
+        @include('backend.products.partials.cutout_tool', ['product' => $product])
       </div>
-      <div class="col-md-6 mb-3">
+      <div class="col-md-6 mb-3 simple-only-media">
         <label class="form-label">Gallery Images <small class="text-muted">(multiple)</small></label>
         <input type="file" name="images[]" id="galleryImagesInput" class="form-control" multiple accept="image/*" style="border-color: #a1a1a1 !important;">
         <div id="galleryImagesPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
@@ -180,7 +182,7 @@
     </div>
 
     @if(!empty($product->images))
-      <div class="mb-3 card p-3 general-inputs-section">
+      <div class="mb-3 card p-3 product-media-section simple-only-media">
         <label class="form-label fw-semibold d-block text-dark">Current Gallery Images <small class="text-muted">(Click 'X' to delete image on save)</small></label>
         <div class="d-flex flex-wrap gap-3">
           @foreach($product->images as $img)
@@ -728,9 +730,27 @@
   const variantTableSection = document.getElementById('variantBuilderSection');
   const variantCountBadge = document.getElementById('variantCountBadge');
 
+  // Variant products use only the Main Image (shown cut-out on the homepage display box):
+  // hide the gallery fields and drop any gallery files picked before switching.
+  function toggleVariantMedia(isVariant) {
+    document.querySelectorAll('.simple-only-media').forEach(el => {
+      el.style.setProperty('display', isVariant ? 'none' : '', isVariant ? 'important' : '');
+    });
+    document.querySelectorAll('.variant-only-hint').forEach(el => {
+      el.style.setProperty('display', isVariant ? 'block' : 'none', 'important');
+    });
+    if (isVariant) {
+      const galleryInput = document.getElementById('galleryImagesInput');
+      const galleryPreview = document.getElementById('galleryImagesPreview');
+      if (galleryInput) galleryInput.value = '';
+      if (galleryPreview) galleryPreview.innerHTML = '';
+    }
+  }
+
   function toggleProductType() {
     const isVariant = document.getElementById('typeVariant') && document.getElementById('typeVariant').checked;
-    
+    toggleVariantMedia(isVariant);
+
     if (isVariant) {
       generalSections.forEach(sec => {
         if (!sec.classList.contains('gallery-img-box')) {
@@ -748,9 +768,6 @@
       generalSections.forEach(sec => {
         if (sec.id !== 'discountDatesRow') sec.style.display = 'flex';
       });
-      // Fix for gallery block display
-      const galleryBlock = document.querySelector('.card.p-3.general-inputs-section');
-      if(galleryBlock) galleryBlock.style.display = 'block';
 
       if (variantBuilderWrapper) variantBuilderWrapper.style.display = 'none';
       

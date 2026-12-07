@@ -106,6 +106,7 @@ class ProductController extends Controller implements HasMiddleware
             'stock' => 'required|integer|min:0',
             'sales_count' => 'nullable|integer|min:0',
             'image' => 'nullable|image|max:10240',
+            'cutout_image' => 'nullable|file|mimes:png|max:10240',
             'images' => 'nullable|array',
             'images.*' => 'image|max:10240',
             'video_file' => 'nullable|file|mimes:mp4,webm,ogg,mov,m4v|max:51200',
@@ -146,8 +147,14 @@ class ProductController extends Controller implements HasMiddleware
         $validated['is_active'] = $request->has('is_active') ? $request->boolean('is_active') : true;
         $validated['is_new_arrival'] = $request->has('is_new_arrival') ? $request->boolean('is_new_arrival') : true;
 
+        unset($validated['cutout_image']);
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('products', 'public');
+
+            // AI cut-out of the main image (made in the browser), shown on the homepage display box
+            if ($request->hasFile('cutout_image')) {
+                $validated['cutout_image'] = $request->file('cutout_image')->store('products/cutouts', 'public');
+            }
         } elseif ($firstVariantImage !== null) {
             $validated['image'] = $firstVariantImage;
         }
@@ -214,6 +221,7 @@ class ProductController extends Controller implements HasMiddleware
             'stock' => 'required|integer|min:0',
             'sales_count' => 'nullable|integer|min:0',
             'image' => 'nullable|image|max:10240',
+            'cutout_image' => 'nullable|file|mimes:png|max:10240',
             'images' => 'nullable|array',
             'images.*' => 'image|max:10240',
             'video_file' => 'nullable|file|mimes:mp4,webm,ogg,mov,m4v|max:51200',
@@ -283,6 +291,8 @@ class ProductController extends Controller implements HasMiddleware
             unset($validated['image']);
         }
 
+        $this->syncCutoutImage($request, $product, $validated);
+
         $images = $product->images ?? [];
         $galleryChanged = false;
 
@@ -335,6 +345,33 @@ class ProductController extends Controller implements HasMiddleware
         ActivityLog::log('product_updated', "Updated product: {$product->name}");
 
         return redirect()->route('admin.products.index')->with('success', 'Product updated successfully.');
+    }
+
+    /**
+     * Keep the AI cut-out (background removed in the admin browser) in step with the main image:
+     * a new main image replaces or clears it, a removed main image drops it, and a freshly
+     * generated cut-out for the unchanged main image replaces the old one.
+     *
+     * @param  array<string, mixed>  $validated
+     */
+    private function syncCutoutImage(Request $request, Product $product, array &$validated): void
+    {
+        unset($validated['cutout_image']);
+
+        $mainImageChanged = array_key_exists('image', $validated);
+        $newCutout = $request->hasFile('cutout_image') && ($request->hasFile('image') || ! $mainImageChanged)
+            ? $request->file('cutout_image')
+            : null;
+
+        if (! $mainImageChanged && $newCutout === null) {
+            return;
+        }
+
+        if ($product->cutout_image && Storage::disk('public')->exists($product->cutout_image)) {
+            Storage::disk('public')->delete($product->cutout_image);
+        }
+
+        $validated['cutout_image'] = $newCutout?->store('products/cutouts', 'public');
     }
 
     public function destroy(Product $product)
