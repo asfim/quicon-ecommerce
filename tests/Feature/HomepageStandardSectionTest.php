@@ -42,7 +42,6 @@ test('saved content, photo and highlights appear on the homepage and blank field
         'eyebrow' => 'Our Promise',
         'title' => 'Made to walk far',
         'title_accent' => '',
-        'chip_value' => '',
         'image' => standardPhoto(),
         'button_text' => 'See offers',
         'button_url' => '/flash-sale',
@@ -63,7 +62,7 @@ test('saved content, photo and highlights appear on the homepage and blank field
         ->assertSee('Fast Delivery')
         ->assertSee('storage/'.$config['image'], false)
         ->assertSee('href="/flash-sale" class="qbs-button"', false)
-        ->assertDontSee('class="qbs-chip', false)
+        ->assertDontSee('qbs-chip', false)
         ->assertDontSee('Dropped because it has no title')
         ->assertDontSee('cloud-soft comfort.');
 });

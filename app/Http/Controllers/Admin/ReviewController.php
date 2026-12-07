@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Review;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 
@@ -13,7 +14,7 @@ class ReviewController extends Controller implements HasMiddleware
     {
         return [
             new Middleware('permission:view-reviews,admin', only: ['index', 'show']),
-            new Middleware('permission:delete-reviews,admin', only: ['destroy']),
+            new Middleware('permission:delete-reviews,admin', only: ['destroy', 'toggleHomepage']),
         ];
     }
 
@@ -22,6 +23,15 @@ class ReviewController extends Controller implements HasMiddleware
         $reviews = Review::with('product')->latest()->paginate(15);
 
         return view('backend.reviews.index', compact('reviews'));
+    }
+
+    public function toggleHomepage(Review $review): RedirectResponse
+    {
+        $review->forceFill(['show_on_homepage' => ! $review->show_on_homepage])->save();
+
+        return back()->with('success', $review->show_on_homepage
+            ? 'Review is now shown on the homepage.'
+            : 'Review removed from the homepage.');
     }
 
     public function destroy(Review $review)

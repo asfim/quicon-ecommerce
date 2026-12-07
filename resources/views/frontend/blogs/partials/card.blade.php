@@ -2,7 +2,8 @@
 <article class="qbj-card">
     <a href="{{ route('blogs.show', $post->slug) }}" class="qbj-card-media" tabindex="-1" aria-hidden="true">
         @if($post->image_url)
-            <img src="{{ $post->image_url }}" alt="" loading="lazy">
+            <img src="{{ $post->image_url }}" alt="" class="qbj-media-backdrop" loading="lazy">
+            <img src="{{ $post->image_url }}" alt="" class="qbj-media-fit" loading="lazy">
         @else
             <span class="qbj-placeholder">Q</span>
         @endif

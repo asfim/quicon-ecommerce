@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="bg-[#FAF9F6] min-h-screen py-12 md:py-16 font-sans">
-    <div class="container mx-auto px-4 md:px-8 max-w-5xl space-y-10">
+    <div class="container mx-auto px-4 md:px-8 max-w-5xl space-y-8">
 
         <div class="bg-white border border-stone-200 p-6 md:p-10 shadow-sm text-center">
             @if($landingPage->tagline)

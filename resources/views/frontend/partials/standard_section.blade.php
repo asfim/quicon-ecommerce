@@ -17,14 +17,6 @@
                 <img src="{{ $standardImage }}" alt="{{ $standardConfig['title'] }}" class="qbs-media-img" loading="lazy">
             </div>
 
-            @if(! empty($standardConfig['chip_value']))
-                <div class="qbs-chip qbs-chip-bottom">
-                    <span class="qbs-chip-value">{{ $standardConfig['chip_value'] }}</span>
-                    @if(! empty($standardConfig['chip_label']))
-                        <span class="qbs-chip-label">{{ $standardConfig['chip_label'] }}</span>
-                    @endif
-                </div>
-            @endif
         </div>
 
         <div class="qbs-content">

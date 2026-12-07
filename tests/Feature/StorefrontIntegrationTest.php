@@ -132,11 +132,13 @@ test('all core QuiconBD storefront pages render successfully', function () {
 
     $this->get(route('flash-sale'))
         ->assertSuccessful()
-        ->assertSee('Flash Sale');
+        ->assertSee('Limited Time Offers')
+        ->assertSee('Flash');
 
     $this->get(route('contact'))
         ->assertSuccessful()
-        ->assertSee('Contact QuiconBD');
+        ->assertSee('Get In Touch')
+        ->assertSee('QuiconBD');
 });
 
 test('live search API returns matching products with effective prices and URLs', function () {

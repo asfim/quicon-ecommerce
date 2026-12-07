@@ -77,6 +77,10 @@
                    class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3 {{ $tab === 'standard_config' ? 'active' : '' }}">
                     <span class="small fw-semibold"><i class="bi bi-award me-2"></i>QuiconBD Standard</span>
                 </a>
+                <a href="{{ route('admin.settings.homepage', ['tab' => 'reviews_config']) }}"
+                   class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3 {{ $tab === 'reviews_config' ? 'active' : '' }}">
+                    <span class="small fw-semibold"><i class="bi bi-chat-heart me-2"></i>Customer Reviews</span>
+                </a>
                 <a href="{{ route('admin.settings.homepage', ['tab' => 'newsletter_config']) }}"
                    class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3 {{ $tab === 'newsletter_config' ? 'active' : '' }}">
                     <span class="small fw-semibold"><i class="bi bi-envelope-heart me-2"></i>Newsletter</span>
@@ -87,7 +91,9 @@
 
     {{-- Right Content --}}
     <div class="col-lg-9">
-        @if($tab === 'newsletter_config')
+        @if($tab === 'reviews_config')
+            @include('backend.settings.partials.reviews_form')
+        @elseif($tab === 'newsletter_config')
             @include('backend.settings.partials.newsletter_form')
         @elseif($tab === 'standard_config')
             @include('backend.settings.partials.standard_form')

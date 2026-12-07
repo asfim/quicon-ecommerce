@@ -52,17 +52,6 @@
             </div>
         </div>
 
-        <div class="row g-3 mb-4">
-            <div class="col-md-6">
-                <label class="form-label">Photo Badge Value</label>
-                <input type="text" name="chip_value" class="form-control" maxlength="12" value="{{ old('chip_value', $standardConfig['chip_value']) }}">
-            </div>
-            <div class="col-md-6">
-                <label class="form-label">Photo Badge Label</label>
-                <input type="text" name="chip_label" class="form-control" maxlength="30" value="{{ old('chip_label', $standardConfig['chip_label']) }}">
-            </div>
-        </div>
-
         <h6 class="fw-bold">Highlights <span class="text-muted fw-normal small">(up to 4; a row without a title is not shown)</span></h6>
         @for($i = 0; $i < 4; $i++)
             @php

@@ -19,7 +19,8 @@
             <article class="qbj-featured">
                 <a href="{{ route('blogs.show', $featured->slug) }}" class="qbj-featured-media" tabindex="-1" aria-hidden="true">
                     @if($featured->image_url)
-                        <img src="{{ $featured->image_url }}" alt="">
+                        <img src="{{ $featured->image_url }}" alt="" class="qbj-media-backdrop">
+                        <img src="{{ $featured->image_url }}" alt="" class="qbj-media-fit">
                     @else
                         <span class="qbj-placeholder">Q</span>
                     @endif

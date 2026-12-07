@@ -4696,46 +4696,9 @@ main .qb-page-surface,
     transform: scale(1.06);
 }
 
-.qbs-chip {
-    position: absolute;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 18px 36px -18px rgba(27, 20, 18, 0.4);
-    color: var(--brand-black);
-    animation: qbs-float 5s ease-in-out infinite;
-}
-
-.qbs-chip-bottom {
-    right: -24px;
-    bottom: 34px;
-    padding: 16px 24px;
-    border-radius: 22px;
-    text-align: center;
-    animation-delay: -2.5s;
-}
-
 @keyframes qbs-float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-9px); }
-}
-
-.qbs-chip-value {
-    display: block;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 34px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--brand-primary);
-}
-
-.qbs-chip-label {
-    display: block;
-    margin-top: 6px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
 }
 
 .qbs-eyebrow {
@@ -4938,11 +4901,6 @@ main .qb-page-surface,
         max-width: 280px;
     }
 
-        .qbs-chip-bottom {
-        right: -12px;
-        padding: 12px 18px;
-    }
-
     .qbs-feature {
         grid-template-columns: 44px minmax(0, 1fr);
         gap: 14px;
@@ -4965,10 +4923,6 @@ main .qb-page-surface,
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .qbs-chip {
-        animation: none;
-    }
-
     .qbs-media-img,
     .qbs-feature,
     .qbs-button {
@@ -4976,29 +4930,72 @@ main .qb-page-surface,
     }
 }
 
-.qb-reviews-section {
-    background: transparent;
+/* ========== Customer Notes: two rows scrolling in opposite directions ========== */
+.qbr-section { padding: 72px 0; overflow: hidden; }
+.qbr-head { text-align: center; padding: 0 20px; margin-bottom: 36px; }
+.qbr-eyebrow { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.26em; text-transform: uppercase; color: var(--brand-primary); }
+.qbr-head h2 { margin: 10px 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(32px, 4.5vw, 50px); font-weight: 700; line-height: 1.1; color: var(--brand-black); }
+.qbr-head p { margin: 0; font-size: 14px; color: #6B5C57; }
+
+.qbr-row {
+    overflow: hidden;
+    padding: 11px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.qbr-track { display: flex; width: max-content; animation: qbrScroll 45s linear infinite; }
+.qbr-row.is-rightward .qbr-track { animation-direction: reverse; }
+.qbr-row:hover .qbr-track, .qbr-row:active .qbr-track { animation-play-state: paused; }
+@keyframes qbrScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.qbr-group { display: flex; gap: 22px; margin: 0; padding: 0 22px 0 0; list-style: none; }
+
+.qbr-card {
+    position: relative;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    width: max(360px, 20vw);
+    padding: 28px 28px 24px;
+    border-radius: 24px;
+    border: 1px solid var(--brand-primary-border);
+    background: linear-gradient(160deg, #ffffff 55%, var(--brand-primary-soft));
+    box-shadow: 0 18px 30px -26px rgba(var(--brand-primary-rgb), 0.6);
+}
+.qbr-quote { position: absolute; top: 8px; right: 22px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 84px; line-height: 1; color: rgba(var(--brand-primary-rgb), 0.18); }
+.qbr-stars { font-size: 15px; letter-spacing: 3px; color: var(--brand-primary); }
+.qbr-text { flex: 1; margin: 14px 0 22px; font-size: 14px; line-height: 1.75; color: #3F3230; overflow-wrap: anywhere; }
+.qbr-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+.qbr-author { display: flex; align-items: center; gap: 12px; }
+.qbr-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background: var(--brand-primary);
+    color: #ffffff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+.qbr-name { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-black); }
+.qbr-badge { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-primary); }
+
+@media (max-width: 640px) {
+    .qbr-section { padding: 48px 0; }
+    .qbr-card { width: 78vw; padding: 22px 20px 20px; }
+    .qbr-group { gap: 14px; padding-right: 14px; }
+    .qbr-track { animation-duration: 36s; }
 }
 
-.qb-review-card {
-    background-color: rgba(255, 255, 255, 0.84);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(203, 29, 78, 0.16);
-    box-shadow: 0 14px 32px -18px rgba(27, 20, 18, 0.12);
-}
-
-.qb-review-quote {
-    color: var(--brand-primary);
-    opacity: 0.25;
-}
-
-.qb-review-stars {
-    color: var(--brand-primary-deep);
-}
-
-.qb-review-badge {
-    color: var(--brand-primary-deep);
+@media (prefers-reduced-motion: reduce) {
+    .qbr-track { animation: none; }
+    .qbr-row { overflow-x: auto; }
+    .qbr-group[aria-hidden="true"] { display: none; }
 }
 
 /* ========== Newsletter ("Private Invitations"): brand crimson card ========== */
@@ -5155,6 +5152,136 @@ main .qb-page-surface,
     color: var(--brand-primary-deep);
 }
 
+/* ==========================================================================
+   Contact Page & Flash Sale Page Utilities
+   ========================================================================== */
+.qb-contact-page {
+    background: transparent;
+    min-height: 100vh;
+    padding-bottom: 88px;
+}
+
+.qb-contact-container,
+.flash-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.qb-contact-container {
+    max-width: 1120px;
+}
+
+.qb-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.qb-contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 34px 26px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(203, 29, 78, 0.14);
+    box-shadow: 0 20px 44px -24px rgba(27, 20, 18, 0.2),
+                0 6px 18px -10px rgba(203, 29, 78, 0.08);
+    backdrop-filter: blur(12px);
+    text-decoration: none !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease,
+                border-color 0.28s ease;
+}
+
+.qb-contact-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(203, 29, 78, 0.42);
+    box-shadow: 0 28px 54px -20px rgba(27, 20, 18, 0.24),
+                0 12px 26px -12px rgba(203, 29, 78, 0.2);
+}
+
+.qb-contact-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: var(--brand-primary-soft);
+    border: 1px solid rgba(203, 29, 78, 0.24);
+    color: var(--brand-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    transition: background-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
+}
+
+.qb-contact-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.qb-contact-card:hover .qb-contact-icon {
+    background: var(--brand-primary);
+    color: var(--brand-on-primary);
+    transform: scale(1.06);
+}
+
+.qb-contact-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+    margin-bottom: 8px;
+}
+
+.qb-contact-value {
+    margin: 0 0 8px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--brand-black);
+    word-break: break-word;
+}
+
+.qb-contact-note {
+    margin: 0;
+    font-size: 13px;
+    color: #5C4E49;
+    line-height: 1.5;
+}
+
+.flash-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1120px) {
+    .flash-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .qb-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 767px) {
+    .flash-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+    .qb-contact-container,
+    .flash-container {
+        padding: 0 16px;
+    }
+}
+
 /* ========== Category card media: fit any size / aspect ratio ========== */
 .cat-media-backdrop {
     position: absolute;
@@ -5173,8 +5300,14 @@ main .qb-page-surface,
 }
 
 .mv-cat-card-media:has(video.cat-media-fit),
-.cat-card:has(video.cat-media-fit) {
-    background: #111;
+.cat-card-media:has(video.cat-media-fit) {
+    background: radial-gradient(circle at center, #26181d 0%, #120b0d 100%);
+}
+
+.mv-cat-card-media:has(video.cat-media-fit) .cat-media-backdrop,
+.cat-card-media:has(video.cat-media-fit) .cat-media-backdrop {
+    opacity: 0.35;
+    filter: blur(28px) brightness(0.48) saturate(1.15);
 }
 
 /* ========== Most Loved Pairs: each shoe on its own display box ========== */
@@ -5649,7 +5782,7 @@ main .qb-page-surface,
     border-radius: 28px;
     box-shadow: 0 34px 60px -44px rgba(var(--brand-primary-rgb), 0.55);
 }
-.qbj-featured-media { display: block; min-height: 380px; position: relative; background: var(--brand-sand); }
+.qbj-featured-media { display: block; min-height: 400px; position: relative; background: var(--brand-sand); }
 .qbj-featured-media img, .qbj-card-media img {
     position: absolute;
     inset: 0;
@@ -5658,7 +5791,22 @@ main .qb-page-surface,
     object-fit: cover;
     transition: transform 0.6s ease;
 }
-.qbj-featured:hover img, .qbj-card:hover img { transform: scale(1.04); }
+.qbj-featured-media img.qbj-media-backdrop,
+.qbj-card-media img.qbj-media-backdrop {
+    inset: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    object-fit: cover;
+    filter: blur(22px) brightness(0.96) saturate(1.08);
+    opacity: 0.72;
+    pointer-events: none;
+}
+.qbj-featured-media img.qbj-media-fit,
+.qbj-card-media img.qbj-media-fit {
+    object-fit: contain;
+    background: transparent;
+}
+.qbj-featured:hover img.qbj-media-fit, .qbj-card:hover img.qbj-media-fit { transform: scale(1.03); }
 .qbj-featured-media, .qbj-card-media { overflow: hidden; }
 .qbj-featured-body { padding: 48px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .qbj-featured-body h2 {
@@ -5734,8 +5882,10 @@ main .qb-page-surface,
 .qbj-cover {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
+    height: auto;
+    max-height: 620px;
+    object-fit: contain;
+    background: var(--brand-sand);
     border-radius: 26px;
     box-shadow: 0 30px 46px -30px rgba(var(--brand-primary-rgb), 0.55);
 }
@@ -5800,3 +5950,73 @@ main .qb-page-surface,
 /* Pasted videos and wide tables stay inside the article on phones. */
 .qbj-prose iframe, .qbj-prose video { max-width: 100%; }
 .qbj-prose table { display: block; max-width: 100%; overflow-x: auto; }
+
+/* ========== Compact hero on phones ========== */
+@media (max-width: 1024px) {
+    .qb-hero-next-card { width: 100px; }
+}
+
+@media (max-width: 640px) {
+    .qb-hero .qb-hero-inner { padding: 24px 14px 30px; }
+    .qb-hero .qb-hero-pill {
+        gap: 7px;
+        max-width: 100%;
+        margin-bottom: 14px;
+        padding: 5px 12px;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+    }
+    .qb-hero .qb-hero-pill-dot { width: 5px; height: 5px; }
+
+    .qb-hero .qb-hero-actions { gap: 8px; margin-bottom: 20px; }
+    .qb-hero .qb-hero-btn-primary,
+    .qb-hero .qb-hero-btn-outline {
+        gap: 6px;
+        padding: 10px 15px;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+    }
+
+    /* Three trust points side by side */
+    .qb-hero .qb-hero-trust {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        gap: 4px;
+        padding: 10px 6px;
+        border-radius: 14px;
+    }
+    .qb-hero .qb-hero-trust-item { flex-direction: column; justify-content: flex-start; gap: 5px; text-align: center; }
+    .qb-hero .qb-hero-trust-icon { width: 28px; height: 28px; border-radius: 9px; }
+    .qb-hero .qb-hero-trust-icon svg { width: 14px; height: 14px; }
+    .qb-hero .qb-hero-trust-top { font-size: 9.5px; letter-spacing: 0.02em; }
+    .qb-hero .qb-hero-trust-sub { font-size: 8.5px; line-height: 1.3; letter-spacing: 0; }
+
+    /* The preview card covered the slide arrows; arrows and numbers are enough on a phone */
+    .qb-hero .qb-hero-next-card { display: none; }
+    .qb-hero .qb-hero-open-showcase { min-height: 380px; }
+    .qb-hero .qb-hero-open-stage { height: 330px; }
+}
+
+/* Phones: the whole announcement line fits, and card prices stay on one line */
+@media (max-width: 640px) {
+    .sh-announce .sh-announce-inner { padding: 8px 8px; }
+    .sh-announce .sh-announce-center {
+        gap: 8px;
+        min-width: 0;
+        font-size: 10px !important;
+        letter-spacing: 0.06em !important;
+    }
+    .sh-announce .sh-announce-center span { font-size: inherit !important; letter-spacing: inherit !important; }
+    .sh-announce .sh-announce-center .sh-announce-sep { flex: none; }
+
+    .qb-card-from { display: block; margin-right: 0; }
+}
+
+/* Phones: keep the product page's fixed buy bar from colliding with other things */
+@media (max-width: 767px) {
+    body:has(#product-details-page) #storefront-toast { bottom: 80px; left: 12px; right: 12px; }
+    body:has(#product-details-page [data-buy-now]) .qb-footer-inner { padding-bottom: 96px; }
+    .sh-cart-items { max-height: min(310px, calc(100dvh - 340px)); }
+    .sh-header:has(#sh-cart-dropdown:not(.hidden)) { z-index: 55; }
+}

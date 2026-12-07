@@ -49,7 +49,7 @@ class BlogPostController extends Controller implements HasMiddleware
             'title' => 'required|string|max:255',
             'summary' => 'required|string',
             'body' => 'required|string',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
             'is_active' => 'boolean',
         ]);
 
@@ -82,7 +82,7 @@ class BlogPostController extends Controller implements HasMiddleware
             'title' => 'required|string|max:255',
             'summary' => 'required|string',
             'body' => 'required|string',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
             'is_active' => 'boolean',
         ]);
 

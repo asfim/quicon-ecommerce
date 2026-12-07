@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\HomepageSetting;
 use App\Models\NewsletterSubscriber;
+use App\Models\Review;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
@@ -106,8 +107,6 @@ class HomepageSettingController extends Controller implements HasMiddleware
             'title_accent' => 'cloud-soft comfort.',
             'lead' => 'Every pair is shaped to look graceful and feel easy, from the first step of the morning to the last dance of the night.',
             'image' => null,
-            'chip_value' => '36–41',
-            'chip_label' => 'EU size range',
             'button_text' => 'Shop the collection',
             'button_url' => '/shop',
             'note' => 'Cash on delivery · Easy size exchange',
@@ -145,8 +144,6 @@ class HomepageSettingController extends Controller implements HasMiddleware
             'lead' => 'nullable|string|max:300',
             'image' => 'nullable|image|max:10240',
             'remove_image' => 'nullable|boolean',
-            'chip_value' => 'nullable|string|max:12',
-            'chip_label' => 'nullable|string|max:30',
             'button_text' => 'nullable|string|max:40',
             'button_url' => ['nullable', 'string', 'max:255', 'regex:~^(/(?![/\\\\])|#|https?://)~i'],
             'note' => 'nullable|string|max:90',
@@ -247,6 +244,51 @@ class HomepageSettingController extends Controller implements HasMiddleware
             ->with('success', 'Newsletter section updated successfully.');
     }
 
+    /**
+     * Default "Customer Notes" section heading.
+     *
+     * @return array<string, mixed>
+     */
+    public static function defaultReviewsConfig(): array
+    {
+        return [
+            'is_enabled' => true,
+            'eyebrow' => 'Loved Across Bangladesh',
+            'title' => 'Customer Notes',
+            'subtitle' => 'Real stories from women who walk with confidence in QuiconBD.',
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function reviewsConfig(): array
+    {
+        $saved = HomepageSetting::get('reviews_config', []);
+
+        return array_merge(self::defaultReviewsConfig(), is_array($saved) ? $saved : []);
+    }
+
+    private function updateReviewsConfig(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'eyebrow' => 'nullable|string|max:60',
+            'title' => 'required|string|max:90',
+            'subtitle' => 'nullable|string|max:200',
+        ]);
+
+        $blank = array_fill_keys(array_keys(self::defaultReviewsConfig()), null);
+
+        HomepageSetting::set('reviews_config', array_merge($blank, $validated, [
+            'is_enabled' => $request->boolean('is_enabled'),
+        ]));
+        ActivityLog::log('homepage_updated', 'Updated the customer reviews homepage section');
+
+        return redirect()
+            ->route('admin.settings.homepage', ['tab' => 'reviews_config'])
+            ->with('success', 'Customer reviews section updated successfully.');
+    }
+
     public function exportSubscribers(): StreamedResponse
     {
         return response()->streamDownload(function (): void {
@@ -287,12 +329,18 @@ class HomepageSettingController extends Controller implements HasMiddleware
 
         return view('backend.settings.homepage', compact('settings', 'heroConfig', 'standardConfig', 'standardIcons') + [
             'newsletterConfig' => self::newsletterConfig(),
+            'reviewsConfig' => self::reviewsConfig(),
+            'homepageReviewCount' => Review::where('show_on_homepage', true)->count(),
             'subscribers' => NewsletterSubscriber::query()->latest('id')->paginate(20)->withQueryString(),
         ]);
     }
 
     public function update(Request $request, string $section): RedirectResponse
     {
+        if ($section === 'reviews_config') {
+            return $this->updateReviewsConfig($request);
+        }
+
         if ($section === 'newsletter_config') {
             return $this->updateNewsletterConfig($request);
         }

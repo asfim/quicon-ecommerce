@@ -60,7 +60,7 @@
             <a href="{{ route('product.details', $product->slug) }}" class="text-[10px] md:text-[11px] font-medium text-stone-800 leading-snug hover:text-rose-600 transition mb-1 line-clamp-2 min-h-[30px]">{{ $product->name }}</a>
             <div class="text-[11px] md:text-xs font-bold text-stone-900 mt-auto">
                 @if($isVariable)
-                    <span class="text-[9px] font-normal text-stone-500 mr-1">Starts from</span>
+                    <span class="qb-card-from text-[9px] font-normal text-stone-500 mr-1">Starts from</span>
                     <span class="{{ $isOnSale ? 'text-rose-600 mr-1' : 'text-stone-900' }}">৳{{ number_format($effectivePrice, 0) }}</span>
                     @if($isOnSale)
                         <span class="text-stone-400 line-through text-[9px] md:text-[10px] font-normal">৳{{ number_format($regularPrice, 0) }}</span>
@@ -140,7 +140,7 @@
             </a>
             <div class="text-xs md:text-sm font-medium text-slate-900 mt-auto">
                 @if($isVariable)
-                    <span class="text-[9px] font-normal text-slate-500 mr-1">Starts from</span>
+                    <span class="qb-card-from text-[9px] font-normal text-slate-500 mr-1">Starts from</span>
                     <span class="{{ $isOnSale ? 'text-amber-700 mr-1' : '' }}">৳{{ number_format($effectivePrice, 0) }}</span>
                     @if($isOnSale)
                         <span class="text-slate-400 line-through text-[10px]">৳{{ number_format($regularPrice, 0) }}</span>

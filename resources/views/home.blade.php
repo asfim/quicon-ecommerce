@@ -437,43 +437,9 @@
     @endif
 
     <!-- 5. CUSTOMER REVIEWS -->
-    <div class="qb-reviews-section py-16 md:py-24">
-        <div class="container mx-auto px-4 max-w-6xl">
-            <div class="text-center mb-14">
-                <span class="text-[11px] font-bold uppercase tracking-[0.24em] qb-section-eyebrow mb-2 block">Loved Across Bangladesh</span>
-                <h2 class="text-3xl md:text-5xl font-serif qb-section-heading mb-3">Customer Notes</h2>
-                <p class="text-sm text-stone-500 tracking-wide">Real stories from women who walk with confidence in QuiconBD.</p>
-            </div>
-
-            @php
-                $displayReviews = [
-                    ['name' => 'Nusrat Jahan', 'rating' => 5, 'comment' => 'The slingback heels look straight out of a luxury boutique and the cushioned insole kept my feet completely pain-free through an entire wedding reception!'],
-                    ['name' => 'Tasnim Rahman', 'rating' => 5, 'comment' => 'Ordered two pairs of everyday flats in size 38. True-to-size fit, super soft lining with zero shoe bite, and delivery inside Dhaka was so quick.'],
-                    ['name' => 'Farzana Karim', 'rating' => 5, 'comment' => 'Elegant finish, rich maroon and coffee shades, and thoughtful packaging. QuiconBD has easily become my favorite women\'s shoe store in Bangladesh.'],
-                ];
-            @endphp
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                @foreach($displayReviews as $rev)
-                    <div class="qb-review-card p-10 rounded-xl relative">
-                        <svg class="w-8 h-8 qb-review-quote absolute top-6 left-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                        <div class="flex qb-review-stars mb-6 mt-6">
-                            @for($s = 0; $s < $rev['rating']; $s++)
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                            @endfor
-                        </div>
-                        <p class="text-stone-700 italic mb-8 text-sm leading-relaxed">"{{ $rev['comment'] }}"</p>
-                        <div class="flex items-center">
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-widest qb-section-heading">{{ $rev['name'] }}</p>
-                                <p class="text-[10px] qb-review-badge uppercase tracking-widest mt-0.5">Verified Buyer</p>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </div>
+    @if($reviewsConfig['is_enabled'])
+        @include('frontend.partials.reviews_section')
+    @endif
 
     <!-- 6. NEWSLETTER (editable in Homepage Settings) -->
     @if($newsletterConfig['is_enabled'])

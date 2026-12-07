@@ -6,25 +6,85 @@
 @php
     $branding = \App\Models\HomepageSetting::branding();
     $siteName = $branding['site_name'];
+    $phone = $companySettings['phone'] ?? '+880 1700-000000';
+    $email = $companySettings['email'] ?? 'support@quiconbd.com';
+    $address = $companySettings['address'] ?? 'Dhaka, Bangladesh';
 @endphp
-<div class="qb-page-surface min-h-screen py-12 md:py-16">
-    <div class="container mx-auto px-4 md:px-8 max-w-4xl">
-        <div class="text-center mb-12">
-            <p class="text-[10px] font-bold uppercase tracking-[0.25em] qb-section-eyebrow mb-2">Get In Touch</p>
-            <h1 class="text-3xl md:text-5xl font-serif text-stone-900">Contact {{ $siteName }}</h1>
+<div class="qb-contact-page font-sans">
+
+    <!-- Airy Editorial Header -->
+    <section class="shop-hero">
+        <div class="shop-hero-glow" aria-hidden="true"></div>
+        <div class="shop-hero-inner">
+            <nav class="shop-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ route('home') }}">Home</a>
+                <span class="shop-breadcrumb-sep">/</span>
+                <span>Contact</span>
+            </nav>
+
+            <div>
+                <span class="mv-cat-eyebrow">
+                    <span class="mv-cat-eyebrow-dot"></span>
+                    Get In Touch
+                </span>
+            </div>
+
+            <h1 class="shop-hero-title">Contact <span>{{ $siteName }}</span></h1>
+            <div class="qb-accent-bar" style="margin:0 auto 16px;"></div>
+            <p class="shop-hero-sub">
+                Have a question about EU 36–41 sizing, nationwide Cash on Delivery, or your order? Our customer care team is always happy to assist.
+            </p>
         </div>
-        <div class="bg-white border border-stone-200 p-8 md:p-10 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-            <div>
-                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400 mb-2">Phone</p>
-                <p class="text-sm font-medium text-stone-900">{{ $companySettings['phone'] ?? '+880 1700-000000' }}</p>
+    </section>
+
+    <div class="qb-contact-container">
+        <!-- 3 Frosted-Porcelain Contact Cards -->
+        <div class="qb-contact-grid">
+            <a href="tel:{{ preg_replace('/[^+\d]/', '', $phone) }}" class="qb-contact-card">
+                <div class="qb-contact-icon" aria-hidden="true">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                </div>
+                <span class="qb-contact-label">Phone &amp; WhatsApp</span>
+                <h2 class="qb-contact-value">{{ $phone }}</h2>
+                <p class="qb-contact-note">Available Sat – Thu · 10:00 AM – 8:00 PM</p>
+            </a>
+
+            <a href="mailto:{{ $email }}" class="qb-contact-card">
+                <div class="qb-contact-icon" aria-hidden="true">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <span class="qb-contact-label">Email Support</span>
+                <h2 class="qb-contact-value">{{ $email }}</h2>
+                <p class="qb-contact-note">Fast response within 24 hours</p>
+            </a>
+
+            <div class="qb-contact-card">
+                <div class="qb-contact-icon" aria-hidden="true">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+                <span class="qb-contact-label">Studio Address</span>
+                <h2 class="qb-contact-value">{{ $address }}</h2>
+                <p class="qb-contact-note">Nationwide Cash On Delivery across Bangladesh</p>
             </div>
+        </div>
+
+        <!-- Customer Care Promise Banner -->
+        <div class="cat-bottom-banner">
             <div>
-                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400 mb-2">Email</p>
-                <p class="text-sm font-medium text-stone-900">{{ $companySettings['email'] ?? 'support@quiconbd.com' }}</p>
+                <span class="cat-bottom-eyebrow">QuiconBD Care</span>
+                <h2 class="cat-bottom-title">Need help finding your perfect EU 36–41 fit?</h2>
+                <p class="cat-bottom-sub">Enjoy easy size exchanges, verified quality checks, and fast doorstep delivery anywhere in Bangladesh.</p>
             </div>
-            <div>
-                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400 mb-2">Address</p>
-                <p class="text-sm font-medium text-stone-900">{{ $companySettings['address'] ?? 'Dhaka, Bangladesh' }}</p>
+            <div class="cat-bottom-actions">
+                <a href="{{ route('shop') }}" class="cat-btn-red">Browse Collection</a>
+                <a href="{{ route('categories.index') }}" class="cat-btn-ghost">Shop By Category</a>
             </div>
         </div>
     </div>

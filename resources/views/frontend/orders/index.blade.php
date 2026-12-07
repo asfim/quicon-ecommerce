@@ -39,7 +39,7 @@
 
         @if($orders->hasPages())
             <div class="mt-6">
-                {{ $orders->links() }}
+                {{ $orders->links('frontend.partials.pager') }}
             </div>
         @endif
     </div>
