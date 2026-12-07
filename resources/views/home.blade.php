@@ -17,7 +17,113 @@
         <div class="qb-hero-backdrop" aria-hidden="true">
             <span class="qb-hero-orb qb-hero-orb-1"></span>
             <span class="qb-hero-orb qb-hero-orb-2"></span>
-            <span class="qb-hero-arch-watermark"></span>
+
+            <!-- Full-Bleed Sculptural 3D Iridescent Liquid-Silk Wave originating seamlessly from Right Edge & Corners -->
+            <svg class="qb-hero-ribbons-back" viewBox="0 0 1440 680" preserveAspectRatio="xMaxYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Upper Cool Opal-Pearl Silk Loop (Top Edge -> Top-Right Corner) -->
+                    <linearGradient id="qbOpalLoop" x1="820" y1="-20" x2="1320" y2="310" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#C6DFE5" stop-opacity="0.92"/>
+                        <stop offset="32%" stop-color="#F2F9FB" stop-opacity="0.98"/>
+                        <stop offset="62%" stop-color="#E8D2E1" stop-opacity="0.92"/>
+                        <stop offset="86%" stop-color="#F7E4EC" stop-opacity="0.9"/>
+                        <stop offset="100%" stop-color="#CB1D4E" stop-opacity="0.34"/>
+                    </linearGradient>
+
+                    <linearGradient id="qbOpalFold" x1="860" y1="0" x2="1190" y2="290" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#7EA1AC" stop-opacity="0.32"/>
+                        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+                        <stop offset="100%" stop-color="#B03A64" stop-opacity="0.3"/>
+                    </linearGradient>
+
+                    <!-- Grand Diagonal Silk Wave sweeping from Top-Right Corner and feathering smoothly toward Bottom-Center -->
+                    <linearGradient id="qbSilkSweepMain" x1="460" y1="670" x2="1470" y2="30" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#E7D8E8" stop-opacity="0"/>
+                        <stop offset="14%" stop-color="#E6D2E6" stop-opacity="0.65"/>
+                        <stop offset="34%" stop-color="#FAF3F7" stop-opacity="0.96"/>
+                        <stop offset="52%" stop-color="#EBB5C8" stop-opacity="0.94"/>
+                        <stop offset="68%" stop-color="#FFFDFE" stop-opacity="0.98"/>
+                        <stop offset="84%" stop-color="#D98BA6" stop-opacity="0.94"/>
+                        <stop offset="94%" stop-color="#CB1D4E" stop-opacity="0.72"/>
+                        <stop offset="100%" stop-color="#F3D2C8" stop-opacity="0.95"/>
+                    </linearGradient>
+
+                    <linearGradient id="qbSilkSweepShadow" x1="520" y1="680" x2="1480" y2="90" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#8B5174" stop-opacity="0"/>
+                        <stop offset="18%" stop-color="#8B5174" stop-opacity="0.22"/>
+                        <stop offset="54%" stop-color="#A82450" stop-opacity="0.26"/>
+                        <stop offset="82%" stop-color="#CB1D4E" stop-opacity="0.36"/>
+                        <stop offset="100%" stop-color="#5A142D" stop-opacity="0.32"/>
+                    </linearGradient>
+
+                    <!-- Lower Wrapping Satin Ribbon entering from Right Edge / Bottom-Right Corner and melting smoothly left -->
+                    <linearGradient id="qbLowerRibbon" x1="440" y1="610" x2="1490" y2="320" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#E5D8EC" stop-opacity="0"/>
+                        <stop offset="16%" stop-color="#E1CFE9" stop-opacity="0.72"/>
+                        <stop offset="34%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                        <stop offset="56%" stop-color="#F2BFD0" stop-opacity="0.94"/>
+                        <stop offset="76%" stop-color="#CB1D4E" stop-opacity="0.76"/>
+                        <stop offset="90%" stop-color="#ECC7BF" stop-opacity="0.95"/>
+                        <stop offset="100%" stop-color="#FDF4F7" stop-opacity="0.92"/>
+                    </linearGradient>
+
+                    <!-- Secondary Corner Ribbon Accent flowing directly out of Bottom-Right Corner -->
+                    <linearGradient id="qbCornerRibbon" x1="940" y1="700" x2="1490" y2="470" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F7DCE6" stop-opacity="0"/>
+                        <stop offset="30%" stop-color="#F5C0D1" stop-opacity="0.82"/>
+                        <stop offset="65%" stop-color="#FFFDFE" stop-opacity="0.96"/>
+                        <stop offset="100%" stop-color="#CB1D4E" stop-opacity="0.62"/>
+                    </linearGradient>
+
+                    <linearGradient id="qbSpecularSheen" x1="520" y1="660" x2="1460" y2="20" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                        <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+                        <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                        <stop offset="76%" stop-color="#FFE6EF" stop-opacity="0.92"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+                    </linearGradient>
+
+                    <linearGradient id="qbLowerSpecular" x1="490" y1="620" x2="1480" y2="330" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                        <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+                        <stop offset="64%" stop-color="#FFEAF0" stop-opacity="0.94"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+                    </linearGradient>
+
+                    <filter id="qbRibbonSoftShadow" x="-10%" y="-15%" width="120%" height="130%">
+                        <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#7A183B" flood-opacity="0.14"/>
+                    </filter>
+
+                    <filter id="qbGlowBlur" x="-15%" y="-15%" width="130%" height="130%">
+                        <feGaussianBlur stdDeviation="4"/>
+                    </filter>
+                </defs>
+
+                <!-- Strand 1: Upper Cool Opal-Pearl Loop descending behind upper heel from Top Edge -->
+                <g class="qb-ribbon-strand qb-ribbon-strand-1" filter="url(#qbRibbonSoftShadow)">
+                    <path d="M902 -48 C918 60, 956 164, 1020 228 C1088 296, 1142 204, 1152 126 C1160 54, 1126 -18, 1106 -52 L1164 -52 C1190 6, 1212 102, 1184 192 C1154 290, 1052 342, 958 268 C890 214, 852 96, 844 -48 Z" fill="url(#qbOpalLoop)"/>
+                    <path d="M878 -44 C892 72, 932 184, 1004 244 C1070 298, 1138 242, 1164 148" stroke="url(#qbOpalFold)" stroke-width="14" stroke-linecap="round" opacity="0.72"/>
+                    <path d="M900 -36 C916 66, 954 166, 1018 224 C1078 276, 1130 224, 1150 136" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.88"/>
+                </g>
+
+                <!-- Strand 2: Grand Full-Bleed Diagonal Liquid-Silk Wave entering from Top-Right Corner -->
+                <g class="qb-ribbon-strand qb-ribbon-strand-2" filter="url(#qbRibbonSoftShadow)">
+                    <path d="M460 690 C586 584, 718 518, 868 450 C1054 366, 1236 226, 1436 -56 L1524 -12 C1324 276, 1138 426, 944 514 C792 582, 666 644, 548 738 Z" fill="url(#qbSilkSweepMain)"/>
+                    <path d="M512 726 C644 624, 774 560, 924 492 C1110 408, 1296 264, 1496 -14 L1528 24 C1326 306, 1140 448, 954 532 C806 600, 684 662, 574 750 Z" fill="url(#qbSilkSweepShadow)"/>
+                    <path d="M500 688 C628 584, 758 520, 906 452 C1090 368, 1272 228, 1468 -44" stroke="url(#qbSpecularSheen)" stroke-width="7.5" stroke-linecap="round" filter="url(#qbGlowBlur)"/>
+                    <path d="M494 684 C622 580, 752 516, 900 448 C1084 364, 1266 224, 1462 -48" stroke="url(#qbSpecularSheen)" stroke-width="2.6" stroke-linecap="round"/>
+                </g>
+
+                <!-- Strand 3: Sweeping Rose-Gold & Berry Satin Wave curling out of Right Side Edge -->
+                <g class="qb-ribbon-strand qb-ribbon-strand-3" filter="url(#qbRibbonSoftShadow)">
+                    <path d="M440 618 C546 534, 664 522, 744 568 C834 620, 962 632, 1126 566 C1268 508, 1384 396, 1512 226 L1536 306 C1404 476, 1278 584, 1122 638 C942 700, 796 686, 696 626 C622 582, 536 594, 460 662 Z" fill="url(#qbLowerRibbon)"/>
+                    <path d="M464 636 C562 560, 668 552, 744 596 C836 650, 966 660, 1128 598 C1272 544, 1392 430, 1518 266" stroke="url(#qbLowerSpecular)" stroke-width="5.5" stroke-linecap="round" opacity="0.86"/>
+                    <path d="M456 620 C556 544, 666 534, 746 580 C838 632, 966 642, 1130 578 C1272 520, 1390 406, 1516 240" stroke="url(#qbLowerSpecular)" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+
+                <!-- Strand 4: Soft Pearl-Berry Satin Fold anchored cleanly into the Bottom-Right Corner -->
+                <path d="M936 720 C1094 676, 1252 612, 1512 456 L1536 564 C1324 662, 1152 714, 984 748 Z" fill="url(#qbCornerRibbon)" opacity="0.82"/>
+            </svg>
         </div>
 
         <div class="qb-hero-side-note" aria-hidden="true">
@@ -96,26 +202,28 @@
                 </div>
             </div>
 
-            <!-- Right Sculptural Boutique Arch Showcase -->
+            <!-- Right Sculptural Floating Iridescent Ribbon Footwear Showcase -->
             <div class="mv-hero-right qb-hero-right">
-                <div class="qb-hero-showcase">
-                    <div class="qb-hero-arch-outline" aria-hidden="true"></div>
+                <div class="qb-hero-showcase qb-hero-open-showcase {{ $heroCount > 1 ? 'has-multi-looks' : '' }}">
+                    <!-- Ambient Pearl, Opal & Berry Studio Halos -->
+                    <div class="qb-hero-halo qb-hero-halo-opal" aria-hidden="true"></div>
+                    <div class="qb-hero-halo qb-hero-halo-berry" aria-hidden="true"></div>
 
-                    <div class="mv-hero-stage qb-hero-stage" id="mv-hero-stage">
-                        <img
-                            src="{{ asset('frontend/images/quicon-hero-stage.jpg') }}"
-                            alt="QuiconBD Luxury Travertine Stage"
-                            class="qb-hero-stage-bg"
-                        >
+                    <!-- Soft Studio Floor Shadow beneath floating heels -->
+                    <div class="qb-hero-ground-shadow" aria-hidden="true"></div>
 
+                    <!-- Floating Product Cutout / Editorial Slide Stage -->
+                    <div class="mv-hero-stage qb-hero-stage qb-hero-open-stage" id="mv-hero-stage">
                         <div class="mv-hero-hoodie-deck qb-hero-deck" id="mv-hero-deck">
                             @foreach($heroSlides as $slideIdx => $slideUrl)
                                 @php
-                                    $isCutoutSlide = str_contains($slideUrl, '-cutout.') || str_contains($slideUrl, '-hero.') || str_contains($slideUrl, '-hero-blend.');
+                                    $cleanSlidePath = strtolower((string) parse_url($slideUrl, PHP_URL_PATH));
+                                    $isCutoutSlide = str_ends_with($cleanSlidePath, '.png') || str_contains($cleanSlidePath, '-cutout.') || str_contains($cleanSlidePath, '-hero.');
                                 @endphp
                                 <div
                                     class="mv-hero-hoodie-layer qb-hero-slide {{ $isCutoutSlide ? 'is-cutout' : 'is-editorial' }} {{ $slideIdx === 0 ? 'is-current' : ($slideIdx === 1 ? 'is-next' : 'is-hidden-right') }}"
                                     data-hero-slide="{{ $slideIdx }}"
+                                    data-hero-src="{{ $slideUrl }}"
                                 >
                                     <img
                                         src="{{ $slideUrl }}"
@@ -125,9 +233,14 @@
                                 </div>
                             @endforeach
                         </div>
-
-                        <div class="qb-hero-arch-sheen" aria-hidden="true"></div>
                     </div>
+
+                    <!-- Delicate Foreground Pearl Diamond Sparkles (Zero Hard Edges) -->
+                    <svg class="qb-hero-ribbons-front" viewBox="0 0 680 680" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path class="qb-hero-sparkle qb-hero-sparkle-1" d="M582 146 L586 160 L600 164 L586 168 L582 182 L578 168 L564 164 L578 160 Z" fill="#FFFFFF"/>
+                        <path class="qb-hero-sparkle qb-hero-sparkle-2" d="M618 534 L621 544 L631 547 L621 550 L618 560 L615 550 L605 547 L615 544 Z" fill="#CB1D4E" fill-opacity="0.52"/>
+                        <path class="qb-hero-sparkle qb-hero-sparkle-3" d="M112 222 L114.5 230 L122.5 232.5 L114.5 235 L112 243 L109.5 235 L101.5 232.5 L109.5 230 Z" fill="#CB1D4E" fill-opacity="0.42"/>
+                    </svg>
 
                     @if(!empty($heroConfig['featured_tag']))
                         <div class="mv-hero-float-featured qb-hero-float-featured">
@@ -147,6 +260,28 @@
                     @endif
 
                     @if($heroCount > 1)
+                        <button
+                            type="button"
+                            class="qb-hero-next-card"
+                            data-hero-next-preview
+                            aria-label="Preview next footwear look"
+                        >
+                            <span class="qb-hero-next-thumb">
+                                <img
+                                    src="{{ $heroSlides[1] }}"
+                                    alt="Up next QuiconBD look"
+                                    data-hero-next-img
+                                >
+                            </span>
+                            <span class="qb-hero-next-meta">
+                                <span class="qb-hero-next-text">
+                                    <span class="qb-hero-next-label">Next Look</span>
+                                    <span class="qb-hero-next-num" data-hero-next-num>02</span>
+                                </span>
+                                <span class="qb-hero-next-arrow" aria-hidden="true">&rarr;</span>
+                            </span>
+                        </button>
+
                         <div class="qb-hero-controls" aria-label="Hero showcase controls">
                             <button type="button" class="qb-hero-nav-btn" data-hero-prev aria-label="Previous look">
                                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">

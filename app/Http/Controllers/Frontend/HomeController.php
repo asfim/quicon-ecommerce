@@ -61,16 +61,22 @@ class HomeController extends Controller
         if (is_array($heroBanners)) {
             foreach ($heroBanners as $bannerPath) {
                 if (is_string($bannerPath) && trim($bannerPath) !== '') {
-                    $heroSlides[] = str_starts_with($bannerPath, 'http://') || str_starts_with($bannerPath, 'https://')
-                        ? $bannerPath
-                        : asset('storage/'.ltrim($bannerPath, '/'));
+                    if (str_starts_with($bannerPath, 'http://') || str_starts_with($bannerPath, 'https://')) {
+                        $heroSlides[] = $bannerPath;
+                    } else {
+                        $cleanPath = ltrim($bannerPath, '/');
+                        $diskFile = storage_path('app/public/'.$cleanPath);
+                        $ver = is_file($diskFile) ? '?v='.filemtime($diskFile) : '';
+                        $heroSlides[] = asset('storage/'.$cleanPath).$ver;
+                    }
                 }
             }
         }
         if ($heroSlides === []) {
+            $defaultCutout = public_path('frontend/images/quicon-hero-ribbon-cutout.png');
+            $ver = is_file($defaultCutout) ? '?v='.filemtime($defaultCutout) : '';
             $heroSlides = [
-                asset('frontend/images/quicon-hero-shoe-1.jpg'),
-                asset('frontend/images/quicon-hero-shoe-2.jpg'),
+                asset('frontend/images/quicon-hero-ribbon-cutout.png').$ver,
             ];
         }
         $bestSellingBanners = HomepageSetting::get('best_selling_banners', []);

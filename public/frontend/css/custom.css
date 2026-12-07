@@ -2790,10 +2790,10 @@ input[type="checkbox"] {
 .qb-hero {
     position: relative;
     width: 100%;
-    background: radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.94) 0%, transparent 45%),
-                radial-gradient(circle at 86% 24%, rgba(203, 29, 78, 0.14) 0%, transparent 48%),
-                radial-gradient(circle at 68% 88%, rgba(203, 29, 78, 0.1) 0%, transparent 45%),
-                linear-gradient(126deg, #FFFDFE 0%, #FDF2F5 52%, #F9E3EA 100%);
+    background: radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.96) 0%, transparent 45%),
+                radial-gradient(circle at 74% 18%, rgba(212, 232, 238, 0.42) 0%, transparent 44%),
+                radial-gradient(circle at 84% 72%, rgba(203, 29, 78, 0.12) 0%, transparent 48%),
+                linear-gradient(124deg, #FFFFFF 0%, #FDF8FA 48%, #F9EBF0 100%);
     color: var(--brand-black);
     overflow: hidden;
     border-bottom: 2px solid var(--brand-primary);
@@ -2862,11 +2862,11 @@ input[type="checkbox"] {
     z-index: 2;
     max-width: 1340px;
     margin: 0 auto;
-    padding: 58px 32px 68px;
+    padding: 0 32px;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    align-items: center;
-    gap: 44px;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    align-items: stretch;
+    gap: 32px;
     min-height: 670px;
 }
 
@@ -2876,6 +2876,8 @@ input[type="checkbox"] {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: center;
+    padding: 58px 0 68px;
 }
 
 .mv-hero-pill,
@@ -2933,10 +2935,7 @@ input[type="checkbox"] {
     font-style: italic;
     font-weight: 600;
     padding-right: 0.08em;
-    text-decoration: underline;
-    text-decoration-color: rgba(203, 29, 78, 0.38);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 8px;
+    text-decoration: none;
 }
 
 .mv-hero-desc,
@@ -3113,69 +3112,185 @@ input[type="checkbox"] {
     margin-top: 2px;
 }
 
-/* Right Sculptural Boutique Archway Showcase */
+/* Right Sculptural Floating Iridescent Ribbon Footwear Showcase */
 .mv-hero-right,
 .qb-hero-right {
     position: relative;
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
-    padding: 8px 10px 20px;
+    padding: 0;
 }
 
-.qb-hero-showcase {
+.qb-hero-showcase,
+.qb-hero-open-showcase {
     position: relative;
     width: 100%;
-    max-width: 495px;
+    max-width: 630px;
+    min-height: 650px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-start;
+    padding: 0 0 32px;
 }
 
-.qb-hero-arch-outline {
+/* Luminous Pearl, Opal & Berry Studio Halos */
+.qb-hero-halo {
     position: absolute;
-    top: -14px;
-    right: -14px;
-    left: 16px;
-    bottom: 42px;
-    border-radius: 999px 999px 30px 30px;
-    border: 2px solid rgba(203, 29, 78, 0.55);
+    border-radius: 999px;
     pointer-events: none;
     z-index: 0;
 }
 
-.mv-hero-stage,
-.qb-hero-stage {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    aspect-ratio: 4 / 4.45;
-    border-radius: 999px 999px 26px 26px;
-    overflow: hidden;
-    background: #F9E6EC;
-    border: 5px solid rgba(255, 255, 255, 0.94);
-    box-shadow: 0 34px 70px -28px rgba(27, 20, 18, 0.3),
-                0 14px 30px -12px rgba(203, 29, 78, 0.24);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.qb-hero-halo-opal {
+    width: 390px;
+    height: 390px;
+    top: 30px;
+    left: 10%;
+    background: radial-gradient(circle, rgba(210, 234, 240, 0.62) 0%, rgba(255, 255, 255, 0.32) 48%, transparent 74%);
+    filter: blur(34px);
 }
 
-.qb-hero-stage-bg {
+.qb-hero-halo-berry {
+    width: 440px;
+    height: 440px;
+    bottom: 24px;
+    right: -12px;
+    background: radial-gradient(circle, rgba(203, 29, 78, 0.16) 0%, rgba(244, 124, 158, 0.14) 44%, transparent 72%);
+    filter: blur(42px);
+}
+
+/* Full-Bleed Sculptural 3D Iridescent Liquid-Silk Ribbons (originating seamlessly from Right Edge & Corners) */
+.qb-hero-ribbons-back {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    display: block;
     pointer-events: none;
     user-select: none;
     z-index: 1;
+    overflow: visible;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 16%, rgba(0, 0, 0, 0.35) 28%, #000 42%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, transparent 16%, rgba(0, 0, 0, 0.35) 28%, #000 42%, #000 100%);
+}
+
+.qb-hero-ribbons-front {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+    z-index: 6;
+    overflow: visible;
+}
+
+.qb-ribbon-strand-1 {
+    animation: qbRibbonDriftA 9.5s ease-in-out infinite;
+    transform-origin: 1040px 100px;
+}
+
+.qb-ribbon-strand-2 {
+    animation: qbRibbonDriftB 11s ease-in-out infinite;
+    transform-origin: 1120px 320px;
+}
+
+.qb-ribbon-strand-3 {
+    animation: qbRibbonDriftA 12.5s ease-in-out infinite reverse;
+    transform-origin: 1120px 520px;
+}
+
+@keyframes qbRibbonDriftA {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(6px, -8px, 0) scale(1.015);
+    }
+}
+
+@keyframes qbRibbonDriftB {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(-7px, 6px, 0) scale(1.012);
+    }
+}
+
+.qb-hero-sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: qbSparkleTwinkle 3.8s ease-in-out infinite;
+}
+
+.qb-hero-sparkle-2 {
+    animation-delay: 1.3s;
+}
+
+.qb-hero-sparkle-3 {
+    animation-delay: 2.5s;
+}
+
+@keyframes qbSparkleTwinkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.84) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.12) rotate(12deg);
+    }
+}
+
+/* Soft Studio Floor Shadow beneath floating heels */
+.qb-hero-ground-shadow {
+    position: absolute;
+    bottom: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 64%;
+    height: 36px;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, rgba(102, 16, 44, 0.24) 0%, rgba(27, 20, 18, 0.08) 46%, transparent 74%);
+    filter: blur(8px);
+    z-index: 2;
+    pointer-events: none;
+    animation: qbShadowBreathe 5.4s ease-in-out infinite;
+}
+
+@keyframes qbShadowBreathe {
+    0%, 100% {
+        transform: translateX(-50%) scaleX(1);
+        opacity: 0.92;
+    }
+    50% {
+        transform: translateX(-50%) scaleX(0.92);
+        opacity: 0.68;
+    }
+}
+
+/* Open-Canvas Floating Stage (flushed cleanly to top edge so hand descends seamlessly) */
+.mv-hero-stage,
+.qb-hero-stage,
+.qb-hero-open-stage {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    height: 618px;
+    overflow: visible;
+    background: transparent;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
 }
 
 .mv-hero-hoodie-deck,
 .qb-hero-deck {
     position: relative;
-    z-index: 2;
+    z-index: 4;
     width: 100%;
     height: 100%;
 }
@@ -3185,11 +3300,11 @@ input[type="checkbox"] {
     position: absolute;
     inset: 0;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     will-change: transform, opacity;
-    transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
     cursor: pointer;
 }
 
@@ -3206,152 +3321,275 @@ input[type="checkbox"] {
 .qb-hero-slide.is-hidden-left {
     z-index: 2;
     opacity: 0;
-    transform: scale(1.045);
+    transform: scale(1.05);
     pointer-events: none;
+}
+
+/* Transparent Studio Cutout PNG: full floating elegance descending from top */
+.qb-hero-slide.is-cutout .qb-hero-slide-img {
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+    max-height: 610px;
+    object-fit: contain;
+    object-position: center top;
+    margin-top: -10px;
+    filter: drop-shadow(0 28px 30px rgba(96, 14, 42, 0.24))
+            drop-shadow(0 10px 14px rgba(27, 20, 18, 0.16));
+    animation: mvHeroFloat 5.4s ease-in-out infinite;
+    user-select: none;
+    transition: filter 0.45s ease;
+}
+
+.qb-hero-open-showcase:hover .qb-hero-slide.is-current.is-cutout .qb-hero-slide-img {
+    filter: drop-shadow(0 34px 36px rgba(124, 18, 52, 0.28))
+            drop-shadow(0 12px 18px rgba(27, 20, 18, 0.18));
+}
+
+/* Optional fallback styling if Admin uploads an opaque JPG photo */
+.qb-hero-slide.is-editorial {
+    align-items: center;
+    padding: 36px 24px 28px;
 }
 
 .qb-hero-slide.is-editorial .qb-hero-slide-img {
-    width: 100%;
-    height: 100%;
+    width: 86%;
+    max-width: 470px;
+    aspect-ratio: 4 / 4.4;
     object-fit: cover;
-    object-position: center;
+    object-position: center 55%;
+    border-radius: 166px 28px 28px 28px;
+    border: 8px solid rgba(255, 255, 255, 0.94);
+    box-shadow: 0 36px 70px -28px rgba(27, 20, 18, 0.32),
+                0 16px 32px -12px rgba(203, 29, 78, 0.22);
     user-select: none;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.qb-hero-slide.is-cutout .qb-hero-slide-img {
-    width: 78%;
-    height: 78%;
-    object-fit: contain;
-    object-position: center;
-    margin-top: 8%;
-    filter: drop-shadow(0 22px 24px rgba(27, 20, 18, 0.38));
-    animation: mvHeroFloat 4.6s ease-in-out infinite;
-    user-select: none;
-}
-
-.qb-hero-arch-sheen {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, transparent 28%, rgba(27, 20, 18, 0.08) 100%);
-    pointer-events: none;
-    z-index: 5;
+.qb-hero-open-showcase:hover .qb-hero-slide.is-current.is-editorial .qb-hero-slide-img {
+    transform: translateY(-4px) scale(1.02);
 }
 
 @keyframes mvHeroFloat {
     0%, 100% {
-        transform: translateY(0px) scale(1);
+        transform: translateY(0px);
     }
     50% {
-        transform: translateY(-10px) scale(1.015);
+        transform: translateY(8px);
     }
 }
 
-/* Top-Right Floating Editorial Pill */
+/* Top-Right Floating Editorial Signature Pill */
 .mv-hero-float-featured,
 .qb-hero-float-featured {
     position: absolute;
-    top: 8%;
-    right: -18px;
-    z-index: 6;
+    top: 34px;
+    right: 6px;
+    z-index: 7;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
+    gap: 7px;
+    padding: 9px 17px;
     border-radius: 999px;
-    background: var(--brand-primary);
-    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    background: linear-gradient(135deg, #CB1D4E 0%, #A6153E 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     color: var(--brand-on-primary);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    box-shadow: 0 14px 30px -12px rgba(27, 20, 18, 0.24);
-    backdrop-filter: blur(12px);
+    box-shadow: 0 14px 28px -8px rgba(203, 29, 78, 0.52);
+    backdrop-filter: blur(10px);
 }
 
 .qb-hero-float-star {
     color: var(--brand-on-primary);
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1;
 }
 
-/* Bottom-Left Floating Comfort / Craft Spec Card */
+/* Bottom-Left Frosted Editorial Comfort & Craft Pill */
 .mv-hero-float-spec,
 .qb-hero-float-spec {
     position: absolute;
-    left: -26px;
-    bottom: 68px;
-    z-index: 6;
+    left: 6px;
+    bottom: 24px;
+    z-index: 7;
     display: inline-flex;
     align-items: center;
-    gap: 11px;
-    padding: 12px 18px;
+    gap: 10px;
+    padding: 11px 16px;
     border-radius: 16px;
-    background: rgba(27, 20, 18, 0.92);
-    border: 1px solid rgba(203, 29, 78, 0.45);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(203, 29, 78, 0.24);
     border-left: 3.5px solid var(--brand-primary);
-    color: #FFFDFE;
-    box-shadow: 0 18px 36px -14px rgba(27, 20, 18, 0.45);
-    backdrop-filter: blur(12px);
-    max-width: 295px;
+    color: var(--brand-black);
+    box-shadow: 0 18px 34px -14px rgba(27, 20, 18, 0.2),
+                0 6px 16px -8px rgba(203, 29, 78, 0.16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    max-width: 300px;
 }
 
 .qb-hero-spec-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 999px;
     background: var(--brand-primary);
-    box-shadow: 0 0 10px rgba(203, 29, 78, 0.85);
+    box-shadow: 0 0 10px rgba(203, 29, 78, 0.72);
     flex-shrink: 0;
 }
 
 .qb-hero-spec-label {
-    font-size: 9.5px;
-    font-weight: 700;
+    font-size: 9px;
+    font-weight: 800;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--brand-primary-on-dark);
+    color: var(--brand-primary);
     line-height: 1.2;
 }
 
 .qb-hero-spec-val {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #ffffff;
+    letter-spacing: 0.02em;
+    color: var(--brand-black);
     margin-top: 2px;
     line-height: 1.25;
 }
 
-/* Interactive Look Switcher Controls Beneath Arch */
-.qb-hero-controls {
-    position: relative;
-    z-index: 6;
-    margin-top: -22px;
+/* Overlapping Interactive "Next Look" Mini-Card (shown when Admin adds 2+ hero images) */
+.qb-hero-next-card {
+    position: absolute;
+    right: 4px;
+    bottom: 20px;
+    z-index: 8;
+    width: 130px;
+    padding: 6px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(203, 29, 78, 0.22);
+    box-shadow: 0 22px 42px -16px rgba(27, 20, 18, 0.28),
+                0 8px 18px -10px rgba(203, 29, 78, 0.2);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease,
+                box-shadow 0.35s ease;
+}
+
+.qb-hero-next-card:hover {
+    transform: translateY(-5px) scale(1.025);
+    border-color: var(--brand-primary);
+    box-shadow: 0 26px 46px -16px rgba(27, 20, 18, 0.34),
+                0 12px 24px -10px rgba(203, 29, 78, 0.36);
+}
+
+.qb-hero-next-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 13px;
+    overflow: hidden;
+    background: #FDF2F5;
+}
+
+.qb-hero-next-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qb-hero-next-card:hover .qb-hero-next-thumb img {
+    transform: scale(1.08);
+}
+
+.qb-hero-next-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1px 4px 2px;
+    gap: 6px;
+}
+
+.qb-hero-next-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.qb-hero-next-label {
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+}
+
+.qb-hero-next-num {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--brand-black);
+    margin-top: 1px;
+}
+
+.qb-hero-next-arrow {
+    width: 25px;
+    height: 25px;
+    border-radius: 999px;
+    background: var(--brand-primary-soft);
+    color: var(--brand-primary);
+    font-size: 12px;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.qb-hero-next-card:hover .qb-hero-next-arrow {
+    background: var(--brand-primary);
+    color: var(--brand-on-primary);
+    transform: translateX(2px);
+}
+
+/* Interactive Look Switcher Controls (when 2+ slides exist) */
+.qb-hero-controls {
+    position: relative;
+    z-index: 7;
+    margin-top: 4px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
-    padding: 6px 8px;
+    padding: 5px 7px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1.5px solid var(--brand-primary);
-    box-shadow: 0 14px 30px -12px rgba(27, 20, 18, 0.22);
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(203, 29, 78, 0.22);
+    box-shadow: 0 12px 26px -12px rgba(27, 20, 18, 0.18);
     backdrop-filter: blur(12px);
 }
 
 .qb-hero-nav-btn {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: 999px;
-    border: 1px solid rgba(27, 20, 18, 0.12);
-    background: #FAF7F4;
+    border: 1px solid rgba(27, 20, 18, 0.1);
+    background: #FFFDFE;
     color: var(--brand-black);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.22s ease;
 }
 
 .qb-hero-nav-btn svg {
@@ -3360,16 +3598,16 @@ input[type="checkbox"] {
 }
 
 .qb-hero-nav-btn:hover {
-    background: var(--brand-black);
-    border-color: var(--brand-black);
-    color: #ffffff;
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--brand-on-primary);
 }
 
 .qb-hero-dots {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 0 2px;
+    padding: 0 3px;
 }
 
 .qb-hero-dot {
@@ -3393,6 +3631,19 @@ input[type="checkbox"] {
 .qb-hero-dot.is-active {
     background: var(--brand-primary);
     color: var(--brand-on-primary);
+    padding: 6px 15px;
+    box-shadow: 0 6px 14px -6px rgba(203, 29, 78, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qb-ribbon-strand-1,
+    .qb-ribbon-strand-2,
+    .qb-ribbon-strand-3,
+    .qb-hero-sparkle,
+    .qb-hero-ground-shadow,
+    .qb-hero-slide.is-cutout .qb-hero-slide-img {
+        animation: none !important;
+    }
 }
 
 /* Responsive Hero */
@@ -3400,11 +3651,12 @@ input[type="checkbox"] {
     .qb-hero-side-note {
         display: none;
     }
-    .qb-hero-float-featured {
-        right: -6px;
+    .qb-hero-open-stage {
+        height: 560px;
     }
-    .qb-hero-float-spec {
-        left: -10px;
+    .qb-hero-showcase,
+    .qb-hero-open-showcase {
+        min-height: 590px;
     }
 }
 
@@ -3412,14 +3664,15 @@ input[type="checkbox"] {
     .mv-hero-inner,
     .qb-hero-inner {
         grid-template-columns: 1fr;
-        padding: 40px 20px 52px;
-        gap: 36px;
+        padding: 38px 20px 44px;
+        gap: 18px;
         min-height: auto;
     }
     .mv-hero-left,
     .qb-hero-left {
         align-items: center;
         text-align: center;
+        padding: 0;
     }
     .mv-hero-actions,
     .qb-hero-actions,
@@ -3427,8 +3680,26 @@ input[type="checkbox"] {
     .qb-hero-trust {
         justify-content: center;
     }
-    .qb-hero-showcase {
-        max-width: 420px;
+    .qb-hero-showcase,
+    .qb-hero-open-showcase {
+        max-width: 480px;
+        min-height: 490px;
+        padding-bottom: 24px;
+    }
+    .qb-hero-open-stage {
+        height: 460px;
+    }
+    .qb-hero-ribbons-back {
+        top: auto;
+        bottom: 0;
+        height: 520px;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+        mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+    }
+    .qb-hero-slide.is-cutout .qb-hero-slide-img {
+        margin-top: 0;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
+        mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
     }
 }
 
@@ -3456,23 +3727,45 @@ input[type="checkbox"] {
         padding-right: 0;
         border-right: none;
     }
-    .qb-hero-arch-outline {
-        top: -8px;
-        right: -8px;
-        left: 10px;
+    .qb-hero-showcase,
+    .qb-hero-open-showcase {
+        min-height: 410px;
+        padding-bottom: 18px;
+    }
+    .qb-hero-open-stage {
+        height: 380px;
+    }
+    .qb-hero-ribbons-back {
+        height: 430px;
+        opacity: 0.85;
+    }
+    .qb-hero-ribbons-front {
+        inset: 0;
     }
     .qb-hero-float-featured {
-        top: 5%;
+        top: 12px;
         right: 4px;
-        padding: 7px 13px;
-        font-size: 10px;
+        padding: 6px 12px;
+        font-size: 9.5px;
     }
     .qb-hero-float-spec {
-        left: 6px;
-        right: 6px;
-        bottom: 52px;
-        padding: 9px 14px;
-        max-width: none;
+        left: 4px;
+        bottom: 8px;
+        padding: 8px 12px;
+        max-width: 240px;
+    }
+    .qb-hero-spec-label {
+        font-size: 8px;
+    }
+    .qb-hero-spec-val {
+        font-size: 10.5px;
+    }
+    .qb-hero-next-card {
+        width: 96px;
+        padding: 4px;
+        border-radius: 14px;
+        right: 2px;
+        bottom: 12px;
     }
 }
 

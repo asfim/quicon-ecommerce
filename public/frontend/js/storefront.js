@@ -810,27 +810,39 @@
         }
 
         // Dynamic N-Slide QuiconBD Editorial Footwear Showcase
-        // Supports clickable look dots, prev/next buttons, touch swipe, and gentle auto-play pausing on hover.
+        // Supports clickable Next-Look preview card, look dots, prev/next buttons, progress bar, touch swipe, and gentle auto-play pausing on hover.
         const heroSection = document.getElementById('mv-hero-section');
         const heroStage = document.getElementById('mv-hero-stage');
         const heroSlides = Array.from(document.querySelectorAll('#mv-hero-deck [data-hero-slide]'));
         const lookDots = Array.from(document.querySelectorAll('[data-hero-look]'));
         const prevBtn = document.querySelector('[data-hero-prev]');
         const nextBtn = document.querySelector('[data-hero-next]');
+        const nextPreviewBtn = document.querySelector('[data-hero-next-preview]');
+        const nextPreviewImg = document.querySelector('[data-hero-next-img]');
+        const nextPreviewNum = document.querySelector('[data-hero-next-num]');
+        const progressBar = document.querySelector('[data-hero-progress]');
 
         if (heroSection && heroSlides.length > 1) {
             const totalSlides = heroSlides.length;
             let currentIndex = 0;
             let autoTimer = null;
 
+            const restartProgressBar = () => {
+                if (!progressBar) return;
+                progressBar.classList.remove('is-animating');
+                void progressBar.offsetWidth;
+                progressBar.classList.add('is-animating');
+            };
+
             const updateHeroSlides = (targetIdx) => {
                 currentIndex = ((targetIdx % totalSlides) + totalSlides) % totalSlides;
+                const nextIndex = (currentIndex + 1) % totalSlides;
 
                 heroSlides.forEach((slideEl, idx) => {
                     slideEl.classList.remove('is-current', 'is-next', 'is-prev', 'is-hidden-right', 'is-hidden-left');
                     if (idx === currentIndex) {
                         slideEl.classList.add('is-current');
-                    } else if (idx === (currentIndex + 1) % totalSlides) {
+                    } else if (idx === nextIndex) {
                         slideEl.classList.add('is-next');
                     } else if (idx === (currentIndex - 1 + totalSlides) % totalSlides) {
                         slideEl.classList.add('is-prev');
@@ -846,6 +858,19 @@
                     dot.classList.toggle('is-active', isActive);
                     dot.setAttribute('aria-current', isActive ? 'true' : 'false');
                 });
+
+                if (nextPreviewImg) {
+                    const nextSlideEl = heroSlides[nextIndex];
+                    const nextSrc = nextSlideEl?.dataset?.heroSrc || nextSlideEl?.querySelector('img')?.getAttribute('src');
+                    if (nextSrc && nextPreviewImg.getAttribute('src') !== nextSrc) {
+                        nextPreviewImg.setAttribute('src', nextSrc);
+                    }
+                }
+                if (nextPreviewNum) {
+                    nextPreviewNum.textContent = String(nextIndex + 1).padStart(2, '0');
+                }
+
+                restartProgressBar();
             };
 
             const startAutoPlay = () => {
@@ -871,6 +896,13 @@
 
             if (nextBtn) {
                 nextBtn.addEventListener('click', () => {
+                    updateHeroSlides(currentIndex + 1);
+                    startAutoPlay();
+                });
+            }
+
+            if (nextPreviewBtn) {
+                nextPreviewBtn.addEventListener('click', () => {
                     updateHeroSlides(currentIndex + 1);
                     startAutoPlay();
                 });
@@ -915,7 +947,10 @@
             }
 
             heroSection.addEventListener('mouseenter', stopAutoPlay);
-            heroSection.addEventListener('mouseleave', startAutoPlay);
+            heroSection.addEventListener('mouseleave', () => {
+                restartProgressBar();
+                startAutoPlay();
+            });
 
             updateHeroSlides(0);
             startAutoPlay();
