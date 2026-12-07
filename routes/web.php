@@ -39,8 +39,11 @@ use App\Http\Controllers\Frontend\PageController as FrontendPageController;
 use App\Http\Controllers\Frontend\ReviewController;
 use App\Http\Controllers\Frontend\SslcommerzController;
 use App\Http\Middleware\AdminMiddleware;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/product/{slug}', [HomeController::class, 'productDetails'])->name('product.details');
@@ -75,9 +78,9 @@ Route::post('/product/{product}/review', [ReviewController::class, 'store'])->na
 /* ========== Meta CAPI & BizMation Real-Time Tracking ========== */
 Route::post('/meta-capi/track', [MarketingTrackingController::class, 'trackMetaCapi'])
     ->withoutMiddleware([
-        \Illuminate\Session\Middleware\StartSession::class,
-        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
-        \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+        StartSession::class,
+        ShareErrorsFromSession::class,
+        ValidateCsrfToken::class,
     ])
     ->name('meta.capi.track');
 
@@ -112,6 +115,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::resource('categories', AdminCategoryController::class);
             Route::patch('categories/{category}/toggle-status', [AdminCategoryController::class, 'toggleStatus'])->name('categories.toggle-status');
             Route::patch('categories/{category}/toggle-trending', [AdminCategoryController::class, 'toggleTrending'])->name('categories.toggle-trending');
+            Route::patch('categories/{category}/media', [AdminCategoryController::class, 'updateMedia'])->name('categories.update-media');
             Route::resource('sub-categories', AdminSubCategoryController::class);
         });
 

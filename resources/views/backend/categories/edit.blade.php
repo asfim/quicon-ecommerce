@@ -48,6 +48,26 @@
           <small class="d-block text-muted mt-1">New image preview</small>
         </div>
       </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">Video</label>
+        <input type="file" name="video" class="form-control" accept="video/mp4,video/webm,video/quicktime,video/ogg" id="categoryVideo" style="border-color: #a1a1a1 !important;">
+        <small class="text-muted">MP4 / WebM / MOV, max 40MB. Frontend category card e image er bodole auto-play hobe.</small>
+        @error('video')<div class="text-danger small">{{ $message }}</div>@enderror
+        @if($category->video)
+          <div class="mt-2">
+            <video src="{{ asset('storage/' . $category->video) }}" class="rounded" style="max-height:160px; max-width:100%;" muted controls playsinline></video>
+            <small class="d-block text-muted mt-1">Current video</small>
+            <div class="form-check mt-1">
+              <input type="checkbox" name="remove_video" value="1" class="form-check-input" id="removeVideo">
+              <label class="form-check-label small" for="removeVideo">Remove current video</label>
+            </div>
+          </div>
+        @endif
+        <div class="mt-2" id="videoPreviewWrapper" style="display:none;">
+          <video id="videoPreview" class="rounded" style="max-height:160px; max-width:100%;" muted controls playsinline></video>
+          <small class="d-block text-muted mt-1">New video preview</small>
+        </div>
+      </div>
     </div>
     <button type="submit" class="btn btn-primary">Update Category</button>
     <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary">Cancel</a>
@@ -66,6 +86,18 @@
       };
       reader.readAsDataURL(e.target.files[0]);
     } else {
+      wrapper.style.display = 'none';
+    }
+  });
+
+  document.getElementById('categoryVideo').addEventListener('change', function(e) {
+    const wrapper = document.getElementById('videoPreviewWrapper');
+    const preview = document.getElementById('videoPreview');
+    if (e.target.files && e.target.files[0]) {
+      preview.src = URL.createObjectURL(e.target.files[0]);
+      wrapper.style.display = 'block';
+    } else {
+      preview.removeAttribute('src');
       wrapper.style.display = 'none';
     }
   });

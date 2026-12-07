@@ -79,7 +79,7 @@
                     $count = (int) ($category->products_count ?? 0);
                 @endphp
                 <a href="{{ route('category.products', $category->id) }}" class="cat-card">
-                    <img src="{{ $catImage }}" alt="{{ $category->name }}" class="cat-card-img">
+                    @include('frontend.partials.category_media', ['mediaClass' => 'cat-card-img'])
                     <div class="cat-card-overlay"></div>
 
                     <div class="cat-card-top">

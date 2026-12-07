@@ -45,6 +45,8 @@
                 <tr>
                     <th>Serial</th>
                     <th>Image</th>
+                    <th>Video</th>
+                    <th>Frontend Media</th>
                     <th>Name</th>
                     <th>Status</th>
                     <th>Actions</th>
@@ -62,6 +64,27 @@
                             @else
                                 <span class="text-muted">—</span>
                             @endif
+                        </td>
+                        <td>
+                            @if ($category->video)
+                                <video src="{{ asset('storage/' . $category->video) }}" class="rounded"
+                                    style="width:90px; height:50px; object-fit:cover; background:#000;" muted loop
+                                    playsinline preload="metadata" onmouseenter="this.play()"
+                                    onmouseleave="this.pause()"></video>
+                            @else
+                                <span class="text-muted">—</span>
+                            @endif
+                        </td>
+                        <td>
+                            <select class="form-select form-select-sm frontend-media-select" style="min-width:110px;"
+                                data-url="{{ route('admin.categories.update-media', $category) }}"
+                                data-current="{{ $category->displaysVideo() ? 'video' : 'image' }}">
+                                <option value="image" {{ $category->displaysVideo() ? '' : 'selected' }}>Image</option>
+                                <option value="video" {{ $category->displaysVideo() ? 'selected' : '' }}
+                                    {{ $category->video ? '' : 'disabled' }}>
+                                    Video{{ $category->video ? '' : ' (no video)' }}
+                                </option>
+                            </select>
                         </td>
                         <td>{{ $category->name }}</td>
                         <td>
@@ -108,6 +131,34 @@
                     })
                     .catch(() => {
                         checkbox.checked = !checkbox.checked;
+                    });
+            });
+        });
+
+        document.querySelectorAll('.frontend-media-select').forEach(function(select) {
+            select.addEventListener('change', function() {
+                const previous = select.dataset.current;
+                select.disabled = true;
+
+                fetch(select.dataset.url, {
+                        method: 'PATCH',
+                        headers: {
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ media: select.value }),
+                    })
+                    .then(response => response.ok ? response.json() : Promise.reject(response))
+                    .then(data => {
+                        select.value = data.show_video ? 'video' : 'image';
+                        select.dataset.current = select.value;
+                    })
+                    .catch(() => {
+                        select.value = previous;
+                    })
+                    .finally(() => {
+                        select.disabled = false;
                     });
             });
         });

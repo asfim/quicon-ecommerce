@@ -330,7 +330,7 @@
                     @endphp
                     <a href="{{ route('category.products', $category->id) }}" class="mv-cat-card">
                         <div class="mv-cat-card-media">
-                            <img src="{{ $catImage }}" alt="{{ $category->name }}" class="mv-cat-card-img" loading="lazy">
+                            @include('frontend.partials.category_media', ['mediaClass' => 'mv-cat-card-img'])
                             <div class="mv-cat-card-scrim" aria-hidden="true"></div>
                             <div class="mv-cat-card-glow" aria-hidden="true"></div>
 

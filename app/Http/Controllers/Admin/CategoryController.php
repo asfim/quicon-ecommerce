@@ -39,6 +39,7 @@ class CategoryController extends Controller implements HasMiddleware
         $validated = $request->validate([
             'name' => 'required|string|max:255|unique:categories',
             'image' => 'nullable|image|max:10240',
+            'video' => 'nullable|file|mimetypes:video/mp4,video/webm,video/quicktime,video/ogg|max:40960',
             'is_active' => 'boolean',
         ]);
 
@@ -46,6 +47,10 @@ class CategoryController extends Controller implements HasMiddleware
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('categories', 'public');
+        }
+
+        if ($request->hasFile('video')) {
+            $validated['video'] = $request->file('video')->store('categories/videos', 'public');
         }
 
         Category::create($validated);
@@ -64,6 +69,8 @@ class CategoryController extends Controller implements HasMiddleware
         $validated = $request->validate([
             'name' => 'required|string|max:255|unique:categories,name,'.$category->id,
             'image' => 'nullable|image|max:2048',
+            'video' => 'nullable|file|mimetypes:video/mp4,video/webm,video/quicktime,video/ogg|max:40960',
+            'remove_video' => 'boolean',
             'is_active' => 'boolean',
         ]);
 
@@ -78,6 +85,20 @@ class CategoryController extends Controller implements HasMiddleware
             unset($validated['image']);
         }
 
+        if ($request->hasFile('video')) {
+            if ($category->video) {
+                Storage::disk('public')->delete($category->video);
+            }
+            $validated['video'] = $request->file('video')->store('categories/videos', 'public');
+        } elseif ($request->boolean('remove_video') && $category->video) {
+            Storage::disk('public')->delete($category->video);
+            $validated['video'] = null;
+        } else {
+            unset($validated['video']);
+        }
+
+        unset($validated['remove_video']);
+
         $category->update($validated);
 
         return redirect()->route('admin.categories.index')
@@ -88,6 +109,10 @@ class CategoryController extends Controller implements HasMiddleware
     {
         if ($category->image) {
             Storage::disk('public')->delete($category->image);
+        }
+
+        if ($category->video) {
+            Storage::disk('public')->delete($category->video);
         }
 
         $category->delete();
@@ -105,6 +130,27 @@ class CategoryController extends Controller implements HasMiddleware
             'success' => true,
             'is_active' => $category->is_active,
             'message' => $category->is_active ? 'Category activated.' : 'Category deactivated.',
+        ]);
+    }
+
+    public function updateMedia(Request $request, Category $category): JsonResponse
+    {
+        $validated = $request->validate([
+            'media' => 'required|in:image,video',
+        ]);
+
+        if ($validated['media'] === 'video' && ! $category->video) {
+            return response()->json([
+                'show_video' => false,
+                'message' => 'Upload a video for this category first.',
+            ], 422);
+        }
+
+        $category->update(['show_video' => $validated['media'] === 'video']);
+
+        return response()->json([
+            'show_video' => $category->show_video,
+            'message' => $category->show_video ? 'Frontend will show the video.' : 'Frontend will show the image.',
         ]);
     }
 

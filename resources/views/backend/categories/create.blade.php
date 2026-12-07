@@ -41,6 +41,15 @@
           <img id="imagePreview" src="" alt="Preview" class="rounded" style="max-height:120px;">
         </div>
       </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">Video</label>
+        <input type="file" name="video" class="form-control" accept="video/mp4,video/webm,video/quicktime,video/ogg" id="categoryVideo" style="border-color: #a1a1a1 !important;">
+        <small class="text-muted">MP4 / WebM / MOV, max 40MB. Frontend category card e image er bodole auto-play hobe.</small>
+        @error('video')<div class="text-danger small">{{ $message }}</div>@enderror
+        <div class="mt-2" id="videoPreviewWrapper" style="display:none;">
+          <video id="videoPreview" class="rounded" style="max-height:160px; max-width:100%;" muted controls playsinline></video>
+        </div>
+      </div>
     </div>
     <button type="submit" class="btn btn-primary">Save Category</button>
     <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary">Cancel</a>
@@ -59,6 +68,18 @@
       };
       reader.readAsDataURL(e.target.files[0]);
     } else {
+      wrapper.style.display = 'none';
+    }
+  });
+
+  document.getElementById('categoryVideo').addEventListener('change', function(e) {
+    const wrapper = document.getElementById('videoPreviewWrapper');
+    const preview = document.getElementById('videoPreview');
+    if (e.target.files && e.target.files[0]) {
+      preview.src = URL.createObjectURL(e.target.files[0]);
+      wrapper.style.display = 'block';
+    } else {
+      preview.removeAttribute('src');
       wrapper.style.display = 'none';
     }
   });

@@ -4424,3 +4424,25 @@ main .qb-page-surface,
 .qb-filter-label {
     color: var(--brand-primary-deep);
 }
+
+/* ========== Category card media: fit any size / aspect ratio ========== */
+.cat-media-backdrop {
+    position: absolute;
+    inset: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    object-fit: cover;
+    filter: blur(22px) brightness(0.82) saturate(1.1);
+    pointer-events: none;
+}
+
+.mv-cat-card-img.cat-media-fit,
+.cat-card-img.cat-media-fit {
+    object-fit: contain;
+    background: transparent;
+}
+
+.mv-cat-card-media:has(video.cat-media-fit),
+.cat-card:has(video.cat-media-fit) {
+    background: #111;
+}
