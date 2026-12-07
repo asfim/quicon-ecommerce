@@ -10,7 +10,7 @@
     $heroCount = count($heroSlides);
 @endphp
 
-<div class="bg-[#FAF7F4] min-h-screen font-sans text-[#1B1412]">
+<div class="qb-page-surface min-h-screen font-sans">
 
     <!-- 1. QUICONBD EDITORIAL WOMEN'S FOOTWEAR HERO SECTION -->
     <section class="mv-hero qb-hero" id="mv-hero-section" data-hero-count="{{ $heroCount }}">
@@ -258,8 +258,8 @@
     <!-- 3. MAIN PRODUCT GRID -->
     <div class="container mx-auto px-4 md:px-8 py-16" id="shop">
         <div class="flex flex-col items-center mb-12 text-center">
-            <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-[#9E2A3B] mb-2">Most Loved Pairs</span>
-            <h2 class="text-3xl md:text-5xl font-serif text-[#1B1412] mb-6">Trending Footwear</h2>
+            <span class="text-[11px] font-bold uppercase tracking-[0.24em] qb-section-eyebrow mb-2">Most Loved Pairs</span>
+            <h2 class="text-3xl md:text-5xl font-serif qb-section-heading mb-6">Trending Footwear</h2>
 
             <!-- Filter Tabs -->
             <div class="w-full overflow-x-auto scrollbar-hide">
@@ -287,41 +287,41 @@
         </div>
 
         <div class="text-center mt-12">
-            <a href="{{ route('shop') }}" class="inline-block border-b-2 border-[#1B1412] text-[#1B1412] pb-1 font-bold uppercase tracking-[0.15em] text-xs hover:text-[#9E2A3B] hover:border-[#9E2A3B] transition">
+            <a href="{{ route('shop') }}" class="qb-view-all-link">
                 View All Footwear
             </a>
         </div>
     </div>
 
     <!-- 4. CRAFTSMANSHIP & COMFORT HIGHLIGHT SECTION -->
-    <div class="bg-[#F6EFE9] border-y border-[#E8DCD1] py-16 md:py-24">
+    <div class="qb-craft-section py-16 md:py-24">
         <div class="container mx-auto px-4 md:px-8 max-w-6xl">
             <div class="flex flex-col md:flex-row items-center gap-10 md:gap-20">
                 <div class="w-full md:w-1/2 flex justify-center relative">
-                    <div class="absolute inset-0 bg-[#E6C7C2]/40 rounded-full blur-3xl transform scale-75 -z-10"></div>
+                    <div class="absolute inset-0 qb-craft-glow rounded-full blur-3xl transform scale-75 -z-10"></div>
                     <img src="{{ $defaultShoeImage }}" class="w-4/5 object-cover aspect-[4/5] rounded-t-full shadow-xl border-4 border-white/80" alt="QuiconBD Footwear Craftsmanship">
                 </div>
                 <div class="w-full md:w-1/2 text-left">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-[#9E2A3B] mb-4 block">The QuiconBD Standard</span>
-                    <h2 class="text-3xl md:text-5xl font-serif mb-8 leading-tight text-[#1B1412]">Sculpted elegance meets cloud-soft comfort.</h2>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.28em] qb-section-eyebrow mb-4 block">The QuiconBD Standard</span>
+                    <h2 class="text-3xl md:text-5xl font-serif mb-8 leading-tight qb-section-heading">Sculpted elegance meets cloud-soft comfort.</h2>
 
                     <div class="space-y-8">
                         <div class="flex items-start">
-                            <div class="w-12 h-12 rounded-full bg-[#FBF1F2] text-[#9E2A3B] flex items-center justify-center shrink-0 mr-5 border border-[#ECCFD3]">
+                            <div class="w-12 h-12 rounded-full qb-craft-icon flex items-center justify-center shrink-0 mr-5">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
                             </div>
                             <div>
-                                <h4 class="text-sm font-bold uppercase tracking-widest mb-2 text-[#1B1412]">Multi-Layer Memory Foam</h4>
-                                <p class="text-[#5C4E49] text-sm leading-relaxed">Plush impact-absorbing footbeds cushion every step so you stay graceful and comfortable through long workdays and festive nights.</p>
+                                <h4 class="text-sm font-bold uppercase tracking-widest mb-2 qb-section-heading">Multi-Layer Memory Foam</h4>
+                                <p class="text-stone-600 text-sm leading-relaxed">Plush impact-absorbing footbeds cushion every step so you stay graceful and comfortable through long workdays and festive nights.</p>
                             </div>
                         </div>
                         <div class="flex items-start">
-                            <div class="w-12 h-12 rounded-full bg-[#FBF1F2] text-[#9E2A3B] flex items-center justify-center shrink-0 mr-5 border border-[#ECCFD3]">
+                            <div class="w-12 h-12 rounded-full qb-craft-icon flex items-center justify-center shrink-0 mr-5">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                             </div>
                             <div>
-                                <h4 class="text-sm font-bold uppercase tracking-widest mb-2 text-[#1B1412]">Precision EU 36–41 Fit</h4>
-                                <p class="text-[#5C4E49] text-sm leading-relaxed">Thoughtfully contoured toe boxes, anti-slip outsoles, and gentle heel linings crafted to prevent blisters from the very first wear.</p>
+                                <h4 class="text-sm font-bold uppercase tracking-widest mb-2 qb-section-heading">Precision EU 36–41 Fit</h4>
+                                <p class="text-stone-600 text-sm leading-relaxed">Thoughtfully contoured toe boxes, anti-slip outsoles, and gentle heel linings crafted to prevent blisters from the very first wear.</p>
                             </div>
                         </div>
                     </div>
@@ -334,9 +334,9 @@
     <div class="py-16 md:py-24 bg-white">
         <div class="container mx-auto px-4 max-w-6xl">
             <div class="text-center mb-14">
-                <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-[#9E2A3B] mb-2 block">Loved Across Bangladesh</span>
-                <h2 class="text-3xl md:text-5xl font-serif text-[#1B1412] mb-3">Customer Notes</h2>
-                <p class="text-sm text-[#6B5D57] tracking-wide">Real stories from women who walk with confidence in QuiconBD.</p>
+                <span class="text-[11px] font-bold uppercase tracking-[0.24em] qb-section-eyebrow mb-2 block">Loved Across Bangladesh</span>
+                <h2 class="text-3xl md:text-5xl font-serif qb-section-heading mb-3">Customer Notes</h2>
+                <p class="text-sm text-stone-500 tracking-wide">Real stories from women who walk with confidence in QuiconBD.</p>
             </div>
 
             @php
@@ -349,18 +349,18 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 @foreach($displayReviews as $rev)
-                    <div class="bg-[#FAF7F4] p-10 rounded-xl border border-[#ECE2D8] relative">
-                        <svg class="w-8 h-8 text-[#E4C9CE] absolute top-6 left-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                        <div class="flex text-[#C89D66] mb-6 mt-6">
+                    <div class="qb-review-card p-10 rounded-xl relative">
+                        <svg class="w-8 h-8 qb-review-quote absolute top-6 left-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                        <div class="flex qb-review-stars mb-6 mt-6">
                             @for($s = 0; $s < $rev['rating']; $s++)
                                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
                             @endfor
                         </div>
-                        <p class="text-[#3C312D] italic mb-8 text-sm leading-relaxed">"{{ $rev['comment'] }}"</p>
+                        <p class="text-stone-700 italic mb-8 text-sm leading-relaxed">"{{ $rev['comment'] }}"</p>
                         <div class="flex items-center">
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-widest text-[#1B1412]">{{ $rev['name'] }}</p>
-                                <p class="text-[10px] text-[#9E2A3B] uppercase tracking-widest mt-0.5">Verified Buyer</p>
+                                <p class="text-xs font-bold uppercase tracking-widest qb-section-heading">{{ $rev['name'] }}</p>
+                                <p class="text-[10px] qb-review-badge uppercase tracking-widest mt-0.5">Verified Buyer</p>
                             </div>
                         </div>
                     </div>
@@ -370,14 +370,14 @@
     </div>
 
     <!-- 6. NEWSLETTER -->
-    <div class="bg-[#1B1412] py-20 text-white">
+    <div class="qb-newsletter-band py-20 text-white">
         <div class="container mx-auto px-4 text-center max-w-2xl">
-            <span class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#C89D66] mb-3 block">Private Invitations</span>
-            <h2 class="text-3xl md:text-4xl font-serif text-[#FAF7F4] mb-4">Join The QuiconBD Style Club</h2>
-            <p class="text-[#BDB2AC] mb-10 text-sm font-light">Subscribe for early access to new women's footwear drops, styling notes, and exclusive member-only privileges.</p>
-            <form id="newsletter-form" class="flex flex-col sm:flex-row gap-0 border border-[#3E322E] focus-within:border-[#C89D66] transition-colors rounded-full overflow-hidden p-1.5 bg-white/5">
-                <input type="email" required placeholder="Enter your email address" class="flex-1 bg-transparent border-none px-6 py-3.5 text-sm focus:outline-none text-white placeholder-[#9C8E88]">
-                <button type="submit" class="bg-[#9E2A3B] text-white px-8 py-3.5 rounded-full font-bold uppercase tracking-widest text-[11px] hover:bg-[#C89D66] hover:text-[#1B1412] transition cursor-pointer">Subscribe</button>
+            <span class="text-[10px] font-bold uppercase tracking-[0.28em] qb-newsletter-eyebrow mb-3 block">Private Invitations</span>
+            <h2 class="text-3xl md:text-4xl font-serif text-white mb-4">Join The QuiconBD Style Club</h2>
+            <p class="text-stone-300 mb-10 text-sm font-light">Subscribe for early access to new women's footwear drops, styling notes, and exclusive member-only privileges.</p>
+            <form id="newsletter-form" class="qb-newsletter-form flex flex-col sm:flex-row gap-0 transition-colors rounded-full overflow-hidden p-1.5">
+                <input type="email" required placeholder="Enter your email address" class="flex-1 bg-transparent border-none px-6 py-3.5 text-sm focus:outline-none text-white placeholder-stone-400">
+                <button type="submit" class="qb-newsletter-btn px-8 py-3.5 rounded-full uppercase tracking-widest text-[11px] cursor-pointer">Subscribe</button>
             </form>
         </div>
     </div>

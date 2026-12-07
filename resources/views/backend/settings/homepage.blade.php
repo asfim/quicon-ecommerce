@@ -97,7 +97,7 @@
                             <input type="text" name="title_line_1" class="form-control" value="{{ old('title_line_1', $heroConfig['title_line_1']) }}" required>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">Headline Line 2 (Velvet Wine Italic)</label>
+                            <label class="form-label">Headline Line 2 (Blush Rose Italic)</label>
                             <input type="text" name="title_line_2" class="form-control" value="{{ old('title_line_2', $heroConfig['title_line_2']) }}" required>
                         </div>
                     </div>

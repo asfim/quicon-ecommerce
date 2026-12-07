@@ -465,12 +465,15 @@
                         </p>
 
                         <div class="overflow-x-auto border border-stone-200">
+                            @php
+                                $isShoeSizeChart = !empty($sizeChartRows[0]['size']) && is_numeric(trim((string) $sizeChartRows[0]['size']));
+                            @endphp
                             <table class="w-full text-center border-collapse text-xs">
                                 <thead>
                                     <tr class="bg-stone-900 text-white uppercase tracking-wider text-[10px]">
-                                        <th class="py-3 px-3 border-b border-stone-800">Size</th>
-                                        <th class="py-3 px-3 border-b border-stone-800">Chest<br><span class="font-normal text-stone-300">(Inches)</span></th>
-                                        <th class="py-3 px-3 border-b border-stone-800">Length<br><span class="font-normal text-stone-300">(Inches)</span></th>
+                                        <th class="py-3 px-3 border-b border-stone-800">{{ $isShoeSizeChart ? 'EU Size' : 'Size' }}</th>
+                                        <th class="py-3 px-3 border-b border-stone-800">{{ $isShoeSizeChart ? 'Foot Length' : 'Chest' }}<br><span class="font-normal text-stone-300">{{ $isShoeSizeChart ? '(CM)' : '(Inches)' }}</span></th>
+                                        <th class="py-3 px-3 border-b border-stone-800">{{ $isShoeSizeChart ? 'Foot Length' : 'Length' }}<br><span class="font-normal text-stone-300">(Inches)</span></th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-stone-200">

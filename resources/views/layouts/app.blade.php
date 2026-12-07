@@ -42,7 +42,7 @@
 
     @stack('styles')
 </head>
-<body class="font-sans antialiased bg-[#FAF7F4] text-[#1B1412]">
+<body class="font-sans antialiased qb-page-surface">
 
     @if($dlEnabled && $gtmId !== '')
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ urlencode($gtmId) }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

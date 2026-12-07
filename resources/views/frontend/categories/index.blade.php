@@ -24,7 +24,7 @@
             </div>
 
             <h1 class="cat-hero-title">Shop By Category</h1>
-            <div style="width:64px;height:2.5px;background:#C89D66;border-radius:999px;margin:0 auto 16px;"></div>
+            <div class="qb-accent-bar" style="margin:0 auto 16px;"></div>
             <p class="cat-hero-sub">
                 Discover signature women's shoe silhouettes engineered for cloud-soft comfort, sculpted elegance, and effortless everyday poise.
             </p>

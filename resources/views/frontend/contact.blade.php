@@ -7,10 +7,10 @@
     $branding = \App\Models\HomepageSetting::branding();
     $siteName = $branding['site_name'];
 @endphp
-<div class="bg-[#FAF7F4] min-h-screen py-12 md:py-16">
+<div class="qb-page-surface min-h-screen py-12 md:py-16">
     <div class="container mx-auto px-4 md:px-8 max-w-4xl">
         <div class="text-center mb-12">
-            <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#9E2A3B] mb-2">Get In Touch</p>
+            <p class="text-[10px] font-bold uppercase tracking-[0.25em] qb-section-eyebrow mb-2">Get In Touch</p>
             <h1 class="text-3xl md:text-5xl font-serif text-stone-900">Contact {{ $siteName }}</h1>
         </div>
         <div class="bg-white border border-stone-200 p-8 md:p-10 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6 text-center">

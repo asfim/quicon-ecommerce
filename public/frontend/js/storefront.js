@@ -636,9 +636,9 @@
         toast.id = 'storefront-toast';
         toast.className = 'fixed bottom-5 right-5 text-white px-6 py-4 z-50 flex items-center text-xs font-bold uppercase tracking-widest shadow-xl rounded-sm';
         toast.style.backgroundColor = '#1B1412';
-        toast.style.borderLeft = '4px solid #C89D66';
+        toast.style.borderLeft = '4px solid #E7AAB9';
         toast.innerHTML =
-            '<svg class="w-5 h-5 mr-3" style="color:#C89D66;" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+            '<svg class="w-5 h-5 mr-3" style="color:#E7AAB9;" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
             '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>' +
             '<span></span>';
         toast.querySelector('span').textContent = message;
@@ -703,12 +703,12 @@
                             dropdown.innerHTML = matches
                                 .map(
                                     (p) =>
-                                        `<a href="${escapeHtml(p.url)}" style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid #f5f5f4;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#FBF1F2'" onmouseout="this.style.background='#fff'">` +
+                                        `<a href="${escapeHtml(p.url)}" style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid #f5f5f4;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#FDF3F6'" onmouseout="this.style.background='#fff'">` +
                                         `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" style="width:44px;height:52px;object-fit:cover;border-radius:8px;background:#f5f5f4;flex-shrink:0;">` +
                                         `<div style="flex:1;min-width:0;">` +
                                         `<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#776862;">${escapeHtml(p.category || 'Collection')}</div>` +
                                         `<div style="font-size:14px;font-weight:700;color:#1B1412;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${escapeHtml(p.name)}</div>` +
-                                        `<div style="font-size:14px;font-weight:800;color:#9E2A3B;margin-top:2px;">৳${escapeHtml(p.formatted_price || p.price)}</div>` +
+                                        `<div style="font-size:14px;font-weight:800;color:#A65268;margin-top:2px;">৳${escapeHtml(p.formatted_price || p.price)}</div>` +
                                         `</div></a>`
                                 )
                                 .join('');

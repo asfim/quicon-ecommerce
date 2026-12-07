@@ -19,12 +19,12 @@
             >
 
             <div class="relative z-10">
-                <span class="inline-block border border-[#C89D66]/50 bg-[#C89D66]/15 text-[#E8C594] text-[10px] font-bold uppercase tracking-[0.28em] px-3.5 py-1.5 mb-6">
+                <span class="inline-block qb-auth-badge text-[10px] font-bold uppercase tracking-[0.28em] px-3.5 py-1.5 mb-6">
                     Customer Membership
                 </span>
                 <h2 class="text-3xl md:text-4xl font-serif leading-tight text-white mb-4">
                     Join The<br>
-                    <span class="italic text-[#E8C594] font-normal">{{ $siteName }} Club.</span>
+                    <span class="italic qb-auth-accent font-normal">{{ $siteName }} Club.</span>
                 </h2>
                 <p class="text-xs md:text-sm text-stone-300 font-light leading-relaxed max-w-xs">
                     Register as a customer to enjoy faster checkout, order history tracking, and early access to seasonal footwear drops.

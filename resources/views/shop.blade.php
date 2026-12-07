@@ -38,7 +38,7 @@
             </div>
 
             <h1 class="cat-hero-title">The Collection</h1>
-            <div style="width:64px;height:2.5px;background:#C89D66;border-radius:999px;margin:0 auto 14px;"></div>
+            <div class="qb-accent-bar" style="margin:0 auto 14px;"></div>
             <p class="cat-hero-sub" style="margin-bottom: 22px;">
                 Explore our curated collection of women's flats, heels, mules, and dress shoes engineered with cloud-soft comfort.
             </p>
@@ -163,7 +163,7 @@
 
             <!-- Active Filters Indicator -->
             <div id="active-filters-bar" class="hidden shop-active-bar">
-                <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#9E2A3B;">Active Filters:</span>
+                <span class="qb-filter-label" style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;">Active Filters:</span>
                 <div id="active-filters-tags" class="flex flex-wrap gap-2"></div>
                 <button type="button" data-clear-filters class="shop-clear-btn ml-auto">Clear All</button>
             </div>
