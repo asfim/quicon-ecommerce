@@ -40,7 +40,6 @@
         <th style="width: 15%">Rating</th>
         <th style="width: 25%">Comment</th>
         <th style="width: 20%">Date</th>
-        <th>Homepage</th>
         <th style="width: 10%">Actions</th>
       </tr>
     </thead>
@@ -79,15 +78,6 @@
             <br>
             <small class="text-secondary">{{ $review->created_at->diffForHumans() }}</small>
           </td>
-          <td class="text-center">
-            <form action="{{ route('admin.reviews.toggle-homepage', $review) }}" method="POST" class="d-inline">
-              @csrf
-              @method('PATCH')
-              <button class="btn btn-sm text-nowrap {{ $review->show_on_homepage ? 'btn-success' : 'btn-outline-secondary' }}">
-                {{ $review->show_on_homepage ? 'Showing' : 'Show' }}
-              </button>
-            </form>
-          </td>
           <td>
             <form action="{{ route('admin.reviews.destroy', $review) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this review?')">
               @csrf 
@@ -100,7 +90,7 @@
         </tr>
       @empty
         <tr>
-          <td colspan="8" class="text-center py-4 text-muted">No reviews found.</td>
+          <td colspan="7" class="text-center py-4 text-muted">No reviews found.</td>
         </tr>
       @endforelse
     </tbody>

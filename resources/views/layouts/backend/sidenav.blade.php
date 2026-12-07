@@ -95,7 +95,7 @@
             @endcan
         @endcanany
 
-        @canany(['view-orders', 'view-coupons', 'view-reviews', 'view-blogs', 'view-pages', 'view-reports'])
+        @canany(['view-orders', 'view-coupons', 'view-reviews', 'view-testimonials', 'view-blogs', 'view-pages', 'view-reports'])
             <div class="nav-section-label">Sales &amp; Content</div>
             @can('view-orders')
                 <a href="{{ route('admin.orders.index') }}" class="nav-link-item {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
@@ -113,6 +113,12 @@
                 <a href="{{ route('admin.reviews.index') }}" class="nav-link-item {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
                     <i class="bi bi-star-fill"></i>
                     <span>Reviews</span>
+                </a>
+            @endcan
+            @can('view-testimonials')
+                <a href="{{ route('admin.testimonials.index') }}" class="nav-link-item {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
+                    <i class="bi bi-chat-quote-fill"></i>
+                    <span>Testimonials</span>
                 </a>
             @endcan
             @can('view-blogs')

@@ -4966,10 +4966,13 @@ main .qb-page-surface,
 }
 .qbr-quote { position: absolute; top: 8px; right: 22px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 84px; line-height: 1; color: rgba(var(--brand-primary-rgb), 0.18); }
 .qbr-stars { font-size: 15px; letter-spacing: 3px; color: var(--brand-primary); }
-.qbr-text { flex: 1; margin: 14px 0 22px; font-size: 14px; line-height: 1.75; color: #3F3230; overflow-wrap: anywhere; }
-.qbr-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
-.qbr-author { display: flex; align-items: center; gap: 12px; }
+.qbr-text { margin: 14px 0 22px; font-size: 14px; line-height: 1.75; color: #3F3230; overflow-wrap: anywhere; }
+.qbr-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; overflow: hidden; }
+.qbr-author { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.qbr-author > span:last-child { min-width: 0; }
 .qbr-avatar {
+    flex: none;
+    object-fit: cover;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -4989,7 +4992,6 @@ main .qb-page-surface,
     .qbr-section { padding: 48px 0; }
     .qbr-card { width: 78vw; padding: 22px 20px 20px; }
     .qbr-group { gap: 14px; padding-right: 14px; }
-    .qbr-track { animation-duration: 36s; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5279,6 +5281,153 @@ main .qb-page-surface,
     .qb-contact-container,
     .flash-container {
         padding: 0 16px;
+    }
+}
+
+/* ==========================================================================
+   Product Details Page (/product/{slug}) + Daraz-Style Hover Zoom
+   ========================================================================== */
+.pd-shell {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(203, 29, 78, 0.14);
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 24px 54px -26px rgba(27, 20, 18, 0.2),
+                0 8px 20px -12px rgba(203, 29, 78, 0.08);
+    backdrop-filter: blur(12px);
+}
+
+@media (max-width: 640px) {
+    .pd-shell {
+        padding: 16px;
+        border-radius: 22px;
+    }
+}
+
+.pd-media-stage {
+    border-radius: 22px;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #FFFFFF 0%, #FAF4F6 100%);
+    border: 1px solid rgba(203, 29, 78, 0.12);
+    cursor: zoom-in;
+}
+
+.pd-zoom-lens {
+    position: absolute;
+    z-index: 15;
+    pointer-events: none;
+    border: 1.5px solid rgba(203, 29, 78, 0.72);
+    background: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 8px 20px -8px rgba(203, 29, 78, 0.32),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+}
+
+.pd-zoom-pane {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 490px;
+    z-index: 30;
+    overflow: hidden;
+    border-radius: 22px;
+    background: radial-gradient(circle at center, #FFFFFF 0%, #FAF4F6 100%);
+    border: 1px solid rgba(203, 29, 78, 0.24);
+    box-shadow: 0 28px 60px -18px rgba(27, 20, 18, 0.28),
+                0 10px 24px -10px rgba(203, 29, 78, 0.16);
+    pointer-events: none;
+}
+
+.pd-zoom-pane-img {
+    display: block;
+    max-width: none !important;
+    object-fit: contain;
+    object-position: center;
+    padding: 12px;
+    will-change: transform;
+}
+
+.pd-zoom-hint {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 12;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(203, 29, 78, 0.2);
+    color: var(--brand-black);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 18px -8px rgba(27, 20, 18, 0.24);
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.pd-zoom-hint svg {
+    width: 13px;
+    height: 13px;
+    color: var(--brand-primary);
+}
+
+.pd-zoom-hint.is-faded {
+    opacity: 0;
+}
+
+@media (max-width: 1023px) {
+    .pd-media-stage {
+        cursor: default;
+    }
+    .pd-zoom-hint,
+    .pd-zoom-lens,
+    .pd-zoom-pane {
+        display: none !important;
+    }
+}
+
+.pd-thumb-btn {
+    border-radius: 14px;
+}
+
+.pd-qty-box {
+    border-radius: 999px;
+    border: 1px solid rgba(27, 20, 18, 0.18);
+    overflow: hidden;
+}
+
+.pd-action-btn {
+    border-radius: 999px !important;
+}
+
+.pd-trust-pill {
+    border-radius: 16px;
+    background: var(--brand-primary-soft);
+    border: 1px solid var(--brand-primary-border);
+}
+
+.pd-trust-pill svg {
+    color: var(--brand-primary);
+}
+
+.pd-section-card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(203, 29, 78, 0.14);
+    border-radius: 26px;
+    padding: 28px 34px;
+    box-shadow: 0 20px 44px -24px rgba(27, 20, 18, 0.18);
+    backdrop-filter: blur(12px);
+}
+
+@media (max-width: 640px) {
+    .pd-section-card {
+        padding: 20px 18px;
+        border-radius: 20px;
     }
 }
 

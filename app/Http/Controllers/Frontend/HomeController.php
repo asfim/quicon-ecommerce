@@ -7,8 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\HomepageSetting;
 use App\Models\Product;
-use App\Models\Review;
 use App\Models\SubCategory;
+use App\Models\Testimonial;
 use App\Services\BizmationService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -61,12 +61,10 @@ class HomeController extends Controller
         $standardConfig = HomepageSettingController::standardConfig();
         $newsletterConfig = HomepageSettingController::newsletterConfig();
         $reviewsConfig = HomepageSettingController::reviewsConfig();
-        $homepageReviews = Review::query()
-            ->with('product:id,name')
-            ->where('show_on_homepage', true)
+        $testimonials = Testimonial::query()
+            ->where('is_active', true)
             ->latest()
             ->latest('id')
-            ->take(10)
             ->get();
         $heroSlides = [];
         if (is_array($heroBanners)) {
@@ -248,7 +246,7 @@ class HomeController extends Controller
             'standardConfig',
             'newsletterConfig',
             'reviewsConfig',
-            'homepageReviews',
+            'testimonials',
             'heroSlides',
             'hotCategories',
             'trendingCategories',

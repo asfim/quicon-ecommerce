@@ -23,7 +23,7 @@
         class="group flex flex-col h-full bg-white p-2 md:p-3 border border-stone-100 hover:shadow-lg transition-all duration-300"
     >
         <a href="{{ route('product.details', $product->slug) }}" class="relative aspect-[4/5] bg-stone-50 mb-3 overflow-hidden block w-full shrink-0">
-            <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover object-center mix-blend-multiply group-hover:scale-105 transition-transform duration-700 ease-out">
+            <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}" class="w-full h-full object-contain object-center p-2 group-hover:scale-105 transition-transform duration-700 ease-out">
             <div class="absolute top-2 left-2 flex flex-col gap-1.5 z-10">
                 @if(!$inStock)
                     <span class="bg-stone-900/90 backdrop-blur text-white text-[9px] font-medium px-2 py-0.5 uppercase tracking-widest">Sold Out</span>
@@ -96,7 +96,7 @@
 @else
     <div data-home-product data-category="{{ $categorySlug }}" class="group relative flex flex-col h-full bg-white p-2 md:p-3 hover:shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] transition-shadow duration-300">
         <a href="{{ route('product.details', $product->slug) }}" class="relative aspect-[4/5] bg-slate-50 mb-4 overflow-hidden block shrink-0">
-            <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-700 ease-out">
+            <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}" class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-700 ease-out">
             <div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
                 @if(!$inStock)
                     <span class="bg-stone-900/90 backdrop-blur text-white text-[9px] font-medium px-2.5 py-1 uppercase tracking-widest">Sold Out</span>

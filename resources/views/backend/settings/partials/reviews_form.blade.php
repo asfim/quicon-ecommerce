@@ -2,19 +2,19 @@
     Admin: heading of the homepage customer reviews section.
 
     @param array<string, mixed> $reviewsConfig
-    @param int $homepageReviewCount
+    @param int $testimonialCount
 --}}
 <div class="stat-card">
     <h5 class="fw-bold text-dark mb-1"><i class="bi bi-chat-heart me-2 text-primary"></i>Customer Reviews Section</h5>
     <p class="text-muted small mb-3">The two sliding rows of reviews on the homepage.</p>
 
-    <div class="alert {{ $homepageReviewCount ? 'alert-success' : 'alert-warning' }} small">
-        @if($homepageReviewCount)
-            {{ $homepageReviewCount }} {{ \Illuminate\Support\Str::plural('review', $homepageReviewCount) }} switched on. The newest 10 are shown.
+    <div class="alert {{ $testimonialCount ? 'alert-success' : 'alert-warning' }} small">
+        @if($testimonialCount)
+            {{ $testimonialCount }} {{ \Illuminate\Support\Str::plural('testimonial', $testimonialCount) }} {{ $reviewsConfig['is_enabled'] ? 'showing.' : 'ready, but the section is switched off.' }}
         @else
-            No review is switched on yet, so the three built-in sample notes are shown.
+            No testimonial yet, so this section is hidden on the homepage.
         @endif
-        <a href="{{ route('admin.reviews.index') }}" class="alert-link">Choose reviews</a>
+        <a href="{{ route('admin.testimonials.index') }}" class="alert-link">Manage testimonials</a>
     </div>
 
     <form method="POST" action="{{ route('admin.settings.homepage.update', 'reviews_config') }}">

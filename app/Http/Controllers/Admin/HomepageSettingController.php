@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\HomepageSetting;
 use App\Models\NewsletterSubscriber;
-use App\Models\Review;
+use App\Models\Testimonial;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
@@ -330,7 +330,7 @@ class HomepageSettingController extends Controller implements HasMiddleware
         return view('backend.settings.homepage', compact('settings', 'heroConfig', 'standardConfig', 'standardIcons') + [
             'newsletterConfig' => self::newsletterConfig(),
             'reviewsConfig' => self::reviewsConfig(),
-            'homepageReviewCount' => Review::where('show_on_homepage', true)->count(),
+            'testimonialCount' => Testimonial::where('is_active', true)->count(),
             'subscribers' => NewsletterSubscriber::query()->latest('id')->paginate(20)->withQueryString(),
         ]);
     }

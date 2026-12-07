@@ -27,6 +27,7 @@ class RolePermissionSeeder extends Seeder
             'orders' => ['view', 'edit', 'delete'],
             'coupons' => ['view', 'create', 'edit', 'delete'],
             'reviews' => ['view', 'delete'],
+            'testimonials' => ['view', 'create', 'edit', 'delete'],
             'blogs' => ['view', 'create', 'edit', 'delete'],
             'staffs' => ['view', 'create', 'edit', 'delete'],
             'customers' => ['view', 'create', 'edit', 'delete'],

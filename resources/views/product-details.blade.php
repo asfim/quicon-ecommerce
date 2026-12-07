@@ -60,27 +60,27 @@
     data-free-shipping="{{ $product->is_free_shipping ? 'true' : 'false' }}"
     data-in-stock="{{ $inStock ? 'true' : 'false' }}"
     data-variants='@json($product->variants ?? [])'
-    class="bg-[#FAF9F6] min-h-screen py-8 pb-28 md:py-12 font-sans"
+    class="qb-page-surface min-h-screen py-8 pb-28 md:py-12 font-sans"
 >
-    <div class="container mx-auto md:px-8">
+    <div class="container mx-auto px-4 md:px-8 max-w-[1320px]">
 
         <!-- Breadcrumb -->
-        <nav class="text-[10px] uppercase tracking-[0.2em] px-4 md:px-1 text-stone-400 mb-6">
-            <a href="{{ route('home') }}" class="hover:text-rose-600 transition">Home</a>
-            <span class="mx-2">/</span>
+        <nav class="shop-breadcrumb mb-6" aria-label="Breadcrumb">
+            <a href="{{ route('home') }}">Home</a>
+            <span class="shop-breadcrumb-sep">/</span>
             @if($product->category)
-                <a href="{{ route('category.products', $product->category->id) }}" class="hover:text-rose-600 transition">{{ $categoryName }}</a>
-                <span class="mx-2">/</span>
+                <a href="{{ route('category.products', $product->category->id) }}">{{ $categoryName }}</a>
+                <span class="shop-breadcrumb-sep">/</span>
             @endif
             <span class="text-stone-900 font-bold">{{ $product->name }}</span>
         </nav>
 
         <!-- Main Product Section -->
-        <div class="flex flex-col lg:flex-row gap-8 lg:gap-16 bg-white p-1 md:p-10 border border-stone-200 shadow-sm">
+        <div class="pd-shell flex flex-col lg:flex-row gap-8 lg:gap-14 relative">
 
-            <!-- Left: Media Gallery (Video First if Available, then Images) -->
+            <!-- Left: Media Gallery (Video First if Available, then Images + Daraz Hover Zoom) -->
             <div class="w-full lg:w-1/2">
-                <div class="mb-4 bg-stone-50 overflow-hidden border border-stone-100 aspect-[4/5] flex items-center justify-center relative">
+                <div id="pd-media-stage" class="pd-media-stage mb-4 aspect-[4/5] flex items-center justify-center relative">
                     @if($hasVideo)
                         <div id="pd-main-video-wrap" class="w-full h-full bg-black">
                             @if($productVideoUrl)
@@ -100,12 +100,17 @@
                             @endif
                         </div>
                     @endif
-                    <img id="pd-main-image" src="{{ $galleryUrls[0] }}" alt="{{ $product->name }}" class="{{ $hasVideo ? 'hidden ' : '' }}w-full h-full object-cover object-center mix-blend-multiply transition duration-500">
-                    <div class="absolute top-3 left-3 flex flex-col gap-1 z-10 pointer-events-none">
+                    <img id="pd-main-image" src="{{ $galleryUrls[0] }}" alt="{{ $product->name }}" class="{{ $hasVideo ? 'hidden ' : '' }}w-full h-full object-contain object-center p-3 transition duration-500">
+                    <div id="pd-zoom-lens" class="pd-zoom-lens hidden" aria-hidden="true"></div>
+                    <div id="pd-zoom-hint" class="pd-zoom-hint {{ $hasVideo ? 'hidden' : '' }}" aria-hidden="true">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35zM10.5 7.5v6m-3-3h6"/></svg>
+                        <span>Hover to Zoom</span>
+                    </div>
+                    <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10 pointer-events-none">
                         @if(!$inStock)
-                            <span class="bg-stone-900/90 text-white text-[9px] font-bold px-2.5 py-1 uppercase tracking-widest shadow">Sold Out</span>
+                            <span class="bg-stone-900/90 text-white text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow">Sold Out</span>
                         @elseif($isOnSale)
-                            <span class="bg-rose-100 text-rose-800 text-[9px] font-bold px-2.5 py-1 uppercase tracking-widest shadow">Sale</span>
+                            <span class="bg-rose-100 text-rose-800 text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow">Sale</span>
                         @endif
                     </div>
                 </div>
@@ -117,7 +122,7 @@
                                 type="button"
                                 data-gallery-video="true"
                                 title="Play Product Video"
-                                class="flex-shrink-0 w-20 border border-stone-900 hover:border-stone-900 overflow-hidden transition flex flex-col bg-white"
+                                class="pd-thumb-btn flex-shrink-0 w-20 border border-stone-900 hover:border-stone-900 overflow-hidden transition flex flex-col bg-white"
                             >
                                 <div class="w-full h-20 overflow-hidden bg-stone-900 relative flex items-center justify-center">
                                     @if($productVideoUrl)
@@ -151,10 +156,10 @@
                                     data-variant-combo='@json($item['combo'])'
                                     title="{{ $item['label'] }}"
                                 @endif
-                                class="flex-shrink-0 w-20 border {{ (!$hasVideo && $index === 0) ? 'border-stone-900' : 'border-stone-200' }} hover:border-stone-900 overflow-hidden transition flex flex-col bg-white"
+                                class="pd-thumb-btn flex-shrink-0 w-20 border {{ (!$hasVideo && $index === 0) ? 'border-stone-900' : 'border-stone-200' }} hover:border-stone-900 overflow-hidden transition flex flex-col bg-white"
                             >
-                                <div class="w-full h-20 overflow-hidden bg-stone-50">
-                                    <img src="{{ $item['url'] }}" alt="{{ $item['label'] ?: ('Thumbnail ' . ($index + 1)) }}" class="w-full h-full object-cover mix-blend-multiply">
+                                <div class="w-full h-20 overflow-hidden bg-stone-50 p-1 flex items-center justify-center">
+                                    <img src="{{ $item['url'] }}" alt="{{ $item['label'] ?: ('Thumbnail ' . ($index + 1)) }}" class="w-full h-full object-contain">
                                 </div>
                                 @if(!empty($item['label']))
                                     <span class="block w-full text-[9px] font-bold uppercase tracking-wider text-stone-700 bg-stone-50 border-t border-stone-200 px-1 py-0.5 truncate text-center">
@@ -168,10 +173,19 @@
             </div>
 
             <!-- Right: Product Info & Actions -->
-            <div class="w-full lg:w-1/2 flex px-4 flex-col justify-between">
+            <div class="w-full lg:w-1/2 flex px-1 md:px-0 flex-col justify-between relative">
+                <!-- Daraz-Style Floating High-Magnification Zoom Preview Window -->
+                <div id="pd-zoom-pane" class="pd-zoom-pane hidden" aria-hidden="true">
+                    <img id="pd-zoom-pane-img" src="{{ $galleryUrls[0] }}" alt="" class="pd-zoom-pane-img">
+                </div>
                 <div>
-                    <p class="text-[10px] text-stone-400 font-bold uppercase tracking-[0.2em] mb-2">{{ $categoryName }}</p>
-                    <h1 class="text-2xl md:text-3xl font-serif text-stone-900 mb-3 leading-snug">{{ $product->name }}</h1>
+                    <div class="mb-3">
+                        <span class="mv-cat-eyebrow" style="margin-bottom:0;">
+                            <span class="mv-cat-eyebrow-dot"></span>
+                            {{ $categoryName }}
+                        </span>
+                    </div>
+                    <h1 class="text-2xl md:text-4xl font-serif text-stone-900 mb-3 leading-snug">{{ $product->name }}</h1>
 
                     <!-- Price Display -->
                     <div class="mb-1 flex items-baseline space-x-3">
@@ -183,7 +197,7 @@
                     </div>
 
                     @if($product->is_free_shipping)
-                        <span class="inline-flex mb-4 items-center bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1">
+                        <span class="inline-flex mb-4 items-center rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase tracking-widest px-3 py-1">
                             🚚 Free Delivery
                         </span>
                     @endif
@@ -251,39 +265,39 @@
 
                     @if($inStock)
                         <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-                            <div class="flex items-center border border-stone-300 h-12 w-full sm:w-28 bg-white shrink-0">
+                            <div class="pd-qty-box flex items-center h-12 w-full sm:w-28 bg-white shrink-0">
                                 <button type="button" data-qty-dec class="w-9 h-full text-stone-600 hover:bg-stone-100 font-bold transition">-</button>
                                 <input id="pd-qty-input" type="number" value="1" min="1" max="{{ $product->stock }}" class="w-full h-full text-center border-none focus:ring-0 text-stone-900 text-xs font-bold p-0 m-0">
                                 <button type="button" data-qty-inc class="w-9 h-full text-stone-600 hover:bg-stone-100 font-bold transition">+</button>
                             </div>
 
-                            <button type="button" data-add-to-bag class="w-full sm:flex-1 h-12 border border-stone-900 bg-white text-stone-900 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-stone-900 hover:text-white transition flex items-center justify-center">
+                            <button type="button" data-add-to-bag class="pd-action-btn w-full sm:flex-1 h-12 border border-stone-900 bg-white text-stone-900 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-stone-900 hover:text-white transition flex items-center justify-center">
                                 Add to Bag
                             </button>
 
-                            <button type="button" data-buy-now class="w-full sm:flex-1 h-12 bg-rose-700 text-white text-[10px] font-bold uppercase tracking-[0.2em] shadow-sm hover:bg-rose-800 transition flex items-center justify-center">
+                            <button type="button" data-buy-now class="pd-action-btn w-full sm:flex-1 h-12 bg-rose-700 text-white text-[10px] font-bold uppercase tracking-[0.2em] shadow-sm hover:bg-rose-800 transition flex items-center justify-center">
                                 ⚡ Buy Now
                             </button>
                         </div>
                     @else
-                        <div class="bg-stone-100 text-stone-600 text-xs font-bold uppercase tracking-widest py-4 text-center border border-stone-200">
+                        <div class="rounded-2xl bg-stone-100 text-stone-600 text-xs font-bold uppercase tracking-widest py-4 text-center border border-stone-200">
                             Currently Out of Stock
                         </div>
                     @endif
                 </div>
 
                 <!-- Trust Features -->
-                <div class="grid grid-cols-3 gap-2 mt-6 pt-5 border-t border-stone-100 text-center">
-                    <div class="p-2.5 bg-stone-50 border border-stone-100">
-                        <svg class="w-4 h-4 mx-auto mb-1 text-stone-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                <div class="grid grid-cols-3 gap-2.5 mt-6 pt-5 border-t border-stone-100 text-center">
+                    <div class="pd-trust-pill p-3">
+                        <svg class="w-4 h-4 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                         <span class="text-[8px] font-bold uppercase tracking-wider text-stone-700 block">Cash On Delivery</span>
                     </div>
-                    <div class="p-2.5 bg-stone-50 border border-stone-100">
-                        <svg class="w-4 h-4 mx-auto mb-1 text-stone-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    <div class="pd-trust-pill p-3">
+                        <svg class="w-4 h-4 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                         <span class="text-[8px] font-bold uppercase tracking-wider text-stone-700 block">Easy Return</span>
                     </div>
-                    <div class="p-2.5 bg-stone-50 border border-stone-100">
-                        <svg class="w-4 h-4 mx-auto mb-1 text-stone-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                    <div class="pd-trust-pill p-3">
+                        <svg class="w-4 h-4 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
                         <span class="text-[8px] font-bold uppercase tracking-wider text-stone-700 block">Secure Shipping</span>
                     </div>
                 </div>
@@ -298,7 +312,7 @@
 
         <!-- Full HTML Description Section -->
         @if(!empty($product->description) || !empty($product->specifications))
-            <div class="mt-8 bg-white p-6 md:p-10 border border-stone-200 shadow-sm">
+            <div class="pd-section-card mt-8">
                 <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-stone-900 mb-5 border-b border-stone-100 pb-3">Product Details &amp; Specifications</h2>
                 @if(!empty($product->description))
                     <div class="rich-text-content text-stone-700 text-sm md:text-base leading-relaxed font-light">
@@ -320,7 +334,7 @@
         @endif
 
         <!-- CUSTOMER REVIEWS SECTION -->
-        <div id="reviews" class="mt-8 bg-white p-6 md:p-10 border border-stone-200 shadow-sm">
+        <div id="reviews" class="pd-section-card mt-8">
             <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-stone-900 mb-6 border-b border-stone-100 pb-3">
                 Customer Reviews ({{ $product->reviews->count() }})
             </h2>
@@ -399,7 +413,7 @@
                     <label class="block text-[10px] font-bold uppercase tracking-widest text-stone-600 mb-1.5">Your Review</label>
                     <textarea name="comment" rows="3" required placeholder="Share your experience with the fit, fabric, and quality..." class="w-full bg-stone-50 border border-stone-200 px-3 py-2.5 text-xs text-stone-900 focus:border-stone-900 focus:ring-0">{{ old('comment') }}</textarea>
                 </div>
-                <button type="submit" class="bg-stone-900 text-white px-6 py-3 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-rose-900 transition">
+                <button type="submit" class="pd-action-btn bg-stone-900 text-white px-7 py-3 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-rose-900 transition">
                     Submit Review
                 </button>
             </form>
@@ -410,19 +424,19 @@
             <div class="mt-12 px-4 md:px-0">
                 <h2 class="text-xl md:text-2xl font-serif text-stone-900 text-center mb-8">You May Also Like</h2>
 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="shop-grid flash-grid">
                     @foreach($relatedProducts as $rel)
                         @php
                             $relEff = $rel->effective_price;
                             $relReg = $rel->regular_price;
                             $relSale = $relEff < $relReg;
                         @endphp
-                        <div class="group flex flex-col h-full bg-white p-2 border border-stone-200 hover:shadow-md transition-all duration-300">
+                        <div data-catalog-card class="group flex flex-col h-full bg-white p-2 border border-stone-200 transition-all duration-300">
                             <a href="{{ route('product.details', $rel->slug) }}" class="relative aspect-[4/5] bg-stone-50 mb-2.5 overflow-hidden block w-full shrink-0">
-                                <img src="{{ $rel->primary_image_url }}" alt="{{ $rel->name }}" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-700 ease-out">
+                                <img src="{{ $rel->primary_image_url }}" alt="{{ $rel->name }}" class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-700 ease-out">
                                 @if($relSale)
                                     <div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
-                                        <span class="bg-rose-100 text-rose-800 text-[9px] font-bold px-2.5 py-1 uppercase tracking-widest shadow">Sale</span>
+                                        <span class="bg-rose-100 text-rose-800 text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest shadow">Sale</span>
                                     </div>
                                 @endif
                             </a>

@@ -1195,12 +1195,81 @@
         const pricePrefixEl = document.getElementById('pd-price-prefix');
         const skuDisplayEl = document.getElementById('pd-sku-display');
         const mainImg = document.getElementById('pd-main-image');
+        const mediaStage = document.getElementById('pd-media-stage');
+        const zoomLens = document.getElementById('pd-zoom-lens');
+        const zoomPane = document.getElementById('pd-zoom-pane');
+        const zoomPaneImg = document.getElementById('pd-zoom-pane-img');
+        const zoomHint = document.getElementById('pd-zoom-hint');
         const mainVideoWrap = document.getElementById('pd-main-video-wrap');
         const mainVideoEl = document.getElementById('pd-main-video');
         const mainYoutubeEl = document.getElementById('pd-main-youtube');
         const videoThumbBtn = document.querySelector('[data-gallery-video]');
         const videoThumbPreview = document.getElementById('pd-video-thumb-preview');
         const thumbButtons = Array.from(document.querySelectorAll('[data-gallery-thumb]'));
+
+        // Daraz-Style Interactive Lens + Side Zoom Preview
+        function hideDarazZoom() {
+            if (zoomLens) zoomLens.classList.add('hidden');
+            if (zoomPane) zoomPane.classList.add('hidden');
+            if (zoomHint && mainImg && !mainImg.classList.contains('hidden')) {
+                zoomHint.classList.remove('is-faded');
+            }
+        }
+
+        function syncZoomSource(srcUrl) {
+            if (!zoomPaneImg || !srcUrl) return;
+            zoomPaneImg.src = srcUrl;
+        }
+
+        if (mediaStage && mainImg && zoomLens && zoomPane && zoomPaneImg) {
+            syncZoomSource(mainImg.getAttribute('src'));
+
+            mediaStage.addEventListener('mouseenter', () => {
+                if (mainImg.classList.contains('hidden') || window.innerWidth < 1024) return;
+                syncZoomSource(mainImg.currentSrc || mainImg.getAttribute('src'));
+                zoomLens.classList.remove('hidden');
+                zoomPane.classList.remove('hidden');
+                if (zoomHint) zoomHint.classList.add('is-faded');
+            });
+
+            mediaStage.addEventListener('mousemove', (e) => {
+                if (mainImg.classList.contains('hidden') || window.innerWidth < 1024) {
+                    hideDarazZoom();
+                    return;
+                }
+
+                const rect = mediaStage.getBoundingClientRect();
+                const paneRect = zoomPane.getBoundingClientRect();
+                if (!rect.width || !rect.height || !paneRect.width || !paneRect.height) return;
+
+                const zoomFactor = 2.4;
+                const lensW = rect.width / zoomFactor;
+                const lensH = rect.height / zoomFactor;
+                zoomLens.style.width = `${lensW}px`;
+                zoomLens.style.height = `${lensH}px`;
+
+                let lx = e.clientX - rect.left - lensW / 2;
+                let ly = e.clientY - rect.top - lensH / 2;
+                lx = Math.max(0, Math.min(rect.width - lensW, lx));
+                ly = Math.max(0, Math.min(rect.height - lensH, ly));
+
+                zoomLens.style.left = `${lx}px`;
+                zoomLens.style.top = `${ly}px`;
+
+                const fullW = rect.width * zoomFactor;
+                const fullH = rect.height * zoomFactor;
+                const maxOffsetX = Math.max(0, fullW - paneRect.width);
+                const maxOffsetY = Math.max(0, fullH - paneRect.height);
+                const pctX = lx / Math.max(1, rect.width - lensW);
+                const pctY = ly / Math.max(1, rect.height - lensH);
+
+                zoomPaneImg.style.width = `${fullW}px`;
+                zoomPaneImg.style.height = `${fullH}px`;
+                zoomPaneImg.style.transform = `translate(${-(pctX * maxOffsetX).toFixed(1)}px, ${-(pctY * maxOffsetY).toFixed(1)}px)`;
+            });
+
+            mediaStage.addEventListener('mouseleave', hideDarazZoom);
+        }
 
         // Capture 1st/2nd frame (~0.5s) as the uploaded video thumbnail preview
         if (videoThumbPreview) {
@@ -1229,6 +1298,8 @@
 
         function showMainVideo() {
             if (!mainVideoWrap) return;
+            hideDarazZoom();
+            if (zoomHint) zoomHint.classList.add('hidden');
             mainVideoWrap.classList.remove('hidden');
             if (mainImg) mainImg.classList.add('hidden');
             if (mainVideoEl) {
@@ -1255,7 +1326,9 @@
             if (mainImg) {
                 if (url) mainImg.src = url;
                 mainImg.classList.remove('hidden');
+                syncZoomSource(url || mainImg.getAttribute('src'));
             }
+            if (zoomHint) zoomHint.classList.remove('hidden');
         }
 
         function resolveVariantImageUrl(imgPath) {

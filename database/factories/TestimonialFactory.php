@@ -2,17 +2,15 @@
 
 namespace Database\Factories;
 
-use App\Models\Review;
+use App\Models\Testimonial;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<Review>
+ * @extends Factory<Testimonial>
  */
-class ReviewFactory extends Factory
+class TestimonialFactory extends Factory
 {
     /**
-     * A product_id must be given by the caller.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -20,7 +18,8 @@ class ReviewFactory extends Factory
         return [
             'name' => fake()->name(),
             'rating' => 5,
-            'comment' => fake()->sentence(12),
+            'description' => fake()->sentence(12),
+            'is_active' => true,
         ];
     }
 }

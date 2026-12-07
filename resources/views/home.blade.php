@@ -437,7 +437,7 @@
     @endif
 
     <!-- 5. CUSTOMER REVIEWS -->
-    @if($reviewsConfig['is_enabled'])
+    @if($reviewsConfig['is_enabled'] && $testimonials->isNotEmpty())
         @include('frontend.partials.reviews_section')
     @endif
 

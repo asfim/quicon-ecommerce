@@ -1,17 +1,34 @@
 <?php
 
 use App\Models\Admin;
-use App\Models\Brand;
-use App\Models\Category;
-use App\Models\Product;
-use App\Models\Review;
+use App\Models\Testimonial;
 use Database\Seeders\RolePermissionSeeder;
+use Database\Seeders\TestimonialSeeder;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
-test('customer notes scroll in two opposite rows of five cards', function () {
+beforeEach(function () {
+    $this->withoutMiddleware(ValidateCsrfToken::class);
+    $this->seed(RolePermissionSeeder::class);
+    Storage::fake('public');
+
+    $this->admin = Admin::create(['email' => 'testimonial-admin@example.com', 'password' => bcrypt('password123')]);
+    $this->admin->assignRole('Super Admin');
+});
+
+function testimonialPhoto(): UploadedFile
+{
+    return UploadedFile::fake()->createWithContent('face.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='));
+}
+
+test('testimonials scroll in two opposite rows of at least five cards', function () {
+    $this->seed(TestimonialSeeder::class);
+
     $content = $this->get(route('home'))
         ->assertSuccessful()
         ->assertSee('Customer Notes')
+        ->assertSee('Nusrat Jahan')
         ->assertSee('qbr-row is-rightward', false)
         ->assertSee('qbr-row is-leftward', false)
         ->getContent();
@@ -20,81 +37,75 @@ test('customer notes scroll in two opposite rows of five cards', function () {
     expect(substr_count($content, 'class="qbr-card"'))->toBe(20);
 });
 
-function homeReviewProduct(): Product
-{
-    return Product::create([
-        'name' => 'Rose Slingback',
-        'slug' => 'rose-slingback',
-        'sku' => 'ROSE-1',
-        'category_id' => Category::create(['name' => 'Heels', 'is_active' => true])->id,
-        'brand_id' => Brand::create(['name' => 'Quicon', 'is_active' => true])->id,
-        'price' => 1500,
-        'stock' => 5,
-        'is_active' => true,
-    ]);
-}
+test('the section is hidden without a visible testimonial', function () {
+    Testimonial::factory()->create(['is_active' => false]);
 
-function reviewsAdmin(): Admin
-{
-    test()->seed(RolePermissionSeeder::class);
-    $admin = Admin::create(['email' => 'reviews-admin@example.com', 'password' => bcrypt('password123')]);
-    $admin->assignRole('Super Admin');
-
-    return $admin;
-}
-
-test('only reviews the admin switches on replace the sample notes', function () {
-    $this->withoutMiddleware(ValidateCsrfToken::class);
-    $product = homeReviewProduct();
-    $review = Review::factory()->create(['product_id' => $product->id, 'name' => 'Real Buyer', 'comment' => 'Fits me well']);
-
-    $this->get(route('home'))->assertSee('Nusrat Jahan')->assertDontSee('Fits me well');
-
-    $this->actingAs(reviewsAdmin(), 'admin')
-        ->patch(route('admin.reviews.toggle-homepage', $review))
-        ->assertSessionHas('success');
-
-    $this->get(route('home'))
-        ->assertSee('Fits me well')
-        ->assertSee('Rose Slingback')
-        ->assertDontSee('Nusrat Jahan')
-        ->assertDontSee('Verified Buyer');
+    $this->get(route('home'))->assertSuccessful()->assertDontSee('class="qbr-section"', false);
 });
 
-test('the public review form cannot put a review on the homepage', function () {
-    $this->withoutMiddleware(ValidateCsrfToken::class);
-    $product = homeReviewProduct();
+test('admin adds, edits and deletes a testimonial with its image', function () {
+    $this->actingAs($this->admin, 'admin')
+        ->get(route('admin.testimonials.create'))
+        ->assertSuccessful()
+        ->assertSee('name="description"', false);
 
-    $this->post(route('product.review.store', $product), [
-        'name' => 'Spammer', 'rating' => 5, 'comment' => 'Buy cheap stuff', 'show_on_homepage' => 1,
-    ]);
+    $this->actingAs($this->admin, 'admin')
+        ->post(route('admin.testimonials.store'), [
+            'name' => 'Mitu Akter', 'rating' => 4, 'description' => 'Very comfortable', 'image' => testimonialPhoto(), 'is_active' => '1',
+        ])
+        ->assertRedirect(route('admin.testimonials.index'));
 
-    expect(Review::sole()->show_on_homepage)->toBeFalse();
+    $testimonial = Testimonial::sole();
+    $firstImage = $testimonial->image;
+    Storage::disk('public')->assertExists($firstImage);
+    $this->get(route('home'))->assertSee('Very comfortable')->assertSee('storage/'.$firstImage, false);
+
+    $this->actingAs($this->admin, 'admin')->get(route('admin.testimonials.index'))->assertSee('Mitu Akter');
+    $this->actingAs($this->admin, 'admin')->get(route('admin.testimonials.edit', $testimonial))->assertSee('Remove image');
+
+    $this->actingAs($this->admin, 'admin')
+        ->put(route('admin.testimonials.update', $testimonial), [
+            'name' => 'Mitu Akter', 'rating' => 5, 'description' => 'Still love them', 'image' => testimonialPhoto(), 'is_active' => '1',
+        ])
+        ->assertSessionHasNoErrors();
+
+    $testimonial->refresh();
+    expect($testimonial->description)->toBe('Still love them')->and($testimonial->rating)->toBe(5);
+    Storage::disk('public')->assertMissing($firstImage);
+
+    $this->actingAs($this->admin, 'admin')->delete(route('admin.testimonials.destroy', $testimonial));
+
+    expect(Testimonial::count())->toBe(0);
+    Storage::disk('public')->assertMissing($testimonial->image);
 });
 
-test('guests cannot switch a review on', function () {
-    $this->withoutMiddleware(ValidateCsrfToken::class);
-    $review = Review::factory()->create(['product_id' => homeReviewProduct()->id]);
+test('invalid testimonials are rejected', function () {
+    $this->actingAs($this->admin, 'admin')
+        ->post(route('admin.testimonials.store'), ['name' => '', 'rating' => 6, 'description' => ''])
+        ->assertSessionHasErrors(['name', 'rating', 'description']);
+});
 
-    $this->patch(route('admin.reviews.toggle-homepage', $review))->assertRedirect();
+test('guests and admins without permission cannot manage testimonials', function () {
+    $this->get(route('admin.testimonials.index'))->assertRedirect();
 
-    expect($review->fresh()->show_on_homepage)->toBeFalse();
+    $plain = Admin::create(['email' => 'plain-admin@example.com', 'password' => bcrypt('password123')]);
+    $this->actingAs($plain, 'admin')
+        ->post(route('admin.testimonials.store'), ['name' => 'A', 'rating' => 5, 'description' => 'B'])
+        ->assertForbidden();
 });
 
 test('admin edits the heading and can hide the section', function () {
-    $this->withoutMiddleware(ValidateCsrfToken::class);
-    $admin = reviewsAdmin();
+    Testimonial::factory()->create();
 
-    $this->actingAs($admin, 'admin')
+    $this->actingAs($this->admin, 'admin')
         ->post(route('admin.settings.homepage.update', 'reviews_config'), ['is_enabled' => '1', 'title' => 'Happy Feet'])
         ->assertSessionHasNoErrors();
     $this->get(route('home'))->assertSee('Happy Feet')->assertDontSee('Loved Across Bangladesh');
 
-    $this->actingAs($admin, 'admin')
+    $this->actingAs($this->admin, 'admin')
         ->get(route('admin.settings.homepage', ['tab' => 'reviews_config']))
-        ->assertSee('Choose reviews');
-    $this->actingAs($admin, 'admin')->get(route('admin.reviews.index'))->assertSuccessful();
+        ->assertSee('Manage testimonials');
 
-    $this->actingAs($admin, 'admin')->post(route('admin.settings.homepage.update', 'reviews_config'), ['title' => 'Off']);
+    $this->actingAs($this->admin, 'admin')->post(route('admin.settings.homepage.update', 'reviews_config'), ['title' => 'Off']);
     $this->get(route('home'))->assertDontSee('class="qbr-section"', false);
 });

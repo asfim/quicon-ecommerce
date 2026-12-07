@@ -1,26 +1,14 @@
 {{--
-    Homepage "Customer Notes": two rows of cards that scroll in opposite directions.
-    Shows the reviews switched on in Admin > Reviews. Until one is switched on, sample notes are shown.
+    Homepage testimonials: two rows of cards that scroll in opposite directions.
+    Content comes from Admin > Testimonials.
 
     @param array<string, mixed> $reviewsConfig
-    @param \Illuminate\Support\Collection<int, \App\Models\Review> $homepageReviews
+    @param \Illuminate\Support\Collection<int, \App\Models\Testimonial> $testimonials Never empty.
 --}}
 @php
-    $reviews = $homepageReviews->isNotEmpty()
-        ? $homepageReviews->map(fn ($review) => [
-            'name' => $review->name,
-            'rating' => $review->rating,
-            'comment' => $review->comment,
-            'label' => $review->product?->name,
-        ])->all()
-        : [
-            ['name' => 'Nusrat Jahan', 'rating' => 5, 'label' => 'Verified Buyer', 'comment' => 'The slingback heels look straight out of a luxury boutique and the cushioned insole kept my feet completely pain-free through an entire wedding reception!'],
-            ['name' => 'Tasnim Rahman', 'rating' => 5, 'label' => 'Verified Buyer', 'comment' => 'Ordered two pairs of everyday flats in size 38. True-to-size fit, super soft lining with zero shoe bite, and delivery inside Dhaka was so quick.'],
-            ['name' => 'Farzana Karim', 'rating' => 5, 'label' => 'Verified Buyer', 'comment' => 'Elegant finish, rich maroon and coffee shades, and thoughtful packaging. QuiconBD has easily become my favorite women\'s shoe store in Bangladesh.'],
-        ];
-
-    // Five cards a row: the second row continues where the first stopped, cycling when there are few.
-    $rows = collect([0, 5])->map(fn (int $start) => collect(range($start, $start + 4))->map(fn (int $i) => $reviews[$i % count($reviews)]));
+    // At least five cards a row, cycling when there are few; the second row continues where the first stopped.
+    $perRow = max(5, (int) ceil($testimonials->count() / 2));
+    $rows = collect([0, $perRow])->map(fn (int $start) => collect(range($start, $start + $perRow - 1))->map(fn (int $i) => $testimonials[$i % $testimonials->count()]));
 @endphp
 <section class="qbr-section" aria-labelledby="qbr-heading">
     <div class="qbr-head">
@@ -35,20 +23,23 @@
 
     @foreach($rows as $row => $cards)
         <div class="qbr-row {{ $row === 0 ? 'is-rightward' : 'is-leftward' }}">
-            <div class="qbr-track">
+            <div class="qbr-track" style="animation-duration: {{ $perRow * 9 }}s">
                 {{-- The second, identical group makes the loop seamless. --}}
                 @foreach([false, true] as $isCopy)
                     <ul class="qbr-group" @if($isCopy) aria-hidden="true" @endif>
-                        @foreach($cards as $review)
+                        @foreach($cards as $testimonial)
                             <li class="qbr-card">
                                 <span class="qbr-quote" aria-hidden="true">&ldquo;</span>
-                                <div class="qbr-stars" role="img" aria-label="{{ $review['rating'] }} out of 5 stars">{{ str_repeat('★', $review['rating']) }}</div>
-                                <p class="qbr-text">{{ $review['comment'] }}</p>
+                                <div class="qbr-stars" role="img" aria-label="{{ $testimonial->rating }} out of 5 stars">{{ str_repeat('★', $testimonial->rating) }}</div>
+                                <p class="qbr-text">{{ $testimonial->description }}</p>
                                 <div class="qbr-author">
-                                    <span class="qbr-avatar" aria-hidden="true">{{ mb_substr($review['name'], 0, 1) }}</span>
+                                    @if($testimonial->image_url)
+                                    <img src="{{ $testimonial->image_url }}" alt="" class="qbr-avatar" loading="lazy">
+                                    @else
+                                    <span class="qbr-avatar" aria-hidden="true">{{ mb_substr($testimonial->name, 0, 1) }}</span>
+                                    @endif
                                     <span>
-                                        <span class="qbr-name">{{ $review['name'] }}</span>
-                                        <span class="qbr-badge">{{ $review['label'] }}</span>
+                                        <span class="qbr-name">{{ $testimonial->name }}</span>
                                     </span>
                                 </div>
                             </li>

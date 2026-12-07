@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\RoleController as AdminRoleController;
 use App\Http\Controllers\Admin\SizeChartController;
 use App\Http\Controllers\Admin\SmsSettingController;
 use App\Http\Controllers\Admin\SubCategoryController as AdminSubCategoryController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Backend\Auth\LoginController as AdminLoginController;
 use App\Http\Controllers\Backend\DashboardController as AdminDashboardController;
@@ -191,9 +192,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         });
 
         Route::middleware('permission:view-reviews|delete-reviews,admin')->group(function () {
-            Route::patch('reviews/{review}/homepage', [App\Http\Controllers\Admin\ReviewController::class, 'toggleHomepage'])->name('reviews.toggle-homepage');
             Route::resource('reviews', App\Http\Controllers\Admin\ReviewController::class)->only(['index', 'destroy']);
         });
+
+        Route::resource('testimonials', TestimonialController::class)->except('show');
 
         Route::middleware('permission:view-blogs|create-blogs|edit-blogs|delete-blogs,admin')->group(function () {
             Route::resource('blog-posts', BlogPostController::class);
