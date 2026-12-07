@@ -329,29 +329,33 @@
                         $catDesc = $category->description ?: ('Explore our signature ' . strtolower($category->name) . ' crafted for cushioned comfort and modern femininity.');
                     @endphp
                     <a href="{{ route('category.products', $category->id) }}" class="mv-cat-card">
-                        <img src="{{ $catImage }}" alt="{{ $category->name }}" class="mv-cat-card-img" loading="lazy">
-                        <div class="mv-cat-card-scrim" aria-hidden="true"></div>
-                        <div class="mv-cat-card-glow" aria-hidden="true"></div>
-                        <div class="mv-cat-card-border" aria-hidden="true"></div>
+                        <div class="mv-cat-card-media">
+                            <img src="{{ $catImage }}" alt="{{ $category->name }}" class="mv-cat-card-img" loading="lazy">
+                            <div class="mv-cat-card-scrim" aria-hidden="true"></div>
+                            <div class="mv-cat-card-glow" aria-hidden="true"></div>
 
-                        <div class="mv-cat-card-top">
-                            <div class="mv-cat-card-meta">
-                                <span class="mv-cat-index">{{ $catNumber }}</span>
-                                <span class="mv-cat-count-pill">
-                                    {{ $catCount }} {{ \Illuminate\Support\Str::plural('Style', $catCount) }}
-                                </span>
+                            <div class="mv-cat-card-top">
+                                <div class="mv-cat-card-meta">
+                                    <span class="mv-cat-index">{{ $catNumber }}</span>
+                                    <span class="mv-cat-count-pill">
+                                        {{ $catCount }} {{ \Illuminate\Support\Str::plural('Style', $catCount) }}
+                                    </span>
+                                </div>
+
+                                @if($category->is_trending)
+                                    <span class="mv-cat-trending-pill">
+                                        <span class="mv-cat-trending-dot"></span>
+                                        Trending
+                                    </span>
+                                @endif
                             </div>
-
-                            @if($category->is_trending)
-                                <span class="mv-cat-trending-pill">
-                                    <span class="mv-cat-trending-dot"></span>
-                                    Trending
-                                </span>
-                            @endif
                         </div>
 
                         <div class="mv-cat-card-bottom">
-                            <span class="mv-cat-card-line" aria-hidden="true"></span>
+                            <div class="mv-cat-card-bottom-head">
+                                <span class="mv-cat-card-line" aria-hidden="true"></span>
+                                <span class="mv-cat-card-kicker">Collection {{ $catNumber }}</span>
+                            </div>
                             <h3 class="mv-cat-card-title">{{ $category->name }}</h3>
                             <p class="mv-cat-card-desc">{{ $catDesc }}</p>
 
