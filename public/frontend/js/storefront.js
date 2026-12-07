@@ -802,10 +802,37 @@
 
         const newsletterForm = document.getElementById('newsletter-form');
         if (newsletterForm) {
+            const status = document.querySelector('[data-newsletter-status]');
+            const button = newsletterForm.querySelector('button[type="submit"]');
+
             newsletterForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                newsletterForm.reset();
-                showToast('Welcome to the QuiconBD Style Club!');
+                button.disabled = true;
+
+                fetch(newsletterForm.action, {
+                    method: 'POST',
+                    headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    body: new FormData(newsletterForm),
+                })
+                    .then((response) => response.json().catch(() => ({})).then((data) => ({ response, data })))
+                    .then(({ response, data }) => {
+                        if (!response.ok) {
+                            const fieldError = data.errors && data.errors.email ? data.errors.email[0] : null;
+                            status.textContent = response.status === 429
+                                ? 'Too many tries. Please wait a minute and try again.'
+                                : (fieldError || 'Could not subscribe. Please refresh the page and try again.');
+                            return;
+                        }
+                        newsletterForm.reset();
+                        status.textContent = data.message;
+                        showToast(data.message);
+                    })
+                    .catch(() => {
+                        status.textContent = 'Could not subscribe. Please check your connection and try again.';
+                    })
+                    .finally(() => {
+                        button.disabled = false;
+                    });
             });
         }
 
@@ -2592,7 +2619,28 @@
         });
     }
 
+    // ------------------------------------------
+    // Home "QuiconBD Standard": reveal on scroll (content stays visible without JS)
+    // ------------------------------------------
+    function initStandardReveal() {
+        const section = document.querySelector('[data-qbs-reveal]');
+        if (!section || !('IntersectionObserver' in window)
+            || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        section.classList.add('qbs-anim');
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                section.classList.add('is-visible');
+                observer.disconnect();
+            }
+        }, { threshold: 0.12 });
+        observer.observe(section);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+        initStandardReveal();
         captureUtmParams();
         updateCartBadges();
         initPageMarketingTracking();

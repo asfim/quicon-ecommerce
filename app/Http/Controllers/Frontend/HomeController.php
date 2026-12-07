@@ -57,6 +57,8 @@ class HomeController extends Controller
     {
         $heroBanners = HomepageSetting::get('hero_banners', []);
         $heroConfig = HomepageSettingController::heroConfig();
+        $standardConfig = HomepageSettingController::standardConfig();
+        $newsletterConfig = HomepageSettingController::newsletterConfig();
         $heroSlides = [];
         if (is_array($heroBanners)) {
             foreach ($heroBanners as $bannerPath) {
@@ -234,6 +236,8 @@ class HomeController extends Controller
         return view('home', compact(
             'heroBanners',
             'heroConfig',
+            'standardConfig',
+            'newsletterConfig',
             'heroSlides',
             'hotCategories',
             'trendingCategories',

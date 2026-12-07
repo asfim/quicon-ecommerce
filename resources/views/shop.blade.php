@@ -24,36 +24,42 @@
 
 <div class="shop-page font-sans">
 
-    <!-- Luxury Obsidian Editorial Hero -->
-    <section class="cat-hero">
-        <div class="cat-hero-inner" style="padding-top: 44px; padding-bottom: 52px;">
-            <nav class="cat-breadcrumb" aria-label="Breadcrumb">
+    <!-- Airy Editorial Boutique Header (Matches Home Page Palette) -->
+    <section class="shop-hero">
+        <div class="shop-hero-glow" aria-hidden="true"></div>
+        <div class="shop-hero-inner">
+            <nav class="shop-breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">Home</a>
-                <span class="cat-breadcrumb-sep">/</span>
-                <span style="color:#ffffff;">The Collection</span>
+                <span class="shop-breadcrumb-sep">/</span>
+                <span>The Collection</span>
             </nav>
 
             <div>
-                <span class="cat-eyebrow">QuiconBD Archive</span>
+                <span class="mv-cat-eyebrow">
+                    <span class="mv-cat-eyebrow-dot"></span>
+                    QuiconBD Archive
+                </span>
             </div>
 
-            <h1 class="cat-hero-title">The Collection</h1>
-            <div class="qb-accent-bar" style="margin:0 auto 14px;"></div>
-            <p class="cat-hero-sub" style="margin-bottom: 22px;">
+            <h1 class="shop-hero-title">The <span>Collection</span></h1>
+            <div class="qb-accent-bar" style="margin:0 auto 16px;"></div>
+            <p class="shop-hero-sub">
                 Explore our curated collection of women's flats, heels, mules, and dress shoes engineered with cloud-soft comfort.
             </p>
 
-            <div class="cat-hero-stats">
-                <span class="cat-stat-item">
-                    <span class="cat-stat-dot"></span>
+            <div class="shop-hero-stats">
+                <span class="shop-stat-item">
+                    <span class="shop-stat-dot"></span>
                     <strong>{{ $totalCount }}</strong> {{ \Illuminate\Support\Str::plural('Piece', $totalCount) }} Available
                 </span>
-                <span class="cat-stat-item">
-                    <span class="cat-stat-dot"></span>
+                <span class="shop-stat-sep" aria-hidden="true"></span>
+                <span class="shop-stat-item">
+                    <span class="shop-stat-dot"></span>
                     <strong>{{ $categories->count() }}</strong> {{ \Illuminate\Support\Str::plural('Category', $categories->count()) }}
                 </span>
-                <span class="cat-stat-item">
-                    <span class="cat-stat-dot"></span>
+                <span class="shop-stat-sep" aria-hidden="true"></span>
+                <span class="shop-stat-item">
+                    <span class="shop-stat-dot"></span>
                     Cash On Delivery
                 </span>
             </div>

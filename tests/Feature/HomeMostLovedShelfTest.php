@@ -101,3 +101,13 @@ test('most loved pairs shelf shows discounted price with the original price', fu
         ->assertSee('৳1,500')
         ->assertSee('৳2,000');
 });
+
+test('the QuiconBD standard section renders its features and shop link', function () {
+    $this->get(route('home'))
+        ->assertSuccessful()
+        ->assertSee('class="qbs-section"', false)
+        ->assertSee('The QuiconBD Standard')
+        ->assertSee('Multi-Layer Memory Foam')
+        ->assertSee('Precision EU 36–41 Fit')
+        ->assertSee('href="/shop" class="qbs-button"', false);
+});

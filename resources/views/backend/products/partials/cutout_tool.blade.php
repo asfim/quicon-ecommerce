@@ -35,9 +35,9 @@
 </div>
 
 <style>
-    .cutout-tool { border: 1px dashed #b7c9b9; border-radius: 12px; padding: 10px 12px; background: #f7faf7; }
-    .cutout-preview { display: inline-block; padding: 10px 14px 0; border-radius: 10px; background: linear-gradient(180deg, #8DA88F, #7F9B82); }
-    .cutout-preview img { display: block; max-height: 110px; max-width: 220px; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
+    .cutout-tool { border: 1px dashed #F5C6D4; border-radius: 12px; padding: 10px 12px; background: #FDF7F9; }
+    .cutout-preview { display: inline-block; padding: 10px 14px 0; border-radius: 10px; background: linear-gradient(180deg, #FCF1F4 0%, #F6DDE5 70%, #EBC4D0 100%); }
+    .cutout-preview img { display: block; max-height: 110px; max-width: 220px; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(70,24,38,.28)); }
 </style>
 
 <script type="module">

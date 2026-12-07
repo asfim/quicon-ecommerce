@@ -35,6 +35,7 @@
                     <span class="mlp-plinth-wordmark">{{ $boxBrandName }}</span>
                 @endif
             </span>
+            <span class="mlp-plinth-base"></span>
         </div>
     </div>
     <div class="mlp-info">

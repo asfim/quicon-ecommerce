@@ -34,6 +34,7 @@ use App\Http\Controllers\Frontend\DashboardController as UserDashboardController
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\LandingPageController;
 use App\Http\Controllers\Frontend\MarketingTrackingController;
+use App\Http\Controllers\Frontend\NewsletterController;
 use App\Http\Controllers\Frontend\OrderController;
 use App\Http\Controllers\Frontend\PageController as FrontendPageController;
 use App\Http\Controllers\Frontend\ReviewController;
@@ -74,6 +75,10 @@ Route::controller(SslcommerzController::class)
         Route::post('ipn', 'ipn')->name('ipn');
     });
 Route::post('/product/{product}/review', [ReviewController::class, 'store'])->name('product.review.store');
+
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])
+    ->middleware('throttle:6,1')
+    ->name('newsletter.subscribe');
 
 /* ========== Meta CAPI & BizMation Real-Time Tracking ========== */
 Route::post('/meta-capi/track', [MarketingTrackingController::class, 'trackMetaCapi'])
@@ -122,6 +127,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::middleware('permission:manage-homepage-settings,admin')->group(function () {
             Route::get('settings/homepage', [AdminHomepageSettingController::class, 'index'])->name('settings.homepage');
             Route::post('settings/homepage/{section}', [AdminHomepageSettingController::class, 'update'])->name('settings.homepage.update');
+            Route::get('settings/newsletter-subscribers/export', [AdminHomepageSettingController::class, 'exportSubscribers'])->name('settings.subscribers.export');
+            Route::delete('settings/newsletter-subscribers/{subscriber}', [AdminHomepageSettingController::class, 'destroySubscriber'])->name('settings.subscribers.destroy');
         });
 
         Route::middleware('permission:manage-company-settings,admin')->group(function () {

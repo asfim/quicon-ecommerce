@@ -3,19 +3,38 @@
 @section('title', $post->title)
 
 @section('content')
-<div class="bg-[#FAF9F6] min-h-screen py-12 md:py-16">
-    <div class="container mx-auto px-4 md:px-8 max-w-4xl">
-        <a href="{{ route('blogs.index') }}" class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400 hover:text-stone-900">← Back to Journal</a>
-        <article class="bg-white border border-stone-200 p-6 md:p-10 mt-6 shadow-sm">
-            <p class="text-[10px] uppercase tracking-[0.2em] text-amber-700 mb-2">{{ $post->created_at?->format('M d, Y') }}</p>
-            <h1 class="text-3xl md:text-4xl font-serif text-stone-900 mb-6">{{ $post->title }}</h1>
-            @if($post->image)
-                <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" class="w-full max-h-[420px] object-cover mb-8">
+<div class="qbj-page">
+    <article>
+        <header class="qbj-hero qbj-hero-article">
+            <a href="{{ route('blogs.index') }}" class="qbj-back">&larr; Back to Journal</a>
+            <h1>{{ $post->title }}</h1>
+            <p class="qbj-meta">{{ $post->created_at?->format('d M Y') }} &middot; {{ $post->reading_minutes }} min read</p>
+        </header>
+
+        <div class="qbj-article">
+            @if($post->image_url)
+                <img src="{{ $post->image_url }}" alt="{{ $post->title }}" class="qbj-cover">
             @endif
-            <div class="rich-text-content text-stone-700 text-sm md:text-base leading-relaxed">
-                {!! $post->content !!}
+            <p class="qbj-lead">{{ strip_tags($post->summary) }}</p>
+            <div class="qbj-prose">
+                {!! $post->body_html !!}
             </div>
-        </article>
-    </div>
+            <div class="qbj-cta">
+                <p>Found your style?</p>
+                <a href="{{ route('shop') }}" class="qbj-button">Shop The Collection <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </div>
+    </article>
+
+    @if($recentPosts->isNotEmpty())
+        <section class="qbj-wrap qbj-related" aria-labelledby="qbj-related-heading">
+            <h2 id="qbj-related-heading">More From The Journal</h2>
+            <div class="qbj-grid">
+                @foreach($recentPosts as $recent)
+                    @include('frontend.blogs.partials.card', ['post' => $recent])
+                @endforeach
+            </div>
+        </section>
+    @endif
 </div>
 @endsection

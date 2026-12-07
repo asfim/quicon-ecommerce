@@ -15,7 +15,8 @@ class BlogController extends Controller
     {
         $posts = BlogPost::where('is_active', true)
             ->latest()
-            ->paginate(6);
+            ->latest('id')
+            ->paginate(7);
 
         return view('frontend.blogs.index', compact('posts'));
     }
@@ -32,11 +33,11 @@ class BlogController extends Controller
         // Increment post views counter
         $post->increment('views');
 
-        // Fetch recent posts for sidebar widget
+        // Posts suggested under the article
         $recentPosts = BlogPost::where('is_active', true)
             ->where('id', '!=', $post->id)
             ->latest()
-            ->take(5)
+            ->take(3)
             ->get();
 
         return view('frontend.blogs.show', compact('post', 'recentPosts'));

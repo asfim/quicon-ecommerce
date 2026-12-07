@@ -106,7 +106,8 @@ test('all core QuiconBD storefront pages render successfully', function () {
 
     $this->get(route('categories.index'))
         ->assertSuccessful()
-        ->assertSee('Shop By Category')
+        ->assertSee('Shop By')
+        ->assertSee('Category')
         ->assertSee($this->category->name);
 
     $this->get(route('category.products', $this->category->id))

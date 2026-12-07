@@ -73,13 +73,25 @@
                    class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3 {{ $tab === 'hero_config' ? 'active' : '' }}">
                     <span class="small fw-semibold"><i class="bi bi-type-h1 me-2"></i>Hero Text &amp; Buttons</span>
                 </a>
+                <a href="{{ route('admin.settings.homepage', ['tab' => 'standard_config']) }}"
+                   class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3 {{ $tab === 'standard_config' ? 'active' : '' }}">
+                    <span class="small fw-semibold"><i class="bi bi-award me-2"></i>QuiconBD Standard</span>
+                </a>
+                <a href="{{ route('admin.settings.homepage', ['tab' => 'newsletter_config']) }}"
+                   class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3 {{ $tab === 'newsletter_config' ? 'active' : '' }}">
+                    <span class="small fw-semibold"><i class="bi bi-envelope-heart me-2"></i>Newsletter</span>
+                </a>
             </div>
         </div>
     </div>
 
     {{-- Right Content --}}
     <div class="col-lg-9">
-        @if($tab === 'hero_config')
+        @if($tab === 'newsletter_config')
+            @include('backend.settings.partials.newsletter_form')
+        @elseif($tab === 'standard_config')
+            @include('backend.settings.partials.standard_form')
+        @elseif($tab === 'hero_config')
             <div class="stat-card">
                 <h5 class="fw-bold text-dark mb-1"><i class="bi bi-type-h1 me-2 text-primary"></i>Dynamic Hero Text &amp; CTA Buttons</h5>
                 <p class="text-muted small mb-4">Customize all text, badges, buttons, and trust highlights displayed on the homepage Hero Section.</p>

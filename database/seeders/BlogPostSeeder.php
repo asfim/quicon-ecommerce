@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\BlogPost;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 class BlogPostSeeder extends Seeder
 {
@@ -12,58 +13,107 @@ class BlogPostSeeder extends Seeder
      */
     public function run(): void
     {
-        BlogPost::firstOrCreate(
-            ['slug' => 'top-10-e-commerce-trends-for-2026'],
-            [
-                'title' => 'Top 10 E-commerce Trends for 2026',
-                'summary' => 'Discover the key retail innovations, digital shifts, and customer experience trends set to redefine online shopping globally this year.',
-                'body' => '<p>The e-commerce landscape is shifting faster than ever. As we advance through 2026, several key drivers are transforming how online brands interact with customers, fulfill logistics, and leverage data. Here are the top 10 trends that every online merchant should pay attention to:</p>
-<h5>1. AI-Driven Personalization at Scale</h5>
-<p>Hyper-personalization is no longer just about addressing users by name in an email. Modern AI platforms analyze browsing behaviors, purchasing patterns, and real-time intent to construct bespoke store visual grids and dynamic suggestions tailored for every individual shopper.</p>
-<h5>2. Voice Commerce and Natural Language Processing</h5>
-<p>Voice-assisted shopping is gaining massive traction as smart home systems and smartphone assistants evolve. Ensuring product descriptions are SEO-optimized for conversational voice queries is crucial for capturing this growing market segment.</p>
-<h5>3. Sustainable and Circular Retail</h5>
-<p>Consumers are demanding higher environmental accountability. Brands that offer circular trade-ins, low-carbon shipping alternatives, and eco-friendly packaging are seeing massive surges in customer loyalty and retention metrics.</p>
-<p>Staying ahead of these trends isn\'t optional—it is a critical requirement for building a sustainable, profitable digital business model in the modern landscape.</p>',
-                'is_active' => true,
-                'views' => 145,
-            ]
-        );
+        foreach ($this->posts() as $post) {
+            $image = 'blogs/'.$post['image'];
+            Storage::disk('public')->put($image, file_get_contents(public_path('frontend/images/blog/'.$post['image'])));
 
-        BlogPost::firstOrCreate(
-            ['slug' => 'how-to-design-a-responsive-online-store'],
-            [
-                'title' => 'How to Design a Responsive Online Store',
-                'summary' => 'A comprehensive guide to mobile-first user experience design, quick page loads, and seamless checkout pipelines that drive conversions.',
-                'body' => '<p>Mobile devices account for over 70% of global web traffic, making a responsive and fluid mobile layout essential for e-commerce success. Designing a successful mobile-first experience involves much more than simply scaling down columns. Here is how you can optimize your design:</p>
-<h5>1. Mobile-First Layout Grid</h5>
-<p>Start your layouts at the smallest viewport and scale up. Use responsive flexbox wraps and css grids to handle resizing seamlessly. This keeps your interface simple and keeps navigation clean on touchscreens.</p>
-<h5>2. Optimize Media Loading</h5>
-<p>Large banner images are the primary cause of slow load times. Implement next-gen image formats like WebP or AVIF, define explicit sizing properties to avoid layout shifts, and lazy-load offscreen media elements.</p>
-<h5>3. Frictionless Touchscreen Controls</h5>
-<p>Interactive elements must be optimized for finger taps. Buttons should maintain a minimum tap target size of 44x44 pixels, with ample surrounding padding to prevent accidental misclicks.</p>
-<p>Applying these layout rules guarantees your store remains readable, lightning-fast, and accessible across all devices.</p>',
-                'is_active' => true,
-                'views' => 92,
-            ]
-        );
+            BlogPost::firstOrCreate(
+                ['slug' => $post['slug']],
+                ['image' => $image, 'is_active' => true] + $post,
+            );
+        }
+    }
 
-        BlogPost::firstOrCreate(
-            ['slug' => 'boosting-checkout-conversion-rates'],
+    /**
+     * @return list<array{slug: string, title: string, image: string, summary: string, body: string}>
+     */
+    private function posts(): array
+    {
+        return [
             [
-                'title' => 'Boosting Checkout Conversion Rates',
-                'summary' => 'Learn how simple optimizations to cart layouts, payment processing, and trust indicators can drastically minimize cart abandonment.',
-                'body' => '<p>Cart abandonment remains one of the largest obstacles for online retailers, with average abandonment rates hovering around 70%. Solving this leak in your sales funnel is the fastest way to increase profits without spending more on marketing.</p>
-<h5>1. Simplify Checkout Step-by-Step</h5>
-<p>A long, multi-page checkout flow is a major conversion killer. Opt for a single-page checkout sequence or a clearly labeled multi-step progress bar. Minimize the number of input fields required to place an order.</p>
-<h5>2. Transparent Pricing and Policies</h5>
-<p>Hidden shipping fees or taxes revealed at the last second are the number one reason buyers walk away. Present all costs, taxes, and shipping expenses directly on the cart page before they initiate the checkout sequence.</p>
-<h5>3. Provide Diverse Payment Methods</h5>
-<p>Support modern wallets alongside standard credit cards. Offering popular native mobile options like SSL Commerz, digital wallets, or Cash on Delivery drastically lowers friction and makes checkout effortless.</p>
-<p>By implementing these optimizations, your store will deliver a seamless buying experience that converts browsers into loyal customers.</p>',
-                'is_active' => true,
-                'views' => 210,
-            ]
-        );
+                'slug' => 'how-to-find-your-eu-shoe-size-at-home',
+                'title' => 'How to Find Your EU Shoe Size at Home',
+                'image' => 'size-guide.jpg',
+                'summary' => 'A sheet of paper, a pencil and five minutes: measure your feet properly before you order your next pair.',
+                'body' => <<<'HTML'
+<p>Most shoe discomfort starts with the wrong size. You can measure yours at home with a sheet of paper, a pencil and a ruler.</p>
+<h2>Measure in four steps</h2>
+<ol>
+<li>Place the paper on a hard floor, against a wall.</li>
+<li>Stand on it with your heel touching the wall and your weight on both feet.</li>
+<li>Mark the tip of your longest toe, holding the pencil upright.</li>
+<li>Measure from the paper's wall edge to the mark. Repeat for the other foot and keep the longer number.</li>
+</ol>
+<h2>Tips for a better fit</h2>
+<ul>
+<li>Measure in the evening, when feet are at their largest.</li>
+<li>Between two sizes? Go up for pointed toes.</li>
+<li>Compare your number with the size chart on the product page, because lasts differ from style to style.</li>
+</ul>
+<blockquote>A good pair should hold your heel without squeezing your toes.</blockquote>
+<p>Our styles come in EU 36 to 41, with easy size exchange if the first pair is not quite right.</p>
+HTML,
+            ],
+            [
+                'slug' => 'five-easy-ways-to-style-slingback-heels',
+                'title' => 'Five Easy Ways to Style Slingback Heels',
+                'image' => 'slingback-styling.jpg',
+                'summary' => 'From office mornings to wedding evenings, one pair of slingbacks can do much more than you think.',
+                'body' => <<<'HTML'
+<p>Slingbacks sit between a closed pump and a sandal: polished enough for work, light enough for warm weather.</p>
+<h2>1. With tailored trousers</h2>
+<p>A cropped, straight trouser shows the ankle strap and lengthens the leg.</p>
+<h2>2. With a saree</h2>
+<p>A low, shaped heel gives lift without making pleats hard to manage. Deep burgundy works with both jewel tones and neutrals.</p>
+<h2>3. With a salwar kameez</h2>
+<p>Pick a nude or tonal pair so the embroidery stays the focus.</p>
+<h2>4. With denim</h2>
+<p>Straight jeans, a crisp white shirt and a glossy slingback make an easy weekend look.</p>
+<h2>5. With a midi dress</h2>
+<p>The open heel keeps a longer hemline from feeling heavy.</p>
+<blockquote>When the outfit is simple, let the shoe carry the colour.</blockquote>
+HTML,
+            ],
+            [
+                'slug' => 'how-to-care-for-patent-shoes-in-monsoon',
+                'title' => 'How to Care for Patent Shoes in Monsoon',
+                'image' => 'patent-care.jpg',
+                'summary' => 'Rain, humidity and mud are hard on a glossy finish. A few small habits keep your pair looking new.',
+                'body' => <<<'HTML'
+<p>Patent surfaces shed water well, but the stitching, lining and sole edges still need care.</p>
+<h2>After wearing</h2>
+<ul>
+<li>Wipe with a soft, slightly damp cloth, then dry with a second one.</li>
+<li>Let wet shoes dry in the shade. Direct sun and heaters can crack the finish.</li>
+<li>Stuff the toes with plain paper to soak up moisture and hold the shape.</li>
+</ul>
+<h2>When storing</h2>
+<ul>
+<li>Keep each pair apart, since glossy surfaces can transfer colour when pressed together.</li>
+<li>Use a cloth bag or a box with some air, not a sealed plastic bag.</li>
+<li>Add a silica sachet during humid months.</li>
+</ul>
+<blockquote>Two minutes of wiping today saves a pair next season.</blockquote>
+HTML,
+            ],
+            [
+                'slug' => 'choosing-festive-heels-you-can-wear-all-night',
+                'title' => 'Choosing Festive Heels You Can Wear All Night',
+                'image' => 'festive-heels.jpg',
+                'summary' => 'Holud, wedding or Eid dinner: what to check so your feet last as long as the celebration.',
+                'body' => <<<'HTML'
+<p>Festive evenings are long. The right heel looks elegant in the first photo and still feels fine at the last one.</p>
+<h2>Check the heel height</h2>
+<p>A low to mid heel is the easiest to stand and dance in. A wider base adds balance on grass and uneven floors.</p>
+<h2>Check the cushioning</h2>
+<p>Press the footbed with your thumb. A soft layer under the ball of the foot makes a clear difference after a few hours.</p>
+<h2>Check the back strap</h2>
+<p>An adjustable strap keeps the heel in place without rubbing.</p>
+<h2>Wear them once at home</h2>
+<p>Walk indoors for half an hour a few days before the event. If anything pinches, there is still time to change the size.</p>
+<blockquote>Comfort is what lets elegance last.</blockquote>
+HTML,
+            ],
+        ];
     }
 }

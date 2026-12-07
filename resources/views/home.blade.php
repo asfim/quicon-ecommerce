@@ -431,42 +431,10 @@
         </div>
     </div>
 
-    <!-- 4. CRAFTSMANSHIP & COMFORT HIGHLIGHT SECTION -->
-    <div class="qb-craft-section py-16 md:py-24">
-        <div class="container mx-auto px-4 md:px-8 max-w-6xl">
-            <div class="flex flex-col md:flex-row items-center gap-10 md:gap-20">
-                <div class="w-full md:w-1/2 flex justify-center relative">
-                    <div class="absolute inset-0 qb-craft-glow rounded-full blur-3xl transform scale-75 -z-10"></div>
-                    <img src="{{ $defaultShoeImage }}" class="w-4/5 object-cover aspect-[4/5] rounded-t-full shadow-xl border-4 border-white/80" alt="QuiconBD Footwear Craftsmanship">
-                </div>
-                <div class="w-full md:w-1/2 text-left">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.28em] qb-section-eyebrow mb-4 block">The QuiconBD Standard</span>
-                    <h2 class="text-3xl md:text-5xl font-serif mb-8 leading-tight qb-section-heading">Sculpted elegance meets cloud-soft comfort.</h2>
-
-                    <div class="space-y-8">
-                        <div class="flex items-start">
-                            <div class="w-12 h-12 rounded-full qb-craft-icon flex items-center justify-center shrink-0 mr-5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="text-sm font-bold uppercase tracking-widest mb-2 qb-section-heading">Multi-Layer Memory Foam</h4>
-                                <p class="text-stone-600 text-sm leading-relaxed">Plush impact-absorbing footbeds cushion every step so you stay graceful and comfortable through long workdays and festive nights.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <div class="w-12 h-12 rounded-full qb-craft-icon flex items-center justify-center shrink-0 mr-5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="text-sm font-bold uppercase tracking-widest mb-2 qb-section-heading">Precision EU 36–41 Fit</h4>
-                                <p class="text-stone-600 text-sm leading-relaxed">Thoughtfully contoured toe boxes, anti-slip outsoles, and gentle heel linings crafted to prevent blisters from the very first wear.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- 4. CRAFTSMANSHIP & COMFORT HIGHLIGHT SECTION (editable in Homepage Settings) -->
+    @if($standardConfig['is_enabled'])
+        @include('frontend.partials.standard_section')
+    @endif
 
     <!-- 5. CUSTOMER REVIEWS -->
     <div class="qb-reviews-section py-16 md:py-24">
@@ -507,18 +475,10 @@
         </div>
     </div>
 
-    <!-- 6. NEWSLETTER -->
-    <div class="qb-newsletter-band py-20 text-white">
-        <div class="container mx-auto px-4 text-center max-w-2xl">
-            <span class="text-[10px] font-bold uppercase tracking-[0.28em] qb-newsletter-eyebrow mb-3 block">Private Invitations</span>
-            <h2 class="text-3xl md:text-4xl font-serif text-white mb-4">Join The QuiconBD Style Club</h2>
-            <p class="text-stone-300 mb-10 text-sm font-light">Subscribe for early access to new women's footwear drops, styling notes, and exclusive member-only privileges.</p>
-            <form id="newsletter-form" class="qb-newsletter-form flex flex-col sm:flex-row gap-0 transition-colors rounded-full overflow-hidden p-1.5">
-                <input type="email" required placeholder="Enter your email address" class="flex-1 bg-transparent border-none px-6 py-3.5 text-sm focus:outline-none text-white placeholder-stone-400">
-                <button type="submit" class="qb-newsletter-btn px-8 py-3.5 rounded-full uppercase tracking-widest text-[11px] cursor-pointer">Subscribe</button>
-            </form>
-        </div>
-    </div>
+    <!-- 6. NEWSLETTER (editable in Homepage Settings) -->
+    @if($newsletterConfig['is_enabled'])
+        @include('frontend.partials.newsletter_section')
+    @endif
 
 </div>
 @endsection

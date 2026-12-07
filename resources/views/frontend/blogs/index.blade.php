@@ -3,34 +3,60 @@
 @section('title', 'Journal')
 
 @section('content')
-<div class="bg-[#FAF9F6] min-h-screen py-12 md:py-16">
-    <div class="container mx-auto px-4 md:px-8 max-w-6xl">
-        <div class="text-center mb-12">
-            <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-700 mb-2">Editorial</p>
-            <h1 class="text-3xl md:text-5xl font-serif text-stone-900">The Style Journal</h1>
-        </div>
+@php
+    $featured = $posts->onFirstPage() ? $posts->first() : null;
+    $others = $featured ? $posts->getCollection()->slice(1) : $posts->getCollection();
+@endphp
+<div class="qbj-page">
+    <header class="qbj-hero">
+        <span class="qbj-eyebrow">Editorial</span>
+        <h1>The Style Journal</h1>
+        <p>Fit guides, styling ideas and shoe care from QuiconBD.</p>
+    </header>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            @forelse($posts as $post)
-                <article class="bg-white border border-stone-200 overflow-hidden flex flex-col">
-                    @if($post->image)
-                        <a href="{{ route('blogs.show', $post->slug) }}" class="aspect-[16/10] bg-stone-100 block overflow-hidden">
-                            <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                        </a>
+    <div class="qbj-wrap">
+        @if($featured)
+            <article class="qbj-featured">
+                <a href="{{ route('blogs.show', $featured->slug) }}" class="qbj-featured-media" tabindex="-1" aria-hidden="true">
+                    @if($featured->image_url)
+                        <img src="{{ $featured->image_url }}" alt="">
+                    @else
+                        <span class="qbj-placeholder">Q</span>
                     @endif
-                    <div class="p-6 flex flex-col flex-1">
-                        <p class="text-[10px] uppercase tracking-[0.2em] text-stone-400 mb-2">{{ $post->created_at?->format('M d, Y') }}</p>
-                        <h2 class="text-lg font-serif text-stone-900 mb-3">
-                            <a href="{{ route('blogs.show', $post->slug) }}" class="hover:text-amber-700 transition">{{ $post->title }}</a>
-                        </h2>
-                        <p class="text-xs text-stone-500 leading-relaxed mb-4 flex-1">{{ \Illuminate\Support\Str::limit(strip_tags($post->excerpt ?? $post->content ?? ''), 120) }}</p>
-                        <a href="{{ route('blogs.show', $post->slug) }}" class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-900 hover:text-amber-700">Read Article →</a>
-                    </div>
-                </article>
-            @empty
-                <div class="col-span-full text-center py-16 text-stone-500 text-sm">No journal posts yet.</div>
-            @endforelse
-        </div>
+                </a>
+                <div class="qbj-featured-body">
+                    <span class="qbj-tag">Latest Story</span>
+                    <h2><a href="{{ route('blogs.show', $featured->slug) }}">{{ $featured->title }}</a></h2>
+                    <p class="qbj-meta">{{ $featured->created_at?->format('d M Y') }} &middot; {{ $featured->reading_minutes }} min read</p>
+                    <p class="qbj-featured-text">{{ strip_tags($featured->summary) }}</p>
+                    <a href="{{ route('blogs.show', $featured->slug) }}" class="qbj-button">Read Article <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+        @endif
+
+        @if($others->isNotEmpty())
+            <div class="qbj-grid">
+                @foreach($others as $post)
+                    @include('frontend.blogs.partials.card')
+                @endforeach
+            </div>
+        @endif
+
+        @if($posts->isEmpty())
+            <p class="qbj-empty">No journal posts yet.</p>
+        @endif
+
+        @if($posts->hasPages())
+            <nav class="qbj-pager" aria-label="Journal pages">
+                @if(! $posts->onFirstPage())
+                    <a href="{{ $posts->previousPageUrl() }}" rel="prev">&larr; Newer</a>
+                @endif
+                <span>Page {{ $posts->currentPage() }} of {{ $posts->lastPage() }}</span>
+                @if($posts->hasMorePages())
+                    <a href="{{ $posts->nextPageUrl() }}" rel="next">Older &rarr;</a>
+                @endif
+            </nav>
+        @endif
     </div>
 </div>
 @endsection

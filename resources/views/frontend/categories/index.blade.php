@@ -10,20 +10,24 @@
 
 <div class="cat-page font-sans">
 
-    <!-- Luxury Dark Editorial Hero -->
+    <!-- Airy Editorial Boutique Header (Matches Home & Shop Palette) -->
     <section class="cat-hero">
+        <div class="cat-hero-glow" aria-hidden="true"></div>
         <div class="cat-hero-inner">
             <nav class="cat-breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">Home</a>
                 <span class="cat-breadcrumb-sep">/</span>
-                <span style="color:#ffffff;">Categories</span>
+                <span>Categories</span>
             </nav>
 
             <div>
-                <span class="cat-eyebrow">Curated Footwear</span>
+                <span class="mv-cat-eyebrow">
+                    <span class="mv-cat-eyebrow-dot"></span>
+                    Curated Footwear
+                </span>
             </div>
 
-            <h1 class="cat-hero-title">Shop By Category</h1>
+            <h1 class="cat-hero-title">Shop By <span>Category</span></h1>
             <div class="qb-accent-bar" style="margin:0 auto 16px;"></div>
             <p class="cat-hero-sub">
                 Discover signature women's shoe silhouettes engineered for cloud-soft comfort, sculpted elegance, and effortless everyday poise.
@@ -34,10 +38,12 @@
                     <span class="cat-stat-dot"></span>
                     <strong>{{ $totalCollections }}</strong> {{ \Illuminate\Support\Str::plural('Collection', $totalCollections) }}
                 </span>
+                <span class="cat-stat-sep" aria-hidden="true"></span>
                 <span class="cat-stat-item">
                     <span class="cat-stat-dot"></span>
                     <strong>{{ $totalPieces }}</strong> Active {{ \Illuminate\Support\Str::plural('Style', $totalPieces) }}
                 </span>
+                <span class="cat-stat-sep" aria-hidden="true"></span>
                 <span class="cat-stat-item">
                     <span class="cat-stat-dot"></span>
                     Nationwide Cash On Delivery
@@ -70,36 +76,54 @@
         </div>
 
         <!-- Editorial Category Grid -->
-        <div class="cat-grid">
-            @forelse($categories as $category)
+        <div class="cat-grid" data-cat-count="{{ $totalCollections }}">
+            @forelse($categories as $catIdx => $category)
                 @php
                     $catImage = !empty($category->image)
                         ? (str_starts_with((string) $category->image, 'http') ? $category->image : asset('storage/' . ltrim((string) $category->image, '/')))
                         : asset('frontend/images/quicon-shoe-default.jpg');
                     $count = (int) ($category->products_count ?? 0);
+                    $catNumber = str_pad((string) ($catIdx + 1), 2, '0', STR_PAD_LEFT);
                 @endphp
                 <a href="{{ route('category.products', $category->id) }}" class="cat-card">
-                    @include('frontend.partials.category_media', ['mediaClass' => 'cat-card-img'])
-                    <div class="cat-card-overlay"></div>
+                    <div class="cat-card-media">
+                        @include('frontend.partials.category_media', ['mediaClass' => 'cat-card-img'])
+                        <div class="cat-card-overlay" aria-hidden="true"></div>
+                        <div class="cat-card-glow" aria-hidden="true"></div>
 
-                    <div class="cat-card-top">
-                        <span class="cat-count-badge">
-                            {{ $count }} {{ \Illuminate\Support\Str::plural('Piece', $count) }}
-                        </span>
-                        @if($category->is_trending)
-                            <span class="cat-trending-badge">Trending</span>
-                        @endif
+                        <div class="cat-card-top">
+                            <div class="cat-card-meta">
+                                <span class="cat-card-index">{{ $catNumber }}</span>
+                                <span class="cat-count-badge">
+                                    {{ $count }} {{ \Illuminate\Support\Str::plural('Piece', $count) }}
+                                </span>
+                            </div>
+                            @if($category->is_trending)
+                                <span class="cat-trending-badge">
+                                    <span class="mv-cat-trending-dot"></span>
+                                    Trending
+                                </span>
+                            @endif
+                        </div>
                     </div>
 
                     <div class="cat-card-bottom">
+                        <div class="cat-card-bottom-head">
+                            <span class="cat-card-line" aria-hidden="true"></span>
+                            <span class="cat-card-kicker">Collection {{ $catNumber }}</span>
+                        </div>
                         <h2 class="cat-card-title">{{ $category->name }}</h2>
                         <p class="cat-card-desc">
                             {{ $category->description ?: ('Explore our signature ' . strtolower($category->name) . ' crafted for uncompromising comfort and style.') }}
                         </p>
-                        <span class="cat-card-cta">
-                            <span>Explore Collection</span>
-                            <span>&rarr;</span>
-                        </span>
+                        <div class="cat-card-footer">
+                            <span class="cat-card-cta-label">Explore Collection</span>
+                            <span class="cat-card-arrow" aria-hidden="true">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 12h14m-6-6l6 6-6 6"></path>
+                                </svg>
+                            </span>
+                        </div>
                     </div>
                 </a>
             @empty
@@ -112,6 +136,7 @@
         <!-- Bottom Promo CTA Banner -->
         <div class="cat-bottom-banner">
             <div>
+                <span class="cat-bottom-eyebrow">Full Collection</span>
                 <h2 class="cat-bottom-title">Want to see everything at once?</h2>
                 <p class="cat-bottom-sub">Filter all styles by size, color, and price range in our full collection.</p>
             </div>
