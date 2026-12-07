@@ -126,10 +126,6 @@
             </svg>
         </div>
 
-        <div class="qb-hero-side-note" aria-hidden="true">
-            <span>QuiconBD &middot; Atelier</span>
-        </div>
-
         <div class="mv-hero-inner qb-hero-inner">
             <!-- Left Editorial Column (100% Dynamic from Admin -> Homepage Settings) -->
             <div class="mv-hero-left qb-hero-left">
@@ -219,9 +215,10 @@
                                 @php
                                     $cleanSlidePath = strtolower((string) parse_url($slideUrl, PHP_URL_PATH));
                                     $isCutoutSlide = str_ends_with($cleanSlidePath, '.png') || str_contains($cleanSlidePath, '-cutout.') || str_contains($cleanSlidePath, '-hero.');
+                                    $isTopAnchored = str_contains($cleanSlidePath, 'ribbon-cutout') || str_contains($cleanSlidePath, '-top-cutout.');
                                 @endphp
                                 <div
-                                    class="mv-hero-hoodie-layer qb-hero-slide {{ $isCutoutSlide ? 'is-cutout' : 'is-editorial' }} {{ $slideIdx === 0 ? 'is-current' : ($slideIdx === 1 ? 'is-next' : 'is-hidden-right') }}"
+                                    class="mv-hero-hoodie-layer qb-hero-slide {{ $isCutoutSlide ? 'is-cutout' : 'is-editorial' }} {{ $isTopAnchored ? 'is-top-anchored' : '' }} {{ $slideIdx === 0 ? 'is-current' : ($slideIdx === 1 ? 'is-next' : 'is-hidden-right') }}"
                                     data-hero-slide="{{ $slideIdx }}"
                                     data-hero-src="{{ $slideUrl }}"
                                 >
@@ -241,23 +238,6 @@
                         <path class="qb-hero-sparkle qb-hero-sparkle-2" d="M618 534 L621 544 L631 547 L621 550 L618 560 L615 550 L605 547 L615 544 Z" fill="#CB1D4E" fill-opacity="0.52"/>
                         <path class="qb-hero-sparkle qb-hero-sparkle-3" d="M112 222 L114.5 230 L122.5 232.5 L114.5 235 L112 243 L109.5 235 L101.5 232.5 L109.5 230 Z" fill="#CB1D4E" fill-opacity="0.42"/>
                     </svg>
-
-                    @if(!empty($heroConfig['featured_tag']))
-                        <div class="mv-hero-float-featured qb-hero-float-featured">
-                            <span class="qb-hero-float-star" aria-hidden="true">&#10022;</span>
-                            <span>{{ trim($heroConfig['featured_tag']) }}</span>
-                        </div>
-                    @endif
-
-                    @if(!empty($heroConfig['spec_tag']))
-                        <div class="mv-hero-float-spec qb-hero-float-spec">
-                            <span class="qb-hero-spec-dot" aria-hidden="true"></span>
-                            <div>
-                                <div class="qb-hero-spec-label">Crafted For All-Day Poise</div>
-                                <div class="qb-hero-spec-val">{{ $heroConfig['spec_tag'] }}</div>
-                            </div>
-                        </div>
-                    @endif
 
                     @if($heroCount > 1)
                         <button
@@ -466,7 +446,7 @@
     </div>
 
     <!-- 5. CUSTOMER REVIEWS -->
-    <div class="py-16 md:py-24 bg-white">
+    <div class="qb-reviews-section py-16 md:py-24">
         <div class="container mx-auto px-4 max-w-6xl">
             <div class="text-center mb-14">
                 <span class="text-[11px] font-bold uppercase tracking-[0.24em] qb-section-eyebrow mb-2 block">Loved Across Bangladesh</span>

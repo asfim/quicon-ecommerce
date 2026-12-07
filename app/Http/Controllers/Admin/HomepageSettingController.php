@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class HomepageSettingController extends Controller implements HasMiddleware
@@ -153,13 +154,20 @@ class HomepageSettingController extends Controller implements HasMiddleware
             }
         }
 
-        // Handle new uploads
+        // Handle new uploads (preserving auto-cutout PNG suffixes for seamless hero floating)
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $file) {
                 if (count($images) >= $maxImages) {
                     break;
                 }
-                $path = $file->store('homepage', 'public');
+                $origName = strtolower((string) $file->getClientOriginalName());
+                if (str_ends_with($origName, '-top-cutout.png')) {
+                    $path = $file->storeAs('homepage', Str::random(24).'-top-cutout.png', 'public');
+                } elseif (str_ends_with($origName, '-cutout.png')) {
+                    $path = $file->storeAs('homepage', Str::random(24).'-cutout.png', 'public');
+                } else {
+                    $path = $file->store('homepage', 'public');
+                }
                 $images[] = $path;
             }
         }

@@ -79,6 +79,9 @@ test('all core QuiconBD storefront pages render successfully', function () {
         ->assertSee('Effortless Grace.')
         ->assertSee('quicon-hero-ribbon-cutout.png')
         ->assertSee('qb-hero-ribbons-back')
+        ->assertDontSee('qb-hero-side-note')
+        ->assertDontSee('qb-hero-float-featured')
+        ->assertDontSee('qb-hero-float-spec')
         ->assertSee('QuiconBD')
         ->assertDontSee('logo-new-marviq-transparent.png')
         ->assertSee('Shop By Category')
@@ -359,7 +362,7 @@ test('admin homepage settings provides auto hero background adaptation and publi
         ->assertSee('heroBgModeSelect', false)
         ->assertSee('bgToleranceSlider', false)
         ->assertSee('heroProcessedPreviewWrap', false)
-        ->assertSee('quicon-hero-stage.jpg', false);
+        ->assertSee('@imgly/background-removal', false);
 
     $tinyPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=');
     $file = UploadedFile::fake()->createWithContent('slingback-cutout.png', $tinyPng);

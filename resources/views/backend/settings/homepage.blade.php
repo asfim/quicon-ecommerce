@@ -168,7 +168,7 @@
                     <div>
                         <h5 class="fw-bold text-dark mb-1"><i class="bi bi-images me-2 text-primary"></i>Dynamic Hero Footwear Showcase Images</h5>
                         <p class="text-muted small mb-0">
-                            Upload up to <strong>{{ $maxHeroImages }}</strong> women's shoe images (JPG, PNG, WebP). Choose Original for full studio photography or Auto Cutout to place transparent shoe cutouts on the QuiconBD travertine arch stage.
+                            Upload up to <strong>{{ $maxHeroImages }}</strong> women's shoe images (JPG, PNG, WebP). Any uploaded image automatically has its background removed via AI and floats cleanly over the QuiconBD silk-ribbon Hero canvas.
                         </p>
                     </div>
                     <span class="badge bg-dark px-3 py-2">{{ count($heroImages) }} / {{ $maxHeroImages }} Images</span>
@@ -181,12 +181,12 @@
                         <div class="row g-3">
                             @foreach($heroImages as $imgIdx => $img)
                                 <div class="col-6 col-sm-4 col-md-3">
-                                    <div class="border rounded-3 overflow-hidden bg-dark position-relative">
-                                        <span class="badge bg-danger position-absolute top-0 start-0 m-2" style="z-index:2;">
+                                    <div class="border rounded-3 overflow-hidden bg-white position-relative shadow-sm">
+                                        <span class="badge position-absolute top-0 start-0 m-2" style="z-index:2; background:#CB1D4E;">
                                             {{ str_pad((string) ($imgIdx + 1), 2, '0', STR_PAD_LEFT) }}
                                         </span>
-                                        <div class="p-2 d-flex align-items-center justify-content-center" style="height: 165px; background: #F4EAE0 url('{{ asset('frontend/images/quicon-hero-stage.jpg') }}') center/cover no-repeat;">
-                                            <img src="{{ asset('storage/' . $img) }}" alt="Hero Product {{ $imgIdx + 1 }}" style="width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 14px 16px rgba(27,20,18,0.35));">
+                                        <div class="p-2 d-flex align-items-center justify-content-center" style="height: 175px; background: radial-gradient(circle at 75% 20%, rgba(212,232,238,0.45), transparent 55%), radial-gradient(circle at 85% 80%, rgba(203,29,78,0.14), transparent 55%), linear-gradient(124deg, #FFFFFF 0%, #FDF8FA 50%, #F9EBF0 100%);">
+                                            <img src="{{ asset('storage/' . $img) }}" alt="Hero Product {{ $imgIdx + 1 }}" style="width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 14px 16px rgba(96,14,42,0.22));">
                                         </div>
                                         <div class="p-2 bg-white border-top d-flex align-items-center justify-content-between gap-1">
                                             <div class="d-flex gap-1">
@@ -222,11 +222,11 @@
                 @else
                     <div class="alert alert-info small mb-4">
                         <i class="bi bi-info-circle me-1"></i>
-                        No custom hero images uploaded yet — currently showing the 2 built-in QuiconBD editorial women's shoe showcase looks. Upload your own footwear images (JPG, PNG, WebP) below!
+                        No custom hero images uploaded yet — currently showing the built-in QuiconBD transparent floating shoe cutout. Upload any footwear photo (JPG, PNG, WebP) below and its background will be removed automatically!
                     </div>
                 @endif
 
-                {{-- Multi-Upload Form with Automatic Background Removal & Hero Fit --}}
+                {{-- Multi-Upload Form with Automatic AI Background Removal --}}
                 @if(count($heroImages) < $maxHeroImages)
                     <form method="POST" action="{{ route('admin.settings.homepage.update', 'hero_banners') }}" enctype="multipart/form-data" class="border-top pt-4" id="heroUploadForm">
                         @csrf
@@ -238,13 +238,12 @@
                                 </label>
                                 <div class="d-flex align-items-center gap-2">
                                     <label for="heroBgModeSelect" class="small fw-bold text-dark mb-0 text-nowrap">
-                                        <i class="bi bi-magic text-danger me-1"></i>Hero Fit Mode:
+                                        <i class="bi bi-magic text-danger me-1"></i>Auto BG Removal:
                                     </label>
-                                    <select id="heroBgModeSelect" class="form-select form-select-sm" style="width: auto; min-width: 215px;">
-                                        <option value="auto" selected>Auto (Remove BG / Stage Blend)</option>
-                                        <option value="cutout">Force Transparent Cutout</option>
-                                        <option value="vignette">Soft Hero Stage Vignette</option>
-                                        <option value="original">Keep Original Image</option>
+                                    <select id="heroBgModeSelect" class="form-select form-select-sm" style="width: auto; min-width: 235px;">
+                                        <option value="auto" selected>Auto AI Remove Background (Recommended)</option>
+                                        <option value="cutout">Fast Studio Cutout (Solid BG)</option>
+                                        <option value="original">Keep Original Image (No BG Remove)</option>
                                     </select>
                                 </div>
                             </div>
@@ -254,20 +253,20 @@
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-2 p-2 px-3 rounded-3 bg-light border" id="bgSensitivityBar">
                                 <div class="small text-muted">
                                     <i class="bi bi-sparkles text-danger me-1"></i>
-                                    যেকোনো JPG/PNG/WebP ইমেজ আপলোড করলে অটোমেটিক ব্যাকগ্রাউন্ড অ্যাডজাস্ট ও ক্রপ হয়ে হিরো স্টেজে ফিট হবে।
+                                    যেকোনো JPG/PNG/WebP জুতোর ছবি আপলোড করলে অটোমেটিক ব্যাকগ্রাউন্ড রিমুভ হয়ে ট্রান্সপারেন্ট PNG হিসেবে হিরো সেকশনে বসে যাবে।
                                 </div>
-                                <div class="d-flex align-items-center gap-2" style="min-width: 220px;">
-                                    <label for="bgToleranceSlider" class="small fw-semibold text-dark mb-0 text-nowrap">Cutoff:</label>
+                                <div class="d-flex align-items-center gap-2" id="bgToleranceControl" style="min-width: 220px;">
+                                    <label for="bgToleranceSlider" class="small fw-semibold text-dark mb-0 text-nowrap">Edge Cutoff:</label>
                                     <input type="range" id="bgToleranceSlider" class="form-range mb-0" min="16" max="75" value="38">
                                     <span id="bgToleranceVal" class="badge bg-dark">38</span>
                                 </div>
                             </div>
                         </div>
 
-                        {{-- Live Processed Preview Over Dark Crimson Hero Stage --}}
+                        {{-- Live Processed Preview Over QuiconBD Hero Canvas --}}
                         <div id="heroProcessedPreviewWrap" class="mb-3" style="display:none;">
                             <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="small fw-bold text-dark"><i class="bi bi-eye text-danger me-1"></i>Live Hero Cutout Preview</span>
+                                <span class="small fw-bold text-dark"><i class="bi bi-eye text-danger me-1"></i>Live Transparent Hero Preview</span>
                                 <span id="heroProcessStatus" class="badge bg-success-subtle text-success">Ready</span>
                             </div>
                             <div id="heroProcessedPreviewGrid" class="row g-3"></div>
@@ -292,18 +291,44 @@ document.addEventListener('DOMContentLoaded', function () {
     const modeSelect = document.getElementById('heroBgModeSelect');
     const toleranceSlider = document.getElementById('bgToleranceSlider');
     const toleranceVal = document.getElementById('bgToleranceVal');
-    const sensitivityBar = document.getElementById('bgSensitivityBar');
+    const toleranceControl = document.getElementById('bgToleranceControl');
     const previewWrap = document.getElementById('heroProcessedPreviewWrap');
     const previewGrid = document.getElementById('heroProcessedPreviewGrid');
     const statusBadge = document.getElementById('heroProcessStatus');
     const submitBtn = document.getElementById('heroUploadSubmitBtn');
-    const heroStageBgUrl = @json(asset('frontend/images/quicon-hero-stage.jpg'));
 
     if (!fileInput) return;
 
     let rawOriginalFiles = [];
     let isProcessing = false;
     let runCounter = 0;
+    let aiRemoveBgFn = null;
+    let aiLoadAttempted = false;
+
+    async function loadAiBackgroundRemover() {
+        if (aiRemoveBgFn) return aiRemoveBgFn;
+        if (aiLoadAttempted) return null;
+        aiLoadAttempted = true;
+
+        const cdnUrls = [
+            'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm',
+            'https://esm.sh/@imgly/background-removal@1.5.5'
+        ];
+
+        for (const url of cdnUrls) {
+            try {
+                const mod = await import(url);
+                const fn = mod.removeBackground || mod.default;
+                if (typeof fn === 'function') {
+                    aiRemoveBgFn = fn;
+                    return aiRemoveBgFn;
+                }
+            } catch (err) {
+                // Try next CDN or fall back cleanly to local cutout
+            }
+        }
+        return null;
+    }
 
     function colorDist(r1, g1, b1, r2, g2, b2) {
         const dr = r1 - r2;
@@ -312,52 +337,20 @@ document.addEventListener('DOMContentLoaded', function () {
         return Math.sqrt(dr * dr + dg * dg + db * db);
     }
 
-    function applyVignetteBlend(img, maxDim) {
-        let w = img.naturalWidth || img.width;
-        let h = img.naturalHeight || img.height;
-        const side = Math.min(maxDim, Math.max(480, Math.min(w, h)));
-        const outW = Math.round(side * 0.92);
-        const outH = side;
-
-        const canvas = document.createElement('canvas');
-        canvas.width = outW;
-        canvas.height = outH;
-        const ctx = canvas.getContext('2d');
-
-        // Cover-fit subject cleanly centered inside portrait hero frame
-        const scale = Math.max(outW / w, outH / h);
-        const drawW = w * scale;
-        const drawH = h * scale;
-        const dx = (outW - drawW) / 2;
-        const dy = (outH - drawH) / 2;
-        ctx.drawImage(img, dx, dy, drawW, drawH);
-
-        // Soft crimson-black edge harmonization
-        const tint = ctx.createRadialGradient(
-            outW * 0.5, outH * 0.48, outW * 0.25,
-            outW * 0.5, outH * 0.5, outH * 0.54
-        );
-        tint.addColorStop(0, 'rgba(0,0,0,0)');
-        tint.addColorStop(0.75, 'rgba(20,4,6,0.22)');
-        tint.addColorStop(1, 'rgba(8,2,3,0.72)');
-        ctx.fillStyle = tint;
-        ctx.fillRect(0, 0, outW, outH);
-
-        // Smooth feathered elliptical alpha mask so all 4 edges melt into the crimson neon stage
-        ctx.globalCompositeOperation = 'destination-in';
-        const mask = ctx.createRadialGradient(
-            outW * 0.5, outH * 0.48, Math.min(outW, outH) * 0.28,
-            outW * 0.5, outH * 0.49, Math.min(outW, outH) * 0.50
-        );
-        mask.addColorStop(0, 'rgba(0,0,0,1)');
-        mask.addColorStop(0.68, 'rgba(0,0,0,0.96)');
-        mask.addColorStop(0.88, 'rgba(0,0,0,0.45)');
-        mask.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = mask;
-        ctx.fillRect(0, 0, outW, outH);
-        ctx.globalCompositeOperation = 'source-over';
-
-        return canvas;
+    function loadImageFromSource(blobOrFile) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            const url = URL.createObjectURL(blobOrFile);
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                resolve(img);
+            };
+            img.onerror = (err) => {
+                URL.revokeObjectURL(url);
+                reject(err);
+            };
+            img.src = url;
+        });
     }
 
     function runSafeFloodFill(d, w, h, tolerance) {
@@ -377,7 +370,6 @@ document.addEventListener('DOMContentLoaded', function () {
             buckets.set(key, entry);
         };
 
-        // Strongly weight the 4 outer corners (avoids mistaking a garment hem touching bottom edge as background!)
         const cornerPatch = Math.max(4, Math.min(12, Math.floor(Math.min(w, h) * 0.02)));
         for (let dy = 0; dy < cornerPatch; dy++) {
             for (let dx = 0; dx < cornerPatch; dx++) {
@@ -388,7 +380,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // Sample full perimeter
         const stepX = Math.max(1, Math.floor(w / 110));
         const stepY = Math.max(1, Math.floor(h / 110));
         for (let x = 0; x < w; x += stepX) {
@@ -420,19 +411,17 @@ document.addEventListener('DOMContentLoaded', function () {
             const pMax = Math.max(primary.r, primary.g, primary.b);
             const pMin = Math.min(primary.r, primary.g, primary.b);
             const pLum = (primary.r * 299 + primary.g * 587 + primary.b * 114) / 1000;
-            const primaryLightNeutral = (pMax - pMin) <= 22 && pLum >= 165;
+            const primaryLightNeutral = (pMax - pMin) <= 24 && pLum >= 165;
 
-            for (let i = 1; i < sortedBuckets.length && bgSeeds.length < 3; i++) {
+            for (let i = 1; i < sortedBuckets.length && bgSeeds.length < 4; i++) {
                 const cand = sortedBuckets[i];
                 const dist = colorDist(cand.r, cand.g, cand.b, primary.r, primary.g, primary.b);
                 const cMax = Math.max(cand.r, cand.g, cand.b);
                 const cMin = Math.min(cand.r, cand.g, cand.b);
                 const cLum = (cand.r * 299 + cand.g * 587 + cand.b * 114) / 1000;
-                const candLightNeutral = (cMax - cMin) <= 22 && cLum >= 165;
+                const candLightNeutral = (cMax - cMin) <= 24 && cLum >= 165;
 
-                // Accept subtle studio gradients/shadows OR 2-tone light gray/white checkerboards,
-                // but NEVER accept a dark garment touching an edge!
-                if (dist <= 72 || (primaryLightNeutral && candLightNeutral && cand.count >= primary.count * 0.22)) {
+                if (dist <= 78 || (primaryLightNeutral && candLightNeutral && cand.count >= primary.count * 0.18)) {
                     bgSeeds.push(cand);
                 }
             }
@@ -442,10 +431,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const max = Math.max(c.r, c.g, c.b);
             const min = Math.min(c.r, c.g, c.b);
             const lum = (c.r * 299 + c.g * 587 + c.b * 114) / 1000;
-            return (max - min) <= 26 && lum >= 160;
+            return (max - min) <= 28 && lum >= 158;
         });
 
-        const lightLumCutoff = Math.max(135, 218 - tolerance * 1.15);
+        const lightLumCutoff = Math.max(135, 222 - tolerance * 1.15);
 
         const matchesBg = (x, y) => {
             const off = (y * w + x) * 4;
@@ -513,7 +502,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        return { isBg, bgSeeds, bgIsLightNeutral, removedCount: tail };
+        return { isBg, bgSeeds, removedCount: tail };
     }
 
     function normalizeCropCanvas(sourceCanvas, d, w, h) {
@@ -533,20 +522,20 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         if (fgCount < 50 || maxX <= minX || maxY <= minY) {
-            return sourceCanvas;
+            return { canvas: sourceCanvas, touchesTop: false };
         }
 
-        const pad = 12;
+        const touchesTop = minY <= 4;
+        const pad = 16;
         minX = Math.max(0, minX - pad);
-        minY = Math.max(0, minY - pad);
+        minY = touchesTop ? 0 : Math.max(0, minY - pad);
         maxX = Math.min(w - 1, maxX + pad);
         maxY = Math.min(h - 1, maxY + pad);
         const cw = maxX - minX + 1;
         const ch = maxY - minY + 1;
 
-        // Normalize very small cutouts up to crisp retina resolution (min 640px longest side, max 960px)
-        const targetMax = 940;
-        const targetMin = 680;
+        const targetMax = 1024;
+        const targetMin = 720;
         const longest = Math.max(cw, ch);
         let scale = 1;
         if (longest > targetMax) scale = targetMax / longest;
@@ -563,167 +552,157 @@ document.addEventListener('DOMContentLoaded', function () {
         fctx.imageSmoothingQuality = 'high';
         fctx.drawImage(sourceCanvas, minX, minY, cw, ch, 0, 0, outW, outH);
 
-        return finalCanvas;
+        return { canvas: finalCanvas, touchesTop };
     }
 
-    function processImageFile(file, mode, tolerance) {
+    function canvasToPngFile(canvas, origName, touchesTop) {
         return new Promise((resolve) => {
-            const img = new Image();
-            const objUrl = URL.createObjectURL(file);
-
-            img.onload = function () {
-                URL.revokeObjectURL(objUrl);
-
-                const maxDim = 960;
-                let w = img.naturalWidth || img.width;
-                let h = img.naturalHeight || img.height;
-                if (w > maxDim || h > maxDim) {
-                    const ratio = Math.min(maxDim / w, maxDim / h);
-                    w = Math.max(1, Math.round(w * ratio));
-                    h = Math.max(1, Math.round(h * ratio));
-                }
-
-                if (mode === 'original') {
-                    const origCanvas = document.createElement('canvas');
-                    origCanvas.width = w;
-                    origCanvas.height = h;
-                    origCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    resolve({ file, previewUrl: origCanvas.toDataURL('image/png'), modeLabel: 'Original' });
-                    return;
-                }
-
-                if (mode === 'vignette') {
-                    const vCanvas = applyVignetteBlend(img, maxDim);
-                    vCanvas.toBlob((blob) => {
-                        const baseName = file.name.replace(/\.[^.]+$/, '') || 'hero-product';
-                        const outFile = new File([blob || file], baseName + '-hero-blend.png', { type: 'image/png' });
-                        resolve({ file: outFile, previewUrl: vCanvas.toDataURL('image/png'), modeLabel: 'Stage Blend' });
-                    }, 'image/png');
-                    return;
-                }
-
-                const canvas = document.createElement('canvas');
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext('2d', { willReadFrequently: true });
-                ctx.drawImage(img, 0, 0, w, h);
-
-                const imgData = ctx.getImageData(0, 0, w, h);
-                const d = imgData.data;
-                const totalPixels = w * h;
-
-                // Check if image already has real transparent corners
-                const cornerIdx = [
-                    0,
-                    (w - 1) * 4,
-                    ((h - 1) * w) * 4,
-                    ((h - 1) * w + (w - 1)) * 4,
-                ];
-                let transparentCorners = 0;
-                cornerIdx.forEach((off) => {
-                    if (d[off + 3] < 25) transparentCorners++;
-                });
-
-                let modeLabel = 'Auto Cutout';
-
-                if (transparentCorners >= 3) {
-                    // Already transparent PNG/WebP — preserve existing alpha & auto-crop to hero proportions
-                    modeLabel = 'Transparent Crop';
-                    const finalCanvas = normalizeCropCanvas(canvas, d, w, h);
-                    finalCanvas.toBlob((blob) => {
-                        const baseName = file.name.replace(/\.[^.]+$/, '') || 'hero-product';
-                        const outFile = new File([blob || file], baseName + '-hero.png', { type: 'image/png' });
-                        resolve({ file: outFile, previewUrl: finalCanvas.toDataURL('image/png'), modeLabel });
-                    }, 'image/png');
-                    return;
-                }
-
-                // Run safe exterior flood-fill background removal
-                let flood = runSafeFloodFill(d, w, h, tolerance);
-                let fgRatio = 1 - (flood.removedCount / totalPixels);
-
-                // Safety guard: if subject was over-erased (e.g. white shirt on white bg), auto-tighten tolerance
-                if (fgRatio < 0.05) {
-                    const tighter = Math.max(12, Math.round(tolerance * 0.45));
-                    flood = runSafeFloodFill(d, w, h, tighter);
-                    fgRatio = 1 - (flood.removedCount / totalPixels);
-                }
-
-                const bgRemovedRatio = flood.removedCount / totalPixels;
-
-                // Auto Smart Fallback: if full-scene/lifestyle photo has no removable solid backdrop (< 8% removed),
-                // smoothly blend it into the dark crimson Hero stage via feathered vignette!
-                if (mode === 'auto' && (bgRemovedRatio < 0.08 || fgRatio < 0.04)) {
-                    const vCanvas = applyVignetteBlend(img, maxDim);
-                    vCanvas.toBlob((blob) => {
-                        const baseName = file.name.replace(/\.[^.]+$/, '') || 'hero-product';
-                        const outFile = new File([blob || file], baseName + '-hero-blend.png', { type: 'image/png' });
-                        resolve({ file: outFile, previewUrl: vCanvas.toDataURL('image/png'), modeLabel: 'Auto Stage Blend' });
-                    }, 'image/png');
-                    return;
-                }
-
-                const { isBg, bgSeeds, bgIsLightNeutral } = flood;
-
-                // 2-pass anti-aliased fringe cleanup + dark-stage edge defringe (eliminates white halo!)
-                const softEdge = new Uint8Array(totalPixels);
-                for (let pass = 0; pass < 2; pass++) {
-                    const toClear = [];
-                    for (let y = 1; y < h - 1; y++) {
-                        for (let x = 1; x < w - 1; x++) {
-                            const idx = y * w + x;
-                            if (isBg[idx]) continue;
-                            if (isBg[idx - 1] || isBg[idx + 1] || isBg[idx - w] || isBg[idx + w]) {
-                                const off = idx * 4;
-                                const r = d[off], g = d[off + 1], b = d[off + 2];
-                                let minDist = 999;
-                                for (let s = 0; s < bgSeeds.length; s++) {
-                                    const dist = colorDist(r, g, b, bgSeeds[s].r, bgSeeds[s].g, bgSeeds[s].b);
-                                    if (dist < minDist) minDist = dist;
-                                }
-                                if (minDist <= tolerance * 1.45) {
-                                    toClear.push(idx);
-                                } else if (pass === 1 && minDist <= tolerance * 2.15) {
-                                    softEdge[idx] = 1;
-                                }
-                            }
-                        }
-                    }
-                    for (let i = 0; i < toClear.length; i++) isBg[toClear[i]] = 1;
-                }
-
-                for (let i = 0; i < totalPixels; i++) {
-                    const off = i * 4;
-                    if (isBg[i]) {
-                        d[off + 3] = 0;
-                    } else if (softEdge[i]) {
-                        d[off + 3] = Math.round(d[off + 3] * 0.52);
-                        // Decontaminate light/white halo pixels so edges melt cleanly into dark crimson stage
-                        if (bgIsLightNeutral) {
-                            d[off] = Math.round(d[off] * 0.78);
-                            d[off + 1] = Math.round(d[off + 1] * 0.72);
-                            d[off + 2] = Math.round(d[off + 2] * 0.74);
-                        }
-                    }
-                }
-
-                ctx.putImageData(imgData, 0, 0);
-                const finalCanvas = normalizeCropCanvas(canvas, d, w, h);
-
-                finalCanvas.toBlob((blob) => {
-                    const baseName = file.name.replace(/\.[^.]+$/, '') || 'hero-product';
-                    const outFile = new File([blob || file], baseName + '-cutout.png', { type: 'image/png' });
-                    resolve({ file: outFile, previewUrl: finalCanvas.toDataURL('image/png'), modeLabel });
-                }, 'image/png');
-            };
-
-            img.onerror = function () {
-                URL.revokeObjectURL(objUrl);
-                resolve({ file, previewUrl: null, modeLabel: 'Original' });
-            };
-
-            img.src = objUrl;
+            canvas.toBlob((blob) => {
+                const baseName = (origName.replace(/\.[^.]+$/, '') || 'hero-product')
+                    .replace(/-(top-)?cutout$/i, '')
+                    .replace(/-hero(-blend)?$/i, '');
+                const suffix = touchesTop ? '-top-cutout.png' : '-cutout.png';
+                const outFile = new File([blob], baseName + suffix, { type: 'image/png' });
+                resolve({ file: outFile, previewUrl: canvas.toDataURL('image/png') });
+            }, 'image/png');
         });
+    }
+
+    function runLocalFloodCutout(canvas, ctx, d, w, h, tolerance) {
+        const totalPixels = w * h;
+        let flood = runSafeFloodFill(d, w, h, tolerance);
+        let fgRatio = 1 - (flood.removedCount / totalPixels);
+
+        if (fgRatio < 0.05) {
+            const tighter = Math.max(12, Math.round(tolerance * 0.45));
+            flood = runSafeFloodFill(d, w, h, tighter);
+        }
+
+        const { isBg, bgSeeds } = flood;
+
+        // 2-pass anti-aliased edge feathering (keeps crisp clean edges on bright pearl Hero background)
+        const softEdge = new Uint8Array(totalPixels);
+        for (let pass = 0; pass < 2; pass++) {
+            const toClear = [];
+            for (let y = 1; y < h - 1; y++) {
+                for (let x = 1; x < w - 1; x++) {
+                    const idx = y * w + x;
+                    if (isBg[idx]) continue;
+                    if (isBg[idx - 1] || isBg[idx + 1] || isBg[idx - w] || isBg[idx + w]) {
+                        const off = idx * 4;
+                        const r = d[off], g = d[off + 1], b = d[off + 2];
+                        let minDist = 999;
+                        for (let s = 0; s < bgSeeds.length; s++) {
+                            const dist = colorDist(r, g, b, bgSeeds[s].r, bgSeeds[s].g, bgSeeds[s].b);
+                            if (dist < minDist) minDist = dist;
+                        }
+                        if (minDist <= tolerance * 1.4) {
+                            toClear.push(idx);
+                        } else if (pass === 1 && minDist <= tolerance * 2.05) {
+                            softEdge[idx] = 1;
+                        }
+                    }
+                }
+            }
+            for (let i = 0; i < toClear.length; i++) isBg[toClear[i]] = 1;
+        }
+
+        for (let i = 0; i < totalPixels; i++) {
+            const off = i * 4;
+            if (isBg[i]) {
+                d[off + 3] = 0;
+            } else if (softEdge[i]) {
+                d[off + 3] = Math.round(d[off + 3] * 0.55);
+            }
+        }
+
+        ctx.putImageData(new ImageData(d, w, h), 0, 0);
+        return normalizeCropCanvas(canvas, d, w, h);
+    }
+
+    async function processImageFile(file, mode, tolerance, onProgress) {
+        try {
+            const img = await loadImageFromSource(file);
+            const maxDim = 1024;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+                const ratio = Math.min(maxDim / w, maxDim / h);
+                w = Math.max(1, Math.round(w * ratio));
+                h = Math.max(1, Math.round(h * ratio));
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0, w, h);
+
+            if (mode === 'original') {
+                return { file, previewUrl: canvas.toDataURL('image/png'), modeLabel: 'Original' };
+            }
+
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+
+            // 1. Already transparent PNG/WebP — preserve pristine cutout immediately
+            const cornerIdx = [
+                0,
+                (w - 1) * 4,
+                ((h - 1) * w) * 4,
+                ((h - 1) * w + (w - 1)) * 4,
+            ];
+            let transparentCorners = 0;
+            cornerIdx.forEach((off) => {
+                if (d[off + 3] < 25) transparentCorners++;
+            });
+
+            if (transparentCorners >= 3) {
+                const cropped = normalizeCropCanvas(canvas, d, w, h);
+                const out = await canvasToPngFile(cropped.canvas, file.name, cropped.touchesTop);
+                return { ...out, modeLabel: 'Transparent PNG' };
+            }
+
+            // 2. Auto AI Neural Background Removal (works on ANY complex, room, marble, or textured background!)
+            if (mode === 'auto') {
+                if (onProgress) onProgress('Loading AI background remover...');
+                const removeBg = await loadAiBackgroundRemover();
+                if (removeBg) {
+                    try {
+                        const resizedBlob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+                        const aiBlob = await removeBg(resizedBlob || file, {
+                            model: 'isnet_quint8',
+                            output: { format: 'image/png', type: 'foreground' },
+                            progress: (key, current, total) => {
+                                if (onProgress && total > 0) {
+                                    const pct = Math.min(99, Math.round((current / total) * 100));
+                                    onProgress(`AI removing background (${pct}%)...`);
+                                }
+                            },
+                        });
+                        const aiImg = await loadImageFromSource(aiBlob);
+                        const aiCanvas = document.createElement('canvas');
+                        aiCanvas.width = aiImg.naturalWidth || aiImg.width;
+                        aiCanvas.height = aiImg.naturalHeight || aiImg.height;
+                        const aiCtx = aiCanvas.getContext('2d', { willReadFrequently: true });
+                        aiCtx.drawImage(aiImg, 0, 0);
+                        const aiData = aiCtx.getImageData(0, 0, aiCanvas.width, aiCanvas.height).data;
+                        const cropped = normalizeCropCanvas(aiCanvas, aiData, aiCanvas.width, aiCanvas.height);
+                        const out = await canvasToPngFile(cropped.canvas, file.name, cropped.touchesTop);
+                        return { ...out, modeLabel: 'AI Auto BG Removed' };
+                    } catch (aiErr) {
+                        // Gracefully fall back to local edge-aware studio cutout below
+                    }
+                }
+            }
+
+            // 3. Fast Studio Cutout (or offline fallback)
+            const cropped = runLocalFloodCutout(canvas, ctx, d, w, h, tolerance);
+            const out = await canvasToPngFile(cropped.canvas, file.name, cropped.touchesTop);
+            return { ...out, modeLabel: 'Auto Studio Cutout' };
+        } catch (err) {
+            return { file, previewUrl: null, modeLabel: 'Original' };
+        }
     }
 
     async function runProcessingPipeline() {
@@ -736,24 +715,28 @@ document.addEventListener('DOMContentLoaded', function () {
         const mode = modeSelect ? modeSelect.value : 'auto';
         const tolerance = toleranceSlider ? parseInt(toleranceSlider.value, 10) : 38;
 
-        if (sensitivityBar) {
-            const usesCutoff = (mode === 'auto' || mode === 'cutout');
-            sensitivityBar.style.opacity = usesCutoff ? '1' : '0.45';
+        if (toleranceControl) {
+            const usesCutoff = (mode === 'cutout');
+            toleranceControl.style.opacity = usesCutoff ? '1' : '0.45';
             if (toleranceSlider) toleranceSlider.disabled = !usesCutoff;
         }
 
         isProcessing = true;
         previewWrap.style.display = 'block';
         statusBadge.className = 'badge bg-warning-subtle text-warning';
-        statusBadge.textContent = 'Adapting ' + rawOriginalFiles.length + ' image(s) to Hero stage...';
+        statusBadge.textContent = 'Removing background from ' + rawOriginalFiles.length + ' image(s)...';
         if (submitBtn) submitBtn.disabled = true;
 
         const dt = new DataTransfer();
         previewGrid.innerHTML = '';
 
         for (let i = 0; i < rawOriginalFiles.length; i++) {
-            const result = await processImageFile(rawOriginalFiles[i], mode, tolerance);
-            if (currentRun !== runCounter) return; // superseded by newer slider change
+            const result = await processImageFile(rawOriginalFiles[i], mode, tolerance, (msg) => {
+                if (currentRun === runCounter) {
+                    statusBadge.textContent = `[${i + 1}/${rawOriginalFiles.length}] ${msg}`;
+                }
+            });
+            if (currentRun !== runCounter) return;
 
             dt.items.add(result.file);
 
@@ -761,11 +744,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 const col = document.createElement('div');
                 col.className = 'col-6 col-sm-4 col-md-3';
                 col.innerHTML = `
-                    <div class="rounded-3 overflow-hidden border position-relative" style="height:190px; background: #F4EAE0 url('${heroStageBgUrl}') center/cover no-repeat;">
-                        <span class="badge bg-dark position-absolute top-0 start-0 m-2" style="z-index:2;">New ${String(i + 1).padStart(2, '0')}</span>
-                        <span class="badge bg-dark bg-opacity-75 border border-secondary position-absolute bottom-0 end-0 m-2" style="z-index:2; font-size:10px;">${result.modeLabel}</span>
+                    <div class="rounded-3 overflow-hidden border position-relative shadow-sm" style="height:195px; background: radial-gradient(circle at 75% 20%, rgba(212,232,238,0.45), transparent 55%), radial-gradient(circle at 85% 80%, rgba(203,29,78,0.14), transparent 55%), linear-gradient(124deg, #FFFFFF 0%, #FDF8FA 50%, #F9EBF0 100%);">
+                        <span class="badge position-absolute top-0 start-0 m-2" style="z-index:2; background:#CB1D4E;">New ${String(i + 1).padStart(2, '0')}</span>
+                        <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 end-0 m-2" style="z-index:2; font-size:10px;">${result.modeLabel}</span>
                         <div class="w-100 h-100 d-flex align-items-center justify-content-center p-2">
-                            <img src="${result.previewUrl}" alt="Hero Stage Preview" style="width:80%; height:80%; object-fit:contain; filter: drop-shadow(0 14px 18px rgba(27,20,18,0.35));">
+                            <img src="${result.previewUrl}" alt="Transparent Hero Preview" style="width:86%; height:86%; object-fit:contain; filter: drop-shadow(0 16px 18px rgba(96,14,42,0.22));">
                         </div>
                     </div>
                 `;
@@ -778,7 +761,7 @@ document.addEventListener('DOMContentLoaded', function () {
         fileInput.files = dt.files;
         isProcessing = false;
         statusBadge.className = 'badge bg-success-subtle text-success';
-        statusBadge.textContent = mode === 'original' ? 'Original Images Ready' : 'Auto Adapted & Fitted to Hero!';
+        statusBadge.textContent = mode === 'original' ? 'Original Images Ready' : 'Background Removed & Ready to Upload!';
         if (submitBtn) submitBtn.disabled = false;
     }
 

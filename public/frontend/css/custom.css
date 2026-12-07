@@ -186,9 +186,7 @@
    QuiconBD Luxury Auth Portal Styles
    ========================================== */
 .auth-portal-wrap {
-    background: radial-gradient(circle at top right, rgba(203, 29, 78, 0.08), transparent 45%),
-                radial-gradient(circle at bottom left, rgba(27, 20, 18, 0.05), transparent 45%),
-                #FDF9FA;
+    background: transparent;
 }
 
 .auth-portal-card {
@@ -333,11 +331,22 @@ label.attr-option-disabled > div {
     --brand-champagne-soft: #FDF2F5;
     --brand-ivory: #FDF9FA;
     --brand-sand: #F9E6EC;
+    --brand-site-bg:
+        radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.96) 0%, transparent 45%),
+        radial-gradient(circle at 74% 18%, rgba(212, 232, 238, 0.42) 0%, transparent 44%),
+        radial-gradient(circle at 84% 72%, rgba(203, 29, 78, 0.12) 0%, transparent 48%),
+        linear-gradient(124deg, #FFFFFF 0%, #FDF8FA 48%, #F9EBF0 100%);
 }
 
-body {
+html,
+body,
+body.qb-page-surface {
     font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background-color: var(--brand-ivory);
+    background-color: #FDF8FA;
+    background-image: var(--brand-site-bg);
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center top;
     color: var(--brand-black);
 }
 
@@ -417,10 +426,10 @@ body {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(255, 252, 253, 0.94);
+    background: rgba(255, 253, 254, 0.84);
     backdrop-filter: saturate(180%) blur(18px);
     -webkit-backdrop-filter: saturate(180%) blur(18px);
-    border-bottom: 1px solid #f2dce3;
+    border-bottom: 1px solid rgba(203, 29, 78, 0.12);
     transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
@@ -1960,7 +1969,7 @@ input[type="checkbox"] {
    Editorial Categories Page (/categories)
    ========================================== */
 .cat-page {
-    background: var(--brand-ivory);
+    background: transparent;
     min-height: 100vh;
     padding-bottom: 72px;
 }
@@ -2461,7 +2470,7 @@ input[type="checkbox"] {
    Modern Editorial Shop Page (/shop)
    ========================================== */
 .shop-page {
-    background: #faf9f6;
+    background: transparent;
     min-height: 100vh;
     padding-bottom: 80px;
 }
@@ -2790,13 +2799,10 @@ input[type="checkbox"] {
 .qb-hero {
     position: relative;
     width: 100%;
-    background: radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.96) 0%, transparent 45%),
-                radial-gradient(circle at 74% 18%, rgba(212, 232, 238, 0.42) 0%, transparent 44%),
-                radial-gradient(circle at 84% 72%, rgba(203, 29, 78, 0.12) 0%, transparent 48%),
-                linear-gradient(124deg, #FFFFFF 0%, #FDF8FA 48%, #F9EBF0 100%);
+    background: transparent;
     color: var(--brand-black);
     overflow: hidden;
-    border-bottom: 2px solid var(--brand-primary);
+    border-bottom: 1.5px solid rgba(203, 29, 78, 0.18);
 }
 
 .qb-hero-backdrop {
@@ -3325,20 +3331,39 @@ input[type="checkbox"] {
     pointer-events: none;
 }
 
-/* Transparent Studio Cutout PNG: full floating elegance descending from top */
+/* Transparent Studio Cutout PNG: centered floating elegance over silk ribbons */
+.qb-hero-slide.is-cutout {
+    align-items: center;
+    padding: 18px 10px 26px;
+}
+
 .qb-hero-slide.is-cutout .qb-hero-slide-img {
-    width: 100%;
-    max-width: 600px;
-    height: 100%;
-    max-height: 610px;
+    width: 94%;
+    max-width: 560px;
+    height: 92%;
+    max-height: 550px;
     object-fit: contain;
-    object-position: center top;
-    margin-top: -10px;
+    object-position: center center;
     filter: drop-shadow(0 28px 30px rgba(96, 14, 42, 0.24))
             drop-shadow(0 10px 14px rgba(27, 20, 18, 0.16));
     animation: mvHeroFloat 5.4s ease-in-out infinite;
     user-select: none;
     transition: filter 0.45s ease;
+}
+
+/* Hand-from-top cutout variant: flush seamlessly to top edge of hero */
+.qb-hero-slide.is-cutout.is-top-anchored {
+    align-items: flex-start;
+    padding: 0;
+}
+
+.qb-hero-slide.is-cutout.is-top-anchored .qb-hero-slide-img {
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+    max-height: 610px;
+    object-position: center top;
+    margin-top: -10px;
 }
 
 .qb-hero-open-showcase:hover .qb-hero-slide.is-current.is-cutout .qb-hero-slide-img {
@@ -3696,7 +3721,7 @@ input[type="checkbox"] {
         -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
         mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
     }
-    .qb-hero-slide.is-cutout .qb-hero-slide-img {
+    .qb-hero-slide.is-cutout.is-top-anchored .qb-hero-slide-img {
         margin-top: 0;
         -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
         mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
@@ -3775,8 +3800,8 @@ input[type="checkbox"] {
 .mv-cat-section {
     position: relative;
     padding: 88px 0 96px;
-    background: linear-gradient(180deg, #ffffff 0%, var(--brand-ivory) 100%);
-    border-bottom: 1px solid rgba(27, 20, 18, 0.06);
+    background: transparent;
+    border-bottom: 1px solid rgba(203, 29, 78, 0.08);
     overflow: hidden;
 }
 
@@ -4225,8 +4250,10 @@ input[type="checkbox"] {
 /* ==========================================================================
    QuiconBD Root Color (#CB1D4E) Semantic Storefront Utilities
    ========================================================================== */
-.qb-page-surface {
-    background-color: var(--brand-ivory);
+main .qb-page-surface,
+.qb-page-surface .qb-page-surface,
+.bg-\[\#FAF9F6\] {
+    background: transparent !important;
     color: var(--brand-black);
 }
 
@@ -4256,9 +4283,11 @@ input[type="checkbox"] {
 }
 
 .qb-craft-section {
-    background: linear-gradient(180deg, #FDF2F5 0%, #F9E6EC 100%);
-    border-top: 1px solid var(--brand-primary-border);
-    border-bottom: 1px solid var(--brand-primary-border);
+    background: rgba(255, 255, 255, 0.42);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(203, 29, 78, 0.12);
+    border-bottom: 1px solid rgba(203, 29, 78, 0.12);
 }
 
 .qb-craft-glow {
@@ -4271,9 +4300,16 @@ input[type="checkbox"] {
     border: 1.5px solid var(--brand-primary);
 }
 
+.qb-reviews-section {
+    background: transparent;
+}
+
 .qb-review-card {
-    background-color: var(--brand-ivory);
-    border: 1px solid var(--brand-primary-border);
+    background-color: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(203, 29, 78, 0.16);
+    box-shadow: 0 14px 32px -18px rgba(27, 20, 18, 0.12);
 }
 
 .qb-review-quote {

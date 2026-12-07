@@ -3,6 +3,7 @@
 use App\Models\Admin;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\HomepageSetting;
 use App\Models\Product;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
@@ -315,9 +316,9 @@ test('admin can manage dynamic hero text and multiple scroll showcase images', f
         ->assertSessionHas('success');
 
     $tinyPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
-    $img1 = UploadedFile::fake()->createWithContent('hoodie-1.png', $tinyPng);
-    $img2 = UploadedFile::fake()->createWithContent('hoodie-2.png', $tinyPng);
-    $img3 = UploadedFile::fake()->createWithContent('hoodie-3.png', $tinyPng);
+    $img1 = UploadedFile::fake()->createWithContent('shoe-1-top-cutout.png', $tinyPng);
+    $img2 = UploadedFile::fake()->createWithContent('shoe-2-cutout.png', $tinyPng);
+    $img3 = UploadedFile::fake()->createWithContent('shoe-3.png', $tinyPng);
 
     $this->actingAs($this->admin, 'admin')
         ->post(route('admin.settings.homepage.update', 'hero_banners'), [
@@ -325,6 +326,11 @@ test('admin can manage dynamic hero text and multiple scroll showcase images', f
         ])
         ->assertRedirect(route('admin.settings.homepage', ['tab' => 'hero_banners']))
         ->assertSessionHas('success');
+
+    $storedHeroBanners = HomepageSetting::get('hero_banners', []);
+    expect($storedHeroBanners)->toHaveCount(3);
+    expect($storedHeroBanners[0])->toEndWith('-top-cutout.png');
+    expect($storedHeroBanners[1])->toEndWith('-cutout.png');
 
     $this->get(route('home'))
         ->assertSuccessful()
@@ -334,5 +340,6 @@ test('admin can manage dynamic hero text and multiple scroll showcase images', f
         ->assertSee('data-hero-count="3"', false)
         ->assertSee('data-hero-slide="0"', false)
         ->assertSee('data-hero-slide="1"', false)
-        ->assertSee('data-hero-slide="2"', false);
+        ->assertSee('data-hero-slide="2"', false)
+        ->assertSee('is-top-anchored');
 });
