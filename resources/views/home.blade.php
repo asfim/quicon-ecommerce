@@ -1,6 +1,13 @@
 @extends('layouts.app')
 
 @section('title', "Women's Signature Footwear")
+@section('meta_description', "Shop QuiconBD women's signature heels, flats, mules, and festive footwear in Bangladesh. Cloud-soft memory foam soles, EU 36–41 sizing, and fast nationwide Cash on Delivery.")
+
+@if(!empty($heroSlides[0]))
+    @push('preload')
+        <link rel="preload" as="image" href="{{ $heroSlides[0] }}" fetchpriority="high">
+    @endpush
+@endif
 
 @section('content')
 @php
@@ -226,6 +233,9 @@
                                         src="{{ $slideUrl }}"
                                         alt="QuiconBD Women's Footwear Showcase {{ $slideIdx + 1 }}"
                                         class="qb-hero-slide-img"
+                                        width="600"
+                                        height="600"
+                                        @if($slideIdx === 0) fetchpriority="high" loading="eager" decoding="sync" @else loading="lazy" decoding="async" @endif
                                     >
                                 </div>
                             @endforeach
@@ -250,6 +260,10 @@
                                 <img
                                     src="{{ $heroSlides[1] }}"
                                     alt="Up next QuiconBD look"
+                                    width="64"
+                                    height="64"
+                                    loading="lazy"
+                                    decoding="async"
                                     data-hero-next-img
                                 >
                             </span>
@@ -387,7 +401,7 @@
                         All Styles
                     </button>
                     @foreach($hotCategories as $category)
-                        <button type="button" data-home-tab="{{ \Illuminate\Support\Str::slug($category->name) }}" class="text-xs font-bold uppercase tracking-[0.15em] pb-3 border-b-2 transition-all border-transparent text-slate-400 hover:text-slate-900">
+                        <button type="button" data-home-tab="{{ \Illuminate\Support\Str::slug($category->name) }}" class="text-xs font-bold uppercase tracking-[0.15em] pb-3 border-b-2 transition-all border-transparent text-slate-600 hover:text-slate-900">
                             {{ $category->name }}
                         </button>
                     @endforeach

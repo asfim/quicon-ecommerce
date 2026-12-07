@@ -7,7 +7,7 @@
 
     <!-- Top Breadcrumb -->
     <div class="container mx-auto px-4 md:px-8 mb-8">
-        <nav class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400">
+        <nav class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-600">
             <a href="{{ route('home') }}" class="hover:text-rose-600 transition">Home</a>
             <span class="mx-2">/</span>
             <span class="text-stone-900">Shopping Bag</span>
@@ -60,7 +60,7 @@
                         Proceed to Checkout
                     </a>
 
-                    <div class="mt-6 pt-6 border-t border-stone-100 space-y-2 text-[10px] text-stone-400 uppercase tracking-widest text-center">
+                    <div class="mt-6 pt-6 border-t border-stone-100 space-y-2 text-[10px] text-stone-600 uppercase tracking-widest text-center">
                         <p>🔒 Secure Checkout Guaranteed</p>
                         <p>🚚 Fast Delivery Across Bangladesh</p>
                     </div>

@@ -3,180 +3,119 @@
 @section('title', 'Secure Checkout')
 
 @section('content')
-<div class="bg-[#FAF9F6] min-h-screen font-sans py-12 md:py-16">
+<div class="qbco-page">
+    <header class="qbco-head">
+        <ol class="qbco-steps" aria-label="Checkout steps">
+            <li class="is-done"><a href="{{ route('cart') }}"><span>&#10003;</span> Shopping Bag</a></li>
+            <li class="is-current" aria-current="step"><span>2</span> Delivery</li>
+            <li><span>3</span> Confirmed</li>
+        </ol>
+        <h1>Secure Checkout</h1>
+        <p>Please fill in your delivery details to complete the order.</p>
+    </header>
 
-    <!-- Top Breadcrumb -->
-    <div class="container mx-auto px-4 md:px-8 mb-8">
-        <nav class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400">
-            <a href="{{ route('cart') }}" class="hover:text-rose-600 transition">Shopping Bag</a>
-            <span class="mx-2">/</span>
-            <span class="text-stone-900">Secure Checkout</span>
-        </nav>
-    </div>
-
-    <div class="container mx-auto px-4 md:px-8">
-        <div class="mb-10 text-center">
-            <h1 class="text-3xl md:text-4xl font-serif text-stone-900 mb-2">Secure Checkout</h1>
-            <p class="text-xs text-stone-500 font-light tracking-wide">Please fill in your delivery details to complete the order.</p>
-        </div>
-
+    <div class="qbco-wrap">
         <!-- Global Error Alert -->
-        <div id="checkout-global-error" class="hidden max-w-6xl mx-auto mb-6 bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-xs font-bold"></div>
+        <div id="checkout-global-error" class="hidden qbco-alert" role="alert"></div>
 
         <!-- CHECKOUT FORM -->
         <form id="checkout-form" method="POST" action="{{ route('order.store') }}" novalidate>
             @csrf
-            <div class="flex flex-col lg:flex-row gap-8 max-w-6xl mx-auto">
+            <div class="qbco-layout">
+                <div class="qbco-main">
+                    <section class="qbco-card">
+                        <h2 class="qbco-title"><span>1</span> Delivery Information</h2>
 
-                <!-- Left Side: Billing & Shipping Details -->
-                <div class="w-full lg:w-3/5 space-y-6">
-
-                    <!-- Contact Info -->
-                    <div class="bg-white p-6 md:p-8 rounded-sm shadow-sm border border-stone-200">
-                        <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-stone-900 mb-6 border-b border-stone-100 pb-3">Delivery Information</h3>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div class="qbco-row">
                             <div class="checkout-field-group">
-                                <label for="chk_guest_name" class="block text-[10px] font-bold uppercase tracking-widest text-stone-600 mb-2">Full Name *</label>
-                                <input
-                                    type="text"
-                                    id="chk_guest_name"
-                                    name="customer_name"
-                                    value="{{ auth()->user()?->name ?? '' }}"
-                                    class="w-full bg-stone-50 border border-stone-200 rounded-none px-4 py-3 text-xs focus:border-rose-300 focus:ring-0 text-stone-900 placeholder-stone-400"
-                                    placeholder="e.g. Md Abdullah"
-                                >
-                                <span id="err-name" class="hidden checkout-error-msg text-rose-600 text-[10px] font-bold mt-1 block uppercase tracking-wider"></span>
+                                <label for="chk_guest_name" class="qbco-label">Full Name *</label>
+                                <input type="text" id="chk_guest_name" name="customer_name" value="{{ auth()->user()?->name ?? '' }}" class="qbco-input" placeholder="e.g. Nusrat Jahan" autocomplete="name">
+                                <span id="err-name" class="hidden checkout-error-msg qbco-error"></span>
                             </div>
                             <div class="checkout-field-group">
-                                <label for="chk_guest_phone" class="block text-[10px] font-bold uppercase tracking-widest text-stone-600 mb-2">Phone Number *</label>
-                                <input
-                                    type="tel"
-                                    id="chk_guest_phone"
-                                    name="customer_phone"
-                                    class="w-full bg-stone-50 border border-stone-200 rounded-none px-4 py-3 text-xs focus:border-rose-300 focus:ring-0 text-stone-900 placeholder-stone-400"
-                                    placeholder="017XXXXXXXX"
-                                >
-                                <span id="err-phone" class="hidden checkout-error-msg text-rose-600 text-[10px] font-bold mt-1 block uppercase tracking-wider"></span>
+                                <label for="chk_guest_phone" class="qbco-label">Phone Number *</label>
+                                <input type="tel" id="chk_guest_phone" name="customer_phone" class="qbco-input" placeholder="017XXXXXXXX" autocomplete="tel" inputmode="tel">
+                                <span id="err-phone" class="hidden checkout-error-msg qbco-error"></span>
                             </div>
                         </div>
 
-                        <div class="mb-4 checkout-field-group">
-                            <label for="chk_guest_city" class="block text-[10px] font-bold uppercase tracking-widest text-stone-600 mb-2">City / District *</label>
-                            <select
-                                id="chk_guest_city"
-                                name="city"
-                                class="w-full bg-stone-50 border border-stone-200 rounded-none px-4 py-3 text-xs focus:border-rose-300 focus:ring-0 text-stone-900 cursor-pointer"
-                            >
+                        <div class="checkout-field-group">
+                            <label for="chk_guest_city" class="qbco-label">City / District *</label>
+                            <select id="chk_guest_city" name="city" class="qbco-input">
                                 <option value="Dhaka">Inside Dhaka (৳60 / Free if eligible)</option>
                                 <option value="Outside Dhaka">Outside Dhaka (৳120 / Free if eligible)</option>
                             </select>
                         </div>
 
-                        <div class="mb-4 checkout-field-group">
-                            <label for="chk_guest_address" class="block text-[10px] font-bold uppercase tracking-widest text-stone-600 mb-2">Complete Address *</label>
-                            <textarea
-                                id="chk_guest_address"
-                                name="customer_address"
-                                rows="3"
-                                class="w-full bg-stone-50 border border-stone-200 rounded-none px-4 py-3 text-xs focus:border-rose-300 focus:ring-0 text-stone-900 placeholder-stone-400"
-                                placeholder="House number, Street, Area..."
-                            ></textarea>
-                            <span id="err-address" class="hidden checkout-error-msg text-rose-600 text-[10px] font-bold mt-1 block uppercase tracking-wider"></span>
+                        <div class="checkout-field-group">
+                            <label for="chk_guest_address" class="qbco-label">Complete Address *</label>
+                            <textarea id="chk_guest_address" name="customer_address" rows="3" class="qbco-input" placeholder="House number, Street, Area..." autocomplete="street-address"></textarea>
+                            <span id="err-address" class="hidden checkout-error-msg qbco-error"></span>
                         </div>
 
                         <div class="checkout-field-group">
-                            <label for="chk_order_notes" class="block text-[10px] font-bold uppercase tracking-widest text-stone-600 mb-2">Order Notes (Optional)</label>
-                            <textarea id="chk_order_notes" name="order_notes" rows="2" class="w-full bg-stone-50 border border-stone-200 rounded-none px-4 py-3 text-xs focus:border-rose-300 focus:ring-0 text-stone-900 placeholder-stone-400" placeholder="Special instructions for delivery..."></textarea>
+                            <label for="chk_order_notes" class="qbco-label">Order Notes (Optional)</label>
+                            <textarea id="chk_order_notes" name="order_notes" rows="2" class="qbco-input" placeholder="Special instructions for delivery..."></textarea>
                         </div>
-                    </div>
+                    </section>
 
-                    <!-- Payment Method -->
-                    <div class="bg-white p-6 md:p-8 rounded-sm shadow-sm border border-stone-200 checkout-field-group">
-                        <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-stone-900 mb-4 border-b border-stone-100 pb-3">Payment Method</h3>
-
-                        <div class="space-y-3">
-                            <label class="flex items-center p-4 border border-stone-900 bg-stone-50 cursor-pointer">
-                                <input type="radio" name="payment_method" value="cod" checked class="form-radio h-4 w-4 text-stone-900 focus:ring-rose-200">
-                                <div class="ml-4">
-                                    <span class="block text-xs font-bold uppercase tracking-widest text-stone-900">Cash on Delivery (COD)</span>
-                                    <span class="block text-[10px] text-stone-500 mt-0.5">Pay with cash upon delivery.</span>
-                                </div>
-                            </label>
-                        </div>
-                    </div>
+                    <section class="qbco-card checkout-field-group">
+                        <h2 class="qbco-title"><span>2</span> Payment Method</h2>
+                        <label class="qbco-pay">
+                            <input type="radio" name="payment_method" value="cod" checked>
+                            <span class="qbco-pay-text">
+                                <strong>Cash on Delivery (COD)</strong>
+                                <small>Pay with cash upon delivery.</small>
+                            </span>
+                            <span class="qbco-pay-icon" aria-hidden="true">৳</span>
+                        </label>
+                    </section>
                 </div>
 
-                <!-- Right Side: Order Summary -->
-                <div class="w-full lg:w-2/5">
-                    <div class="bg-white p-6 md:p-8 rounded-sm shadow-sm border border-stone-200 sticky top-24">
-                        <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-stone-900 mb-6 border-b border-stone-100 pb-3">Order Summary</h3>
+                <aside class="qbco-side">
+                    <div class="qbco-card qbco-summary">
+                        <h2 class="qbco-title">Order Summary</h2>
 
-                        <div id="checkout-free-shipping-banner" class="hidden mb-4 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-2 text-[10px] font-bold uppercase tracking-widest flex items-center justify-center">
-                            🎉 You unlocked Free Delivery on this order!
-                        </div>
+                        <div id="checkout-free-shipping-banner" class="hidden qbco-free">🎉 You unlocked Free Delivery on this order!</div>
 
                         <!-- Cart Items -->
-                        <div id="checkout-items-list" class="space-y-4 mb-6 max-h-60 overflow-y-auto pr-2 custom-scroll divide-y divide-stone-100"></div>
+                        <div id="checkout-items-list" class="qbco-items custom-scroll"></div>
 
-                        <!-- Coupon Code -->
-                        <div class="border-t border-stone-100 pt-4 mb-4">
-                            <div class="flex gap-2">
-                                <input
-                                    type="text"
-                                    id="checkout-coupon-input"
-                                    placeholder="Promo / Coupon Code"
-                                    class="flex-1 bg-stone-50 border border-stone-200 px-3 py-2 text-xs text-stone-900 placeholder-stone-400 focus:border-stone-900 focus:ring-0"
-                                >
-                                <button
-                                    type="button"
-                                    id="checkout-apply-coupon"
-                                    class="bg-stone-900 text-white px-4 py-2 text-[10px] font-bold uppercase tracking-widest hover:bg-rose-900 transition"
-                                >
-                                    Apply
-                                </button>
-                            </div>
-                            <p id="checkout-coupon-msg" class="hidden text-[10px] font-bold mt-1.5"></p>
+                        <div class="qbco-coupon">
+                            <input type="text" id="checkout-coupon-input" placeholder="Promo / Coupon Code" class="qbco-input" aria-label="Coupon code">
+                            <button type="button" id="checkout-apply-coupon">Apply</button>
                         </div>
+                        <p id="checkout-coupon-msg" class="hidden text-[10px] font-bold mt-1.5"></p>
 
-                        <!-- Totals -->
-                        <div class="border-t border-stone-100 pt-4 space-y-3 mb-6 text-xs">
-                            <div class="flex justify-between text-stone-600">
-                                <span>Subtotal</span>
-                                <span id="checkout-subtotal" class="font-bold text-stone-900">৳0</span>
-                            </div>
+                        <div class="qbco-totals">
+                            <div><span>Subtotal</span><span id="checkout-subtotal" class="font-bold text-stone-900">৳0</span></div>
                             <div id="checkout-discount-row" class="hidden flex justify-between text-emerald-700">
                                 <span>Discount (<span id="checkout-coupon-label"></span>)</span>
                                 <span id="checkout-discount" class="font-bold">-৳0</span>
                             </div>
-                            <div class="flex justify-between text-stone-600">
-                                <span>Shipping Charge</span>
-                                <span id="checkout-shipping" class="font-bold text-emerald-600 uppercase tracking-wider">🚚 FREE</span>
-                            </div>
-                            <div class="flex justify-between text-base font-bold text-stone-900 border-t border-stone-200 pt-3">
-                                <span class="font-serif text-lg">Total</span>
-                                <span id="checkout-total">৳0</span>
-                            </div>
+                            <div><span>Shipping Charge</span><span id="checkout-shipping" class="font-bold text-emerald-600 uppercase tracking-wider">🚚 FREE</span></div>
+                            <div class="qbco-total"><span>Total</span><span id="checkout-total">৳0</span></div>
                         </div>
 
-                        <button type="submit" id="checkout-submit-btn" class="w-full bg-stone-900 hover:bg-rose-900 text-white font-bold py-4 text-xs uppercase tracking-[0.2em] shadow-sm transition duration-200 flex justify-center items-center">
-                            Confirm Order (COD)
-                        </button>
+                        <button type="submit" id="checkout-submit-btn" class="qbco-submit">Confirm Order (COD)</button>
+                        <p class="qbco-terms">By placing this order, you agree to our terms &amp; conditions.</p>
 
-                        <p class="text-[9px] text-center text-stone-400 mt-4 uppercase tracking-widest">By placing this order, you agree to our terms &amp; conditions.</p>
+                        <ul class="qbco-trust">
+                            <li>Cash On Delivery</li>
+                            <li>Easy Size Exchange</li>
+                            <li>Nationwide Shipping</li>
+                        </ul>
                     </div>
-                </div>
-
+                </aside>
             </div>
         </form>
 
         <!-- EMPTY BAG FALLBACK -->
-        <div id="checkout-empty-state" class="hidden bg-white p-16 text-center rounded-sm shadow-sm border border-stone-200 max-w-lg mx-auto">
-            <h3 class="text-2xl font-serif text-stone-900 mb-2">Your shopping bag is empty</h3>
-            <p class="text-stone-500 text-xs mb-8 font-light">Looks like you haven't added anything to your cart yet.</p>
-            <a href="{{ route('shop') }}" class="inline-block bg-stone-900 text-white font-bold px-8 py-4 text-xs uppercase tracking-[0.2em] hover:bg-rose-900 transition">Continue Shopping</a>
+        <div id="checkout-empty-state" class="hidden qbco-card qbco-empty">
+            <h2>Your shopping bag is empty</h2>
+            <p>Looks like you haven't added anything to your cart yet.</p>
+            <a href="{{ route('shop') }}" class="qbco-submit">Continue Shopping</a>
         </div>
-
     </div>
 </div>
 @endsection

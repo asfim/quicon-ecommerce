@@ -1922,23 +1922,21 @@
         if (itemsBox) {
             itemsBox.innerHTML = cart
                 .map((item) => {
-                    const attrsText =
-                        item.attributes && Object.keys(item.attributes).length
-                            ? ' (' +
-                              Object.entries(item.attributes)
-                                  .map(([k, v]) => `${k}: ${v}`)
-                                  .join(', ') +
-                              ')'
-                            : '';
+                    const attrsText = Object.entries(item.attributes || {})
+                        .map(([k, v]) => `${k}: ${v}`)
+                        .join(', ');
                     return `
-                    <div class="flex justify-between items-start text-xs pt-3">
-                        <div class="flex-1 pr-4">
-                            <p class="font-bold text-stone-900 uppercase tracking-wider line-clamp-1">${escapeHtml(item.name)}${escapeHtml(attrsText)}</p>
-                            <p class="text-[10px] text-stone-500 mt-0.5">Qty: ${item.quantity} × ${formatBdt(item.price)}</p>
-                        </div>
-                        <div class="font-bold text-stone-900">
-                            ${formatBdt(Number(item.price) * Number(item.quantity))}
-                        </div>
+                    <div class="qbco-item">
+                        <span class="qbco-item-media">
+                            ${item.image ? `<img src="${escapeHtml(item.image)}" alt="">` : ''}
+                            <b>${Number(item.quantity)}</b>
+                        </span>
+                        <span class="qbco-item-info">
+                            <strong>${escapeHtml(item.name)}</strong>
+                            ${attrsText ? `<small>${escapeHtml(attrsText)}</small>` : ''}
+                            <small>Qty: ${Number(item.quantity)} × ${formatBdt(item.price)}</small>
+                        </span>
+                        <span class="qbco-item-price">${formatBdt(Number(item.price) * Number(item.quantity))}</span>
                     </div>
                 `;
                 })

@@ -6375,17 +6375,103 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--brand-primary)
     .shop-hero-stats { gap: 6px; padding: 8px; }
 }
 
-/* ========== Flash sale on phones: one large card per row ========== */
+/* ========== Shop, category and flash sale on phones: one large card per row ========== */
 @media (max-width: 640px) {
     /* Scoped to .flash-container: the product page's related items also use .flash-grid */
-    .flash-container .flash-grid { grid-template-columns: minmax(0, 340px); justify-content: center; gap: 16px; }
-    .flash-container .flash-grid [data-catalog-card] { padding: 10px !important; border-radius: 22px !important; }
-    .flash-container .flash-grid [data-catalog-card] > a { border-radius: 16px !important; }
-    .flash-container .flash-grid [data-catalog-card] a.line-clamp-2 { min-height: 0; font-size: 15px !important; }
-    .flash-container .flash-grid [data-catalog-card] .qb-card-from { display: inline; margin-right: 6px; }
-    .flash-container .flash-grid [data-catalog-card] .mt-auto { font-size: 18px !important; }
-    .flash-container .flash-grid [data-catalog-card] .mt-2 > * { padding-top: 11px; padding-bottom: 11px; font-size: 11px !important; border-radius: 999px; }
+    :is(.flash-container .flash-grid, #catalog-product-grid) { grid-template-columns: minmax(0, 340px); justify-content: center; gap: 16px; }
+    :is(.flash-container .flash-grid, #catalog-product-grid) [data-catalog-card] { padding: 10px !important; border-radius: 22px !important; }
+    :is(.flash-container .flash-grid, #catalog-product-grid) [data-catalog-card] > a { border-radius: 16px !important; }
+    :is(.flash-container .flash-grid, #catalog-product-grid) [data-catalog-card] a.line-clamp-2 { min-height: 0; font-size: 15px !important; }
+    :is(.flash-container .flash-grid, #catalog-product-grid) [data-catalog-card] .qb-card-from { display: inline; margin-right: 6px; }
+    :is(.flash-container .flash-grid, #catalog-product-grid) [data-catalog-card] .mt-auto { font-size: 18px !important; }
+    :is(.flash-container .flash-grid, #catalog-product-grid) [data-catalog-card] .mt-2 > * { padding-top: 11px; padding-bottom: 11px; font-size: 11px !important; border-radius: 999px; }
     .flash-container .shop-toolbar { flex-wrap: nowrap; justify-content: space-between; align-items: center; }
     .flash-container .shop-count-wrap { width: auto; min-width: 0; font-size: 11px; }
     .flash-container .shop-toolbar .cat-toolbar-cta { flex: none; padding: 8px 11px; font-size: 9.5px; letter-spacing: 0.04em; }
+}
+
+/* Sale and Free Delivery labels are only as wide as their text, at every screen size */
+.shop-grid [data-catalog-card] > a > div:first-of-type { align-items: flex-start; }
+
+/* ========== Checkout ========== */
+.qbco-page { padding-bottom: 72px; }
+.qbco-head { text-align: center; padding: 34px 16px 30px; background: linear-gradient(180deg, var(--brand-sand), var(--brand-primary-soft)); }
+.qbco-head h1 { margin: 16px 0 6px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(30px, 4vw, 44px); font-weight: 700; line-height: 1.1; color: var(--brand-black); }
+.qbco-head p { margin: 0; font-size: 13.5px; color: #6B5C57; }
+.qbco-steps { display: inline-flex; align-items: center; gap: 18px; margin: 0; padding: 8px 18px; list-style: none; background: #fff; border: 1px solid var(--brand-primary-border); border-radius: 999px; }
+.qbco-steps li, .qbco-steps li a { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #9A8A85; white-space: nowrap; }
+.qbco-steps li span { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 999px; background: #F1E8EA; font-size: 10px; }
+.qbco-steps li.is-done a, .qbco-steps li.is-current { color: var(--brand-black); }
+.qbco-steps li.is-done span, .qbco-steps li.is-current span { background: var(--brand-primary); color: #fff; }
+
+.qbco-wrap { max-width: 1140px; margin: 0 auto; padding: 28px 16px 0; }
+.qbco-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.qbco-main { display: grid; gap: 22px; }
+.qbco-side { position: sticky; top: 96px; }
+.qbco-card { background: #fff; border: 1px solid var(--brand-primary-border); border-radius: 24px; padding: 28px; box-shadow: 0 22px 40px -34px rgba(var(--brand-primary-rgb), 0.6); }
+.qbco-title { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; color: var(--brand-black); }
+.qbco-title span { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: var(--brand-primary-soft); border: 1px solid var(--brand-primary-border); color: var(--brand-primary); font-family: inherit; font-size: 17px; }
+
+.qbco-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.qbco-card .checkout-field-group { margin-bottom: 16px; }
+.qbco-card .checkout-field-group:last-child, section.qbco-card.checkout-field-group { margin-bottom: 0; }
+.qbco-label { display: block; margin-bottom: 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #5F514D; }
+.qbco-input { width: 100%; padding: 13px 16px; border: 1.5px solid #EADDE1; border-radius: 14px; background: #FDFBFC; font-size: 14px; color: var(--brand-black); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.qbco-input:focus { outline: none; border-color: var(--brand-primary); box-shadow: 0 0 0 4px rgba(var(--brand-primary-rgb), 0.12); background: #fff; }
+.qbco-input.border-rose-500 { border-color: #E11D48 !important; background: #FFF1F4; }
+.qbco-error { display: block; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: #BE123C; }
+.qbco-error.hidden { display: none; }
+.qbco-alert { margin-bottom: 20px; padding: 13px 18px; border: 1px solid #FDA4AF; border-radius: 14px; background: #FFF1F2; color: #BE123C; font-size: 13px; font-weight: 700; }
+
+.qbco-pay { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1.5px solid var(--brand-primary); border-radius: 16px; background: var(--brand-primary-soft); cursor: pointer; }
+.qbco-pay input { width: 18px; height: 18px; }
+.qbco-pay-text { flex: 1; }
+.qbco-pay-text strong { display: block; font-size: 13px; color: var(--brand-black); }
+.qbco-pay-text small { display: block; font-size: 12px; color: #6B5C57; }
+.qbco-pay-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: #fff; color: var(--brand-primary); font-size: 20px; font-weight: 800; }
+
+.qbco-free { margin-bottom: 14px; padding: 10px; border-radius: 12px; background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; font-size: 11.5px; font-weight: 800; text-align: center; }
+.qbco-items { max-height: 270px; overflow-y: auto; margin-bottom: 16px; padding-top: 6px; }
+.qbco-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F4EBED; }
+.qbco-item-media { position: relative; flex: none; width: 58px; height: 58px; border-radius: 12px; background: var(--brand-primary-soft); border: 1px solid var(--brand-primary-border); }
+.qbco-item-media img { width: 100%; height: 100%; object-fit: contain; border-radius: 11px; }
+.qbco-item-media b { position: absolute; top: -7px; right: -7px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--brand-black); color: #fff; font-size: 11px; line-height: 20px; text-align: center; }
+.qbco-item-info { flex: 1; min-width: 0; }
+.qbco-item-info strong { display: block; font-size: 13px; color: var(--brand-black); }
+.qbco-item-info small { display: block; font-size: 11.5px; color: #7C6C67; }
+.qbco-item-price { font-size: 13.5px; font-weight: 800; color: var(--brand-black); white-space: nowrap; }
+
+.qbco-coupon { display: flex; gap: 8px; }
+.qbco-coupon .qbco-input { flex: 1; min-width: 0; padding: 11px 14px; }
+.qbco-coupon button { flex: none; padding: 0 20px; border-radius: 14px; background: var(--brand-black); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.qbco-coupon button:hover { background: var(--brand-primary); }
+.qbco-totals { margin: 18px 0; padding: 16px; border-radius: 16px; background: var(--brand-primary-soft); font-size: 13px; color: #5F514D; }
+.qbco-totals > div { display: flex; justify-content: space-between; margin-bottom: 9px; }
+.qbco-totals > div.hidden { display: none; }
+.qbco-totals .qbco-total { margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--brand-primary-border); font-size: 20px; font-weight: 800; color: var(--brand-black); }
+.qbco-submit { display: flex; justify-content: center; align-items: center; width: 100%; padding: 16px; border: 1px solid var(--brand-primary); border-radius: 999px; background: var(--brand-primary); color: #fff; font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.qbco-terms { margin: 12px 0 0; font-size: 11px; text-align: center; color: #9A8A85; }
+.qbco-trust { display: flex; justify-content: space-between; gap: 6px; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid #F4EBED; list-style: none; }
+.qbco-trust li { flex: 1; font-size: 10px; font-weight: 700; text-align: center; color: #6B5C57; }
+.qbco-trust li::before { content: '✓'; display: block; margin-bottom: 2px; font-size: 14px; color: var(--brand-primary); }
+
+.qbco-empty { max-width: 480px; margin: 0 auto; text-align: center; padding: 48px 28px; }
+.qbco-empty h3 { margin: 0 0 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 700; }
+.qbco-empty p { margin: 0 0 24px; font-size: 13.5px; color: #6B5C57; }
+
+@media (max-width: 900px) {
+    .qbco-layout { grid-template-columns: minmax(0, 1fr); }
+    .qbco-side { position: static; }
+}
+
+@media (max-width: 600px) {
+    .qbco-head { padding: 22px 12px 22px; }
+    .qbco-steps { gap: 10px; padding: 7px 12px; }
+    .qbco-steps li, .qbco-steps li a { gap: 5px; font-size: 9.5px; letter-spacing: 0.03em; }
+    .qbco-wrap { padding: 18px 10px 0; }
+    .qbco-card { padding: 20px 16px; border-radius: 20px; }
+    .qbco-title { font-size: 21px; }
+    .qbco-row { grid-template-columns: 1fr; gap: 0; }
+    /* 16px stops iPhones zooming in when a field is tapped */
+    .qbco-input { font-size: 16px; }
 }

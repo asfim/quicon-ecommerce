@@ -1,6 +1,15 @@
 @extends('layouts.app')
 
 @section('title', $product->name)
+@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($product->description ?: ($product->name . ' — Shop women\'s footwear at QuiconBD with cloud-soft comfort and fast Cash on Delivery.')), 155))
+
+@push('meta')
+    <meta property="og:image" content="{{ $product->primary_image_url }}">
+@endpush
+
+@push('preload')
+    <link rel="preload" as="image" href="{{ $product->primary_image_url }}" fetchpriority="high">
+@endpush
 
 @section('content')
 @php
@@ -104,7 +113,7 @@
                             @endif
                         </div>
                     @endif
-                    <img id="pd-main-image" src="{{ $galleryUrls[0] }}" alt="{{ $product->name }}" class="{{ $hasVideo ? 'hidden ' : '' }}w-full h-full object-contain object-center p-3 transition duration-500">
+                    <img id="pd-main-image" src="{{ $galleryUrls[0] }}" alt="{{ $product->name }}" width="600" height="600" fetchpriority="high" decoding="sync" class="{{ $hasVideo ? 'hidden ' : '' }}w-full h-full object-contain object-center p-3 transition duration-500">
                     <div id="pd-zoom-lens" class="pd-zoom-lens hidden" aria-hidden="true"></div>
                     <div id="pd-zoom-hint" class="pd-zoom-hint {{ $hasVideo ? 'hidden' : '' }}" aria-hidden="true">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35zM10.5 7.5v6m-3-3h6"/></svg>
@@ -197,7 +206,7 @@
                             <span id="pd-price-prefix" class="text-xs text-stone-500 font-medium">Starts from</span>
                         @endif
                         <span id="pd-price-current" class="text-2xl font-bold text-stone-900">৳{{ number_format($effectivePrice, 0) }}</span>
-                        <span id="pd-price-regular" class="{{ $isOnSale ? '' : 'hidden' }} text-xs text-stone-400 line-through">৳{{ number_format($regularPrice, 0) }}</span>
+                        <span id="pd-price-regular" class="{{ $isOnSale ? '' : 'hidden' }} text-xs text-stone-600 line-through">৳{{ number_format($regularPrice, 0) }}</span>
                     </div>
 
                     @if($product->is_free_shipping)
@@ -307,7 +316,7 @@
                 </div>
 
                 <!-- Meta info -->
-                <div class="border-t border-stone-100 mt-5 pt-3 space-y-1 text-[10px] text-stone-400 uppercase tracking-widest">
+                <div class="border-t border-stone-100 mt-5 pt-3 space-y-1 text-[10px] text-stone-600 uppercase tracking-widest">
                     <p><span class="font-bold text-stone-700">SKU:</span> <span id="pd-sku-display">{{ $product->sku ?: 'MRV-' . str_pad((string) $product->id, 3, '0', STR_PAD_LEFT) }}</span></p>
                     <p><span class="font-bold text-stone-700">Category:</span> {{ $categoryName }}</p>
                 </div>
@@ -368,7 +377,7 @@
                                 <div class="flex items-center gap-2">
                                     <p class="text-xs font-bold uppercase tracking-wider text-stone-900">{{ $review->name ?? 'Verified Customer' }}</p>
                                     @if($review->created_at)
-                                        <span class="text-[10px] text-stone-400">{{ $review->created_at->diffForHumans() }}</span>
+                                        <span class="text-[10px] text-stone-600">{{ $review->created_at->diffForHumans() }}</span>
                                     @endif
                                 </div>
                                 <span class="text-[10px] text-amber-600 font-bold">{{ str_repeat('★', (int) $review->rating) }}</span>
@@ -437,7 +446,7 @@
                         @endphp
                         <div data-catalog-card class="group flex flex-col h-full bg-white p-2 border border-stone-200 transition-all duration-300">
                             <a href="{{ route('product.details', $rel->slug) }}" class="relative aspect-[4/5] bg-stone-50 mb-2.5 overflow-hidden block w-full shrink-0">
-                                <img src="{{ $rel->primary_image_url }}" alt="{{ $rel->name }}" class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-700 ease-out">
+                                <img src="{{ $rel->primary_image_url }}" alt="{{ $rel->name }}" width="400" height="500" loading="lazy" decoding="async" class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-700 ease-out">
                                 @if($relSale)
                                     <div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
                                         <span class="bg-rose-100 text-rose-800 text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest shadow">Sale</span>
@@ -449,7 +458,7 @@
                                 <div class="text-[11px] font-bold text-stone-900 mt-auto">
                                     @if($relSale)
                                         <span class="text-rose-600 mr-1">৳{{ number_format($relEff, 0) }}</span>
-                                        <span class="text-stone-400 line-through text-[9px]">৳{{ number_format($relReg, 0) }}</span>
+                                        <span class="text-stone-600 line-through text-[9px]">৳{{ number_format($relReg, 0) }}</span>
                                     @else
                                         <span>৳{{ number_format($relEff, 0) }}</span>
                                     @endif

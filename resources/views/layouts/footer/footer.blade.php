@@ -11,7 +11,7 @@
             <div class="qb-footer-brand-col">
                 <a href="{{ route('home') }}" class="qb-footer-logo" aria-label="{{ $siteName }}">
                     @if($hasCustomLogo && $logoUrl)
-                        <img src="{{ $logoUrl }}" alt="{{ $siteName }}" class="qb-footer-logo-img">
+                        <img src="{{ $logoUrl }}" alt="{{ $siteName }}" class="qb-footer-logo-img" width="160" height="44" loading="lazy" decoding="async">
                     @else
                         <span class="qb-footer-wordmark">
                             <span class="qb-footer-crest" aria-hidden="true">{{ $logoInitial }}</span>
@@ -28,7 +28,7 @@
             </div>
 
             <div>
-                <h4 class="qb-footer-heading">Explore</h4>
+                <h2 class="qb-footer-heading">Explore</h2>
                 <ul class="qb-footer-links">
                     <li><a href="{{ route('shop') }}">All Footwear</a></li>
                     <li><a href="{{ route('categories.index') }}">Shop by Category</a></li>
@@ -38,7 +38,7 @@
             </div>
 
             <div>
-                <h4 class="qb-footer-heading">Customer Care</h4>
+                <h2 class="qb-footer-heading">Customer Care</h2>
                 <ul class="qb-footer-links">
                     <li><a href="{{ route('contact') }}">Contact Us</a></li>
                     <li><a href="{{ route('checkout') }}">Fast COD Checkout</a></li>

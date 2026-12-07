@@ -74,13 +74,13 @@
         <aside class="shop-sidebar">
             <div class="shop-filter-card">
                 <div class="shop-filter-head">
-                    <h3 class="shop-filter-title">Refine {{ $category->name }}</h3>
+                    <h2 class="shop-filter-title">Refine {{ $category->name }}</h2>
                     <button type="button" data-clear-filters data-clear-toggle="true" class="hidden shop-clear-btn">Clear All</button>
                 </div>
 
                 @if(!empty($allSizes))
                     <div class="shop-filter-group">
-                        <h4 class="shop-filter-label">Available Sizes</h4>
+                        <h3 class="shop-filter-label">Available Sizes</h3>
                         <div class="shop-chip-grid max-h-48 overflow-y-auto custom-scroll">
                             @foreach($allSizes as $size)
                                 <label class="cursor-pointer">
@@ -94,7 +94,7 @@
 
                 @if(!empty($allColors))
                     <div class="shop-filter-group">
-                        <h4 class="shop-filter-label">Available Colors</h4>
+                        <h3 class="shop-filter-label">Available Colors</h3>
                         <div class="shop-chip-grid max-h-48 overflow-y-auto custom-scroll">
                             @foreach($allColors as $color)
                                 <label class="cursor-pointer">
@@ -107,16 +107,16 @@
                 @endif
 
                 <div class="shop-filter-group">
-                    <h4 class="shop-filter-label">Price Range</h4>
+                    <h3 class="shop-filter-label">Price Range</h3>
                     <div class="shop-price-grid">
                         <div class="shop-price-box">
                             <span>৳</span>
-                            <input type="number" data-filter-min placeholder="Min">
+                            <input type="number" data-filter-min placeholder="Min" aria-label="Minimum price">
                         </div>
-                        <span style="color:#a3a3a3;font-weight:700;">—</span>
+                        <span style="color:#737373;font-weight:700;">—</span>
                         <div class="shop-price-box">
                             <span>৳</span>
-                            <input type="number" data-filter-max placeholder="Max">
+                            <input type="number" data-filter-max placeholder="Max" aria-label="Maximum price">
                         </div>
                     </div>
                 </div>
@@ -163,7 +163,7 @@
                 <div class="w-16 h-16 bg-stone-50 border border-stone-200 rounded-full flex items-center justify-center mx-auto mb-4 text-stone-400">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                 </div>
-                <h3 class="text-xl font-serif text-stone-900 mb-2">No styles found</h3>
+                <h2 class="text-xl font-serif text-stone-900 mb-2">No styles found</h2>
                 <p class="text-stone-500 text-sm mb-6">We couldn't find anything matching your current filters.</p>
                 <button type="button" data-clear-filters class="cat-btn-red" style="cursor:pointer;">Clear All Filters</button>
             </div>
@@ -184,7 +184,7 @@
                 <div class="flex-1 overflow-y-auto px-5 py-6 custom-scroll">
                     @if(!empty($allSizes))
                         <div class="shop-filter-group">
-                            <h4 class="shop-filter-label">Available Sizes</h4>
+                            <h3 class="shop-filter-label">Available Sizes</h3>
                             <div class="shop-chip-grid">
                                 @foreach($allSizes as $size)
                                     <label class="cursor-pointer">
@@ -197,7 +197,7 @@
                     @endif
                     @if(!empty($allColors))
                         <div class="shop-filter-group">
-                            <h4 class="shop-filter-label">Available Colors</h4>
+                            <h3 class="shop-filter-label">Available Colors</h3>
                             <div class="shop-chip-grid">
                                 @foreach($allColors as $color)
                                     <label class="cursor-pointer">
@@ -209,16 +209,16 @@
                         </div>
                     @endif
                     <div class="shop-filter-group">
-                        <h4 class="shop-filter-label">Price Range</h4>
+                        <h3 class="shop-filter-label">Price Range</h3>
                         <div class="shop-price-grid">
                             <div class="shop-price-box">
                                 <span>৳</span>
-                                <input type="number" data-filter-min placeholder="Min">
+                                <input type="number" data-filter-min placeholder="Min" aria-label="Minimum price">
                             </div>
-                            <span style="color:#a3a3a3;font-weight:700;">—</span>
+                            <span style="color:#737373;font-weight:700;">—</span>
                             <div class="shop-price-box">
                                 <span>৳</span>
-                                <input type="number" data-filter-max placeholder="Max">
+                                <input type="number" data-filter-max placeholder="Max" aria-label="Maximum price">
                             </div>
                         </div>
                     </div>

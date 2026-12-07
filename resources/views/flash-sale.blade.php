@@ -68,7 +68,7 @@
                 @include('frontend.partials.product_card', ['product' => $product, 'cardStyle' => 'catalog', 'loopIndex' => $loop->iteration])
             @empty
                 <div class="col-span-full shop-empty-card">
-                    <h3 class="text-2xl font-serif text-stone-900 mb-2">No flash sale items right now</h3>
+                    <h2 class="text-2xl font-serif text-stone-900 mb-2">No flash sale items right now</h2>
                     <p class="text-stone-500 text-sm mb-6">Check back soon for new seasonal markdowns, or explore our latest signature arrivals.</p>
                     <a href="{{ route('shop') }}" class="cat-btn-red">Explore All Footwear</a>
                 </div>
