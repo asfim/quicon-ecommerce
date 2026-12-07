@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" fill="none" role="img" aria-label="QuiconBD">
+  <!-- Sculpted Monogram Emblem -->
+  <g transform="translate(2, 4)">
+    <rect x="1" y="1" width="46" height="46" rx="14" fill="#1B1412"/>
+    <rect x="4" y="4" width="40" height="40" rx="11" stroke="#C89D66" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="24" cy="23" r="10.5" stroke="#FAF6F1" stroke-width="2.1"/>
+    <path d="M27.5 28.5L34 34.5" stroke="#D96B7A" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="24" cy="23" r="2.2" fill="#C89D66"/>
+  </g>
+  <!-- Editorial Wordmark -->
+  <text x="62" y="31" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" letter-spacing="4.2" fill="#1B1412">QUICON<tspan fill="#9E2A3B">BD</tspan></text>
+  <line x1="63" y1="38" x2="108" y2="38" stroke="#C89D66" stroke-width="1.1"/>
+  <text x="115" y="41.5" font-family="'Segoe UI', Arial, sans-serif" font-size="8.2" font-weight="700" letter-spacing="2.8" fill="#786A65">WOMEN'S FOOTWEAR</text>
+</svg>
