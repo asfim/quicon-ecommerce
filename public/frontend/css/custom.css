@@ -1,5 +1,5 @@
 /* ==========================================
-   Marvique / Storefront Custom Styles
+   QuiconBD / Storefront Custom Styles
    ========================================== */
 
 [x-cloak] {
@@ -90,7 +90,7 @@
 }
 
 .rich-text-content a {
-    color: #e11d48 !important;
+    color: var(--brand-primary) !important;
     text-decoration: underline !important;
 }
 
@@ -101,13 +101,13 @@
     color: #57534e !important;
 }
 
-/* Hoodie Size Chart Trigger Button Animations */
+/* Size Chart Trigger Button Animations */
 @keyframes sizeChartPulse {
     0%, 100% {
-        box-shadow: 0 0 0 0 rgba(190, 18, 60, 0.22);
+        box-shadow: 0 0 0 0 rgba(203, 29, 78, 0.28);
     }
     50% {
-        box-shadow: 0 0 0 6px rgba(190, 18, 60, 0);
+        box-shadow: 0 0 0 6px rgba(203, 29, 78, 0);
     }
 }
 
@@ -149,16 +149,16 @@
     text-underline-offset: 4px;
 }
 .decoration-amber-300\/80 {
-    text-decoration-color: rgb(252 211 77 / 0.8);
+    text-decoration-color: rgba(203, 29, 78, 0.65);
 }
 .hover\:bg-rose-700:hover {
-    background-color: rgb(190 18 60 / 1);
+    background-color: var(--brand-primary);
 }
 .hover\:bg-stone-800:hover {
     background-color: rgb(41 37 36 / 1);
 }
 .hover\:border-rose-700:hover {
-    border-color: rgb(190 18 60 / 1);
+    border-color: var(--brand-primary);
 }
 .hover\:-translate-y-0\.5:hover {
     transform: translateY(-0.125rem);
@@ -183,12 +183,12 @@
 }
 
 /* ==========================================
-   Marvique Luxury Auth Portal Styles
+   QuiconBD Luxury Auth Portal Styles
    ========================================== */
 .auth-portal-wrap {
-    background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.08), transparent 45%),
-                radial-gradient(circle at bottom left, rgba(28, 25, 23, 0.05), transparent 45%),
-                #FAF9F6;
+    background: radial-gradient(circle at top right, rgba(203, 29, 78, 0.08), transparent 45%),
+                radial-gradient(circle at bottom left, rgba(27, 20, 18, 0.05), transparent 45%),
+                #FDF9FA;
 }
 
 .auth-portal-card {
@@ -270,21 +270,21 @@
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    border: 1px solid rgba(251, 191, 36, 0.28);
-    background: rgba(255, 255, 255, 0.06);
-    color: #fde68a;
+    border: 1px solid rgba(203, 29, 78, 0.45);
+    background: rgba(203, 29, 78, 0.14);
+    color: var(--brand-primary-on-dark);
     backdrop-filter: blur(6px);
 }
 
 .auth-submit-btn {
-    background: linear-gradient(135deg, #1c1917 0%, #0f172a 100%);
+    background: linear-gradient(135deg, #1B1412 0%, #2D2321 100%);
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .auth-submit-btn:hover {
-    background: linear-gradient(135deg, #881337 0%, #1c1917 100%);
+    background: linear-gradient(135deg, #CB1D4E 0%, #A6153E 100%);
     transform: translateY(-1px);
-    box-shadow: 0 12px 24px -10px rgba(136, 19, 55, 0.45);
+    box-shadow: 0 12px 24px -10px rgba(203, 29, 78, 0.48);
 }
 
 .auth-submit-btn:active {
@@ -310,28 +310,29 @@ label.attr-option-disabled > div {
 
 
 /* ==========================================
-   QuiconBD Brand Color System (Root Blush Rose #E7AAB9 + Deep Espresso #1B1412)
+   QuiconBD Brand Color System (Root Berry Crimson #CB1D4E + Deep Espresso #1B1412)
    ========================================== */
 :root {
-    --brand-primary: #E7AAB9;
-    --brand-primary-rgb: 231, 170, 185;
-    --brand-primary-hover: #DC95A7;
-    --brand-primary-deep: #A65268;
-    --brand-primary-soft: #FDF3F6;
-    --brand-primary-border: #F2CCD6;
-    --brand-on-primary: #1B1412;
+    --brand-primary: #CB1D4E;
+    --brand-primary-rgb: 203, 29, 78;
+    --brand-primary-hover: #A6153E;
+    --brand-primary-deep: #CB1D4E;
+    --brand-primary-on-dark: #F47C9E;
+    --brand-primary-soft: #FDF2F5;
+    --brand-primary-border: #F5C6D4;
+    --brand-on-primary: #FFFFFF;
 
     /* Semantic aliases */
-    --brand-red: #E7AAB9;
-    --brand-red-dark: #A65268;
-    --brand-red-soft: #FDF3F6;
-    --brand-red-border: #F2CCD6;
+    --brand-red: #CB1D4E;
+    --brand-red-dark: #A6153E;
+    --brand-red-soft: #FDF2F5;
+    --brand-red-border: #F5C6D4;
     --brand-black: #1B1412;
     --brand-black-soft: #2D2321;
-    --brand-champagne: #E7AAB9;
-    --brand-champagne-soft: #FDF3F6;
+    --brand-champagne: #CB1D4E;
+    --brand-champagne-soft: #FDF2F5;
     --brand-ivory: #FDF9FA;
-    --brand-sand: #F7E8ED;
+    --brand-sand: #F9E6EC;
 }
 
 body {
@@ -378,7 +379,7 @@ body {
 }
 
 .sh-announce-center .sh-brand-accent {
-    color: var(--brand-primary);
+    color: var(--brand-primary-on-dark);
     font-weight: 700;
 }
 
@@ -408,7 +409,7 @@ body {
 }
 
 .sh-announce a:hover {
-    color: var(--brand-red);
+    color: var(--brand-primary-on-dark);
 }
 
 /* Main sticky header */
@@ -517,14 +518,14 @@ body {
     height: 6px;
     border-radius: 999px;
     background: var(--brand-primary);
-    box-shadow: 0 0 0 0 rgba(231, 170, 185, 0.72);
+    box-shadow: 0 0 0 0 rgba(203, 29, 78, 0.65);
     animation: shPulse 1.8s infinite;
 }
 
 @keyframes shPulse {
-    0% { box-shadow: 0 0 0 0 rgba(231, 170, 185, 0.75); }
-    70% { box-shadow: 0 0 0 7px rgba(231, 170, 185, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(231, 170, 185, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(203, 29, 78, 0.65); }
+    70% { box-shadow: 0 0 0 7px rgba(203, 29, 78, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(203, 29, 78, 0); }
 }
 
 .sh-caret {
@@ -706,10 +707,10 @@ body {
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    background: var(--brand-black);
-    border: 1.5px solid var(--brand-primary);
-    box-shadow: inset 0 0 0 2px rgba(231, 170, 185, 0.12), 0 6px 14px -6px rgba(27, 20, 18, 0.35);
-    color: #FFFDFE;
+    background: var(--brand-primary);
+    border: 1.5px solid var(--brand-primary-hover);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2), 0 8px 18px -6px rgba(203, 29, 78, 0.48);
+    color: var(--brand-on-primary);
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 22px;
     font-weight: 700;
@@ -794,7 +795,7 @@ body {
     width: 270px;
     background: #ffffff;
     border-color: var(--brand-primary);
-    box-shadow: 0 0 0 4px rgba(231, 170, 185, 0.25);
+    box-shadow: 0 0 0 4px rgba(203, 29, 78, 0.16);
 }
 
 .sh-search-pill input {
@@ -1498,13 +1499,13 @@ body {
 }
 
 /* ==========================================
-   Full Storefront Brand Theme Overrides (#E7AAB9 Blush Rose + #1B1412 Espresso)
+   Full Storefront Brand Theme Overrides (#CB1D4E Berry Crimson + #1B1412 Espresso)
    ========================================== */
 
-/* Brand Rose Text & Accents (high-contrast readable dusty rose on light surfaces) */
+/* Brand Accents on Dark Surfaces (high-contrast berry rose on espresso dark) */
 .text-amber-300,
 .text-amber-400 {
-    color: var(--brand-primary) !important;
+    color: var(--brand-primary-on-dark) !important;
 }
 
 .text-amber-600,
@@ -1521,7 +1522,7 @@ body {
 .hover\:text-amber-600:hover,
 .hover\:text-rose-600:hover,
 .hover\:text-rose-800:hover {
-    color: var(--brand-primary-deep) !important;
+    color: var(--brand-primary-hover) !important;
 }
 
 .border-amber-500,
@@ -1532,11 +1533,11 @@ body {
 }
 
 .border-amber-400\/30 {
-    border-color: rgba(231, 170, 185, 0.55) !important;
+    border-color: rgba(203, 29, 78, 0.45) !important;
 }
 
 .bg-amber-400\/15 {
-    background-color: rgba(231, 170, 185, 0.18) !important;
+    background-color: rgba(203, 29, 78, 0.16) !important;
 }
 
 .bg-amber-50,
@@ -1550,7 +1551,7 @@ body {
     border-color: var(--brand-primary-border) !important;
 }
 
-/* Sale Badges = Signature Blush Rose #E7AAB9 with Espresso Ink */
+/* Sale Badges = Signature Berry Crimson #CB1D4E with Crisp White Ink */
 .bg-amber-100,
 .bg-rose-100 {
     background-color: var(--brand-primary) !important;
@@ -1562,7 +1563,7 @@ body {
     color: var(--brand-on-primary) !important;
 }
 
-/* Primary CTA Buttons = #E7AAB9 Blush Rose -> Espresso Hover */
+/* Primary CTA Buttons = #CB1D4E Berry Crimson -> Espresso Hover */
 .bg-rose-700,
 [data-buy-now],
 #checkout-submit-btn {
@@ -1588,7 +1589,7 @@ body {
     color: var(--brand-on-primary) !important;
 }
 
-/* Dark Buttons (Quick Add, Add to Bag, Size Chart, etc.) -> Blush Rose on Hover */
+/* Dark Buttons (Quick Add, Add to Bag, Size Chart, etc.) -> Berry Crimson on Hover */
 [data-quick-add],
 [data-add-to-bag]:hover,
 .size-chart-btn-glow:hover,
@@ -1624,7 +1625,7 @@ body {
     color: var(--brand-on-primary) !important;
 }
 
-/* Active Variant & Filter Pills = Signature Blush Rose #E7AAB9 */
+/* Active Variant & Filter Pills = Signature Berry Crimson #CB1D4E */
 #variation-selector-box input[type="radio"]:checked + div,
 input[data-filter-size]:checked + div,
 input[data-filter-color]:checked + div {
@@ -1647,14 +1648,14 @@ input[data-filter-color] + div:hover {
     color: #ffffff !important;
 }
 
-/* Active Gallery Thumbnail Ring = Blush Rose */
+/* Active Gallery Thumbnail Ring = Berry Crimson */
 [data-gallery-thumb].border-stone-900,
 [data-gallery-video].border-stone-900 {
     border-color: var(--brand-primary) !important;
     box-shadow: 0 0 0 1.5px var(--brand-primary);
 }
 
-/* Home Category Active Tab = Blush Rose Bar + Deep Rose Label */
+/* Home Category Active Tab = Berry Crimson Bar + Label */
 [data-home-tab].border-amber-500 {
     border-color: var(--brand-primary) !important;
     color: var(--brand-primary-deep) !important;
@@ -1719,9 +1720,9 @@ input[type="checkbox"] {
     width: 38px;
     height: 38px;
     border-radius: 11px;
-    background: rgba(231, 170, 185, 0.1);
-    border: 1.5px solid var(--brand-primary);
-    color: #FFFDFE;
+    background: var(--brand-primary);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    color: var(--brand-on-primary);
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 22px;
     font-weight: 700;
@@ -1747,7 +1748,7 @@ input[type="checkbox"] {
     font-weight: 700;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--brand-champagne);
+    color: var(--brand-primary-on-dark);
     margin-top: 3px;
 }
 
@@ -1764,7 +1765,7 @@ input[type="checkbox"] {
     font-weight: 800;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--brand-champagne);
+    color: var(--brand-primary-on-dark);
     margin: 0 0 16px;
 }
 
@@ -1785,7 +1786,7 @@ input[type="checkbox"] {
 }
 
 .qb-footer-links a:hover {
-    color: var(--brand-champagne);
+    color: var(--brand-primary-on-dark);
 }
 
 .qb-footer-bottom {
@@ -1807,7 +1808,7 @@ input[type="checkbox"] {
 }
 
 .qb-footer-tagline {
-    color: var(--brand-primary);
+    color: var(--brand-primary-on-dark);
     font-size: 11px;
     letter-spacing: 0.14em;
 }
@@ -1966,8 +1967,8 @@ input[type="checkbox"] {
 
 .cat-hero {
     position: relative;
-    background: radial-gradient(circle at 80% 20%, rgba(231, 170, 185, 0.24), transparent 54%),
-                linear-gradient(135deg, #1b1412 0%, #261b1e 58%, #341f26 100%);
+    background: radial-gradient(circle at 80% 20%, rgba(203, 29, 78, 0.24), transparent 54%),
+                linear-gradient(135deg, #1b1412 0%, #26161c 58%, #381422 100%);
     color: #ffffff;
     overflow: hidden;
     border-bottom: 2.5px solid var(--brand-primary);
@@ -1999,11 +2000,11 @@ input[type="checkbox"] {
 }
 
 .cat-breadcrumb a:hover {
-    color: var(--brand-red);
+    color: var(--brand-primary-on-dark);
 }
 
 .cat-breadcrumb-sep {
-    color: var(--brand-red);
+    color: var(--brand-primary-on-dark);
 }
 
 .cat-eyebrow {
@@ -2012,9 +2013,9 @@ input[type="checkbox"] {
     gap: 8px;
     padding: 6px 16px;
     border-radius: 999px;
-    background: rgba(231, 170, 185, 0.16);
-    border: 1px solid rgba(231, 170, 185, 0.55);
-    color: var(--brand-primary);
+    background: rgba(203, 29, 78, 0.18);
+    border: 1px solid rgba(203, 29, 78, 0.55);
+    color: var(--brand-primary-on-dark);
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
@@ -2033,7 +2034,7 @@ input[type="checkbox"] {
 }
 
 .cat-hero-title span {
-    color: var(--brand-red);
+    color: var(--brand-primary-on-dark);
     font-style: italic;
 }
 
@@ -2328,8 +2329,8 @@ input[type="checkbox"] {
     margin-top: 56px;
     border-radius: 22px;
     padding: 40px 36px;
-    background: linear-gradient(120deg, #1b1412 0%, #2a1d21 64%, #3d222c 100%);
-    border: 1px solid rgba(231, 170, 185, 0.45);
+    background: linear-gradient(120deg, #1b1412 0%, #2b151e 64%, #421426 100%);
+    border: 1px solid rgba(203, 29, 78, 0.42);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -2783,16 +2784,16 @@ input[type="checkbox"] {
 
 /* ==========================================
    QuiconBD Women's Footwear Editorial Hero Section
-   (Root Blush Rose #E7AAB9 + Deep Espresso #1B1412 + Porcelain Ivory)
+   (Root Berry Crimson #CB1D4E + Deep Espresso #1B1412 + Porcelain Ivory)
    ========================================== */
 .mv-hero,
 .qb-hero {
     position: relative;
     width: 100%;
-    background: radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.92) 0%, transparent 45%),
-                radial-gradient(circle at 86% 24%, rgba(231, 170, 185, 0.36) 0%, transparent 48%),
-                radial-gradient(circle at 68% 88%, rgba(231, 170, 185, 0.24) 0%, transparent 45%),
-                linear-gradient(126deg, #FFFDFE 0%, #FDF2F5 50%, #F6DCE3 100%);
+    background: radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.94) 0%, transparent 45%),
+                radial-gradient(circle at 86% 24%, rgba(203, 29, 78, 0.14) 0%, transparent 48%),
+                radial-gradient(circle at 68% 88%, rgba(203, 29, 78, 0.1) 0%, transparent 45%),
+                linear-gradient(126deg, #FFFDFE 0%, #FDF2F5 52%, #F9E3EA 100%);
     color: var(--brand-black);
     overflow: hidden;
     border-bottom: 2px solid var(--brand-primary);
@@ -2817,7 +2818,7 @@ input[type="checkbox"] {
     height: 460px;
     top: -120px;
     right: 6%;
-    background: radial-gradient(circle, rgba(231, 170, 185, 0.44) 0%, transparent 72%);
+    background: radial-gradient(circle, rgba(203, 29, 78, 0.16) 0%, transparent 72%);
 }
 
 .qb-hero-orb-2 {
@@ -2825,7 +2826,7 @@ input[type="checkbox"] {
     height: 360px;
     bottom: -110px;
     left: -60px;
-    background: radial-gradient(circle, rgba(231, 170, 185, 0.32) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(203, 29, 78, 0.12) 0%, transparent 70%);
 }
 
 .qb-hero-arch-watermark {
@@ -2835,7 +2836,7 @@ input[type="checkbox"] {
     width: 560px;
     height: 620px;
     border-radius: 999px 999px 0 0;
-    border: 1.5px solid rgba(231, 170, 185, 0.48);
+    border: 1.5px solid rgba(203, 29, 78, 0.24);
     pointer-events: none;
 }
 
@@ -2884,15 +2885,15 @@ input[type="checkbox"] {
     gap: 10px;
     padding: 8px 18px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.88);
-    border: 1.5px solid var(--brand-primary);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid rgba(203, 29, 78, 0.45);
     color: var(--brand-primary-deep);
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.19em;
     margin-bottom: 24px;
-    box-shadow: 0 8px 24px -12px rgba(231, 170, 185, 0.65);
+    box-shadow: 0 8px 24px -12px rgba(203, 29, 78, 0.32);
     backdrop-filter: blur(8px);
 }
 
@@ -2902,7 +2903,7 @@ input[type="checkbox"] {
     height: 7px;
     border-radius: 999px;
     background: var(--brand-primary);
-    box-shadow: 0 0 0 0 rgba(231, 170, 185, 0.78);
+    box-shadow: 0 0 0 0 rgba(203, 29, 78, 0.6);
     animation: shPulse 1.9s infinite;
     flex-shrink: 0;
 }
@@ -2928,12 +2929,12 @@ input[type="checkbox"] {
 .mv-hero-title-accent,
 .qb-hero-title-accent {
     display: block;
-    color: var(--brand-primary-deep);
+    color: var(--brand-primary);
     font-style: italic;
     font-weight: 600;
     padding-right: 0.08em;
     text-decoration: underline;
-    text-decoration-color: rgba(231, 170, 185, 0.65);
+    text-decoration-color: rgba(203, 29, 78, 0.38);
     text-decoration-thickness: 3px;
     text-underline-offset: 8px;
 }
@@ -2985,7 +2986,7 @@ input[type="checkbox"] {
     left: -100%;
     width: 55%;
     height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(231, 170, 185, 0.38), transparent);
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
     animation: mvBtnShimmer 3.8s ease-in-out infinite;
     pointer-events: none;
 }
@@ -3006,7 +3007,7 @@ input[type="checkbox"] {
     border-color: var(--brand-primary);
     color: var(--brand-on-primary);
     transform: translateY(-2px);
-    box-shadow: 0 16px 32px -10px rgba(231, 170, 185, 0.72);
+    box-shadow: 0 16px 32px -10px rgba(203, 29, 78, 0.5);
 }
 
 .mv-hero-btn-primary:hover .mv-hero-btn-arrow,
@@ -3138,7 +3139,7 @@ input[type="checkbox"] {
     left: 16px;
     bottom: 42px;
     border-radius: 999px 999px 30px 30px;
-    border: 2px solid var(--brand-primary);
+    border: 2px solid rgba(203, 29, 78, 0.55);
     pointer-events: none;
     z-index: 0;
 }
@@ -3151,10 +3152,10 @@ input[type="checkbox"] {
     aspect-ratio: 4 / 4.45;
     border-radius: 999px 999px 26px 26px;
     overflow: hidden;
-    background: #F7E8ED;
+    background: #F9E6EC;
     border: 5px solid rgba(255, 255, 255, 0.94);
     box-shadow: 0 34px 70px -28px rgba(27, 20, 18, 0.3),
-                0 14px 30px -12px rgba(231, 170, 185, 0.45);
+                0 14px 30px -12px rgba(203, 29, 78, 0.24);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3270,7 +3271,7 @@ input[type="checkbox"] {
 }
 
 .qb-hero-float-star {
-    color: var(--brand-black);
+    color: var(--brand-on-primary);
     font-size: 13px;
     line-height: 1;
 }
@@ -3288,7 +3289,7 @@ input[type="checkbox"] {
     padding: 12px 18px;
     border-radius: 16px;
     background: rgba(27, 20, 18, 0.92);
-    border: 1px solid rgba(231, 170, 185, 0.45);
+    border: 1px solid rgba(203, 29, 78, 0.45);
     border-left: 3.5px solid var(--brand-primary);
     color: #FFFDFE;
     box-shadow: 0 18px 36px -14px rgba(27, 20, 18, 0.45);
@@ -3301,7 +3302,7 @@ input[type="checkbox"] {
     height: 8px;
     border-radius: 999px;
     background: var(--brand-primary);
-    box-shadow: 0 0 10px rgba(231, 170, 185, 0.85);
+    box-shadow: 0 0 10px rgba(203, 29, 78, 0.85);
     flex-shrink: 0;
 }
 
@@ -3310,7 +3311,7 @@ input[type="checkbox"] {
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--brand-primary);
+    color: var(--brand-primary-on-dark);
     line-height: 1.2;
 }
 
@@ -3494,7 +3495,7 @@ input[type="checkbox"] {
     width: 420px;
     height: 420px;
     border-radius: 999px;
-    background: radial-gradient(circle, rgba(231, 170, 185, 0.2) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(203, 29, 78, 0.09) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -3540,7 +3541,7 @@ input[type="checkbox"] {
     height: 6px;
     border-radius: 999px;
     background: var(--brand-primary);
-    box-shadow: 0 0 0 3px rgba(231, 170, 185, 0.35);
+    box-shadow: 0 0 0 3px rgba(203, 29, 78, 0.2);
 }
 
 .mv-cat-heading {
@@ -3590,7 +3591,7 @@ input[type="checkbox"] {
     background: var(--brand-primary);
     color: var(--brand-on-primary) !important;
     transform: translateY(-2px);
-    box-shadow: 0 14px 28px -8px rgba(231, 170, 185, 0.65);
+    box-shadow: 0 14px 28px -8px rgba(203, 29, 78, 0.45);
 }
 
 .mv-cat-all-arrow {
@@ -3678,7 +3679,7 @@ input[type="checkbox"] {
 .mv-cat-card-glow {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 18% 92%, rgba(231, 170, 185, 0.36) 0%, transparent 56%);
+    background: radial-gradient(circle at 18% 92%, rgba(203, 29, 78, 0.34) 0%, transparent 56%);
     opacity: 0;
     transition: opacity 0.45s ease;
     pointer-events: none;
@@ -3700,7 +3701,7 @@ input[type="checkbox"] {
 }
 
 .mv-cat-card:hover .mv-cat-card-border {
-    border-color: rgba(231, 170, 185, 0.7);
+    border-color: rgba(203, 29, 78, 0.65);
 }
 
 .mv-cat-card-top {
@@ -3732,7 +3733,7 @@ input[type="checkbox"] {
 }
 
 .mv-cat-card:hover .mv-cat-index {
-    color: var(--brand-primary);
+    color: var(--brand-primary-on-dark);
 }
 
 .mv-cat-count-pill {
@@ -3769,7 +3770,7 @@ input[type="checkbox"] {
     width: 6px;
     height: 6px;
     border-radius: 999px;
-    background: var(--brand-black);
+    background: var(--brand-on-primary);
 }
 
 .mv-cat-card-bottom {
@@ -3839,7 +3840,7 @@ input[type="checkbox"] {
 }
 
 .mv-cat-card:hover .mv-cat-card-cta-label {
-    color: var(--brand-primary);
+    color: var(--brand-primary-on-dark);
 }
 
 .mv-cat-card-arrow {
@@ -3866,7 +3867,7 @@ input[type="checkbox"] {
     background: var(--brand-primary);
     border-color: var(--brand-primary);
     color: var(--brand-on-primary);
-    box-shadow: 0 8px 20px rgba(231, 170, 185, 0.55);
+    box-shadow: 0 8px 20px rgba(203, 29, 78, 0.48);
 }
 
 .mv-cat-card:hover .mv-cat-card-arrow svg {
@@ -3929,7 +3930,7 @@ input[type="checkbox"] {
 
 
 /* ==========================================================================
-   QuiconBD Root Color (#E7AAB9) Semantic Storefront Utilities
+   QuiconBD Root Color (#CB1D4E) Semantic Storefront Utilities
    ========================================================================== */
 .qb-page-surface {
     background-color: var(--brand-ivory);
@@ -3962,13 +3963,13 @@ input[type="checkbox"] {
 }
 
 .qb-craft-section {
-    background: linear-gradient(180deg, #FDF4F7 0%, #F9EBF0 100%);
+    background: linear-gradient(180deg, #FDF2F5 0%, #F9E6EC 100%);
     border-top: 1px solid var(--brand-primary-border);
     border-bottom: 1px solid var(--brand-primary-border);
 }
 
 .qb-craft-glow {
-    background: rgba(231, 170, 185, 0.36);
+    background: rgba(203, 29, 78, 0.16);
 }
 
 .qb-craft-icon {
@@ -3984,7 +3985,7 @@ input[type="checkbox"] {
 
 .qb-review-quote {
     color: var(--brand-primary);
-    opacity: 0.65;
+    opacity: 0.25;
 }
 
 .qb-review-stars {
@@ -3996,16 +3997,16 @@ input[type="checkbox"] {
 }
 
 .qb-newsletter-band {
-    background: linear-gradient(135deg, #1B1412 0%, #291C20 100%);
+    background: linear-gradient(135deg, #1B1412 0%, #2E141E 100%);
     color: #ffffff;
 }
 
 .qb-newsletter-eyebrow {
-    color: var(--brand-primary);
+    color: var(--brand-primary-on-dark);
 }
 
 .qb-newsletter-form {
-    border: 1px solid rgba(231, 170, 185, 0.38);
+    border: 1px solid rgba(203, 29, 78, 0.42);
     background: rgba(255, 255, 255, 0.05);
 }
 
@@ -4026,13 +4027,13 @@ input[type="checkbox"] {
 }
 
 .qb-auth-badge {
-    border: 1px solid rgba(231, 170, 185, 0.58);
-    background: rgba(231, 170, 185, 0.16);
-    color: var(--brand-primary);
+    border: 1px solid rgba(203, 29, 78, 0.55);
+    background: rgba(203, 29, 78, 0.18);
+    color: var(--brand-primary-on-dark);
 }
 
 .qb-auth-accent {
-    color: var(--brand-primary);
+    color: var(--brand-primary-on-dark);
 }
 
 .qb-accent-bar {
