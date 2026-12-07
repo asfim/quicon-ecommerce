@@ -24,15 +24,15 @@
     >
         <a href="{{ route('product.details', $product->slug) }}" class="relative aspect-[4/5] bg-stone-50 mb-3 overflow-hidden block w-full shrink-0">
             <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}" class="w-full h-full object-contain object-center p-2 group-hover:scale-105 transition-transform duration-700 ease-out">
-            <div class="absolute top-2 left-2 flex flex-col gap-1.5 z-10">
+            <div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
                 @if(!$inStock)
-                    <span class="bg-stone-900/90 backdrop-blur text-white text-[9px] font-medium px-2 py-0.5 uppercase tracking-widest">Sold Out</span>
+                    <span class="bg-stone-900/90 backdrop-blur text-white text-[9px] font-medium px-2.5 py-0.5 rounded-full uppercase tracking-widest">Sold Out</span>
                 @else
                     @if($isOnSale)
-                        <span class="bg-rose-100 text-rose-800 text-[9px] font-bold px-2 py-0.5 uppercase tracking-widest">Sale</span>
+                        <span class="bg-rose-100 text-rose-800 text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-widest">Sale</span>
                     @endif
                     @if($product->is_free_shipping)
-                        <span class="bg-emerald-600 text-white text-[8px] font-bold px-2 py-0.5 uppercase tracking-widest">Free Delivery</span>
+                        <span class="bg-emerald-600 text-white text-[8px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-widest">Free Delivery</span>
                     @endif
                 @endif
             </div>
@@ -72,11 +72,11 @@
                     <span class="text-stone-900">৳{{ number_format($effectivePrice, 0) }}</span>
                 @endif
             </div>
-            <div class="mt-2 md:hidden">
+            <div class="mt-2.5 md:hidden">
                 @if(!$inStock)
-                    <button disabled class="w-full border border-stone-100 text-stone-400 bg-stone-50 text-center text-[9px] font-bold uppercase tracking-widest py-2 cursor-not-allowed">Sold Out</button>
+                    <button disabled class="w-full rounded-full border border-stone-200 text-stone-400 bg-stone-50 text-center text-[10px] font-bold uppercase tracking-widest py-2 cursor-not-allowed">Sold Out</button>
                 @elseif($isVariable)
-                    <a href="{{ route('product.details', $product->slug) }}" class="block w-full border border-stone-300 bg-stone-50 text-stone-800 text-center text-[9px] font-bold uppercase tracking-widest py-2 active:bg-stone-200 transition">Options</a>
+                    <a href="{{ route('product.details', $product->slug) }}" class="pd-mobile-card-btn block w-full rounded-full text-center text-[10px] font-bold uppercase tracking-widest py-2 transition">Options</a>
                 @else
                     <button
                         type="button"
@@ -87,7 +87,7 @@
                         data-product-original-price="{{ $regularPrice }}"
                         data-product-image="{{ $product->primary_image_url }}"
                         data-free-shipping="{{ $product->is_free_shipping ? 'true' : 'false' }}"
-                        class="w-full border border-stone-300 bg-stone-50 text-stone-800 text-center text-[9px] font-bold uppercase tracking-widest py-2 active:bg-stone-200 transition"
+                        class="pd-mobile-card-btn w-full rounded-full text-center text-[10px] font-bold uppercase tracking-widest py-2 transition"
                     >Add to Cart</button>
                 @endif
             </div>

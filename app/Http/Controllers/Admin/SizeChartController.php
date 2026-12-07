@@ -19,10 +19,12 @@ class SizeChartController extends Controller
     public static function defaultRows(): array
     {
         return [
-            ['size' => 'M', 'chest' => '41', 'length' => '27'],
-            ['size' => 'L', 'chest' => '43', 'length' => '28'],
-            ['size' => 'XL', 'chest' => '45', 'length' => '29'],
-            ['size' => 'XXL', 'chest' => '47', 'length' => '30'],
+            ['size' => '36', 'chest' => '23.0 cm', 'length' => '9.0"'],
+            ['size' => '37', 'chest' => '23.5 cm', 'length' => '9.3"'],
+            ['size' => '38', 'chest' => '24.0 cm', 'length' => '9.5"'],
+            ['size' => '39', 'chest' => '24.5 cm', 'length' => '9.7"'],
+            ['size' => '40', 'chest' => '25.0 cm', 'length' => '9.9"'],
+            ['size' => '41', 'chest' => '25.5 cm', 'length' => '10.1"'],
         ];
     }
 

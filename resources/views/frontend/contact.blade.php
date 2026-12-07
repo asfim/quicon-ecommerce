@@ -6,9 +6,21 @@
 @php
     $branding = \App\Models\HomepageSetting::branding();
     $siteName = $branding['site_name'];
-    $phone = $companySettings['phone'] ?? '+880 1700-000000';
-    $email = $companySettings['email'] ?? 'support@quiconbd.com';
-    $address = $companySettings['address'] ?? 'Dhaka, Bangladesh';
+    $phone = $branding['phone'] ?: '+880 1700-000000';
+    $email = $branding['email'] ?: 'support@quiconbd.com';
+    $address = $branding['address'] ?: 'Dhaka, Bangladesh';
+    $whatsapp = $branding['whatsapp'];
+    $whatsappDigits = $whatsapp ? preg_replace('/\D+/', '', $whatsapp) : '';
+    $googleMapRaw = $branding['google_map'] ?? '';
+    $googleMapSrc = null;
+    if ($googleMapRaw !== '') {
+        if (preg_match('/src=["\']([^"\']+)["\']/i', $googleMapRaw, $m)) {
+            $googleMapSrc = $m[1];
+        } elseif (filter_var($googleMapRaw, FILTER_VALIDATE_URL)) {
+            $googleMapSrc = $googleMapRaw;
+        }
+    }
+    $socials = $branding['socials'];
 @endphp
 <div class="qb-contact-page font-sans">
 
@@ -48,7 +60,13 @@
                 </div>
                 <span class="qb-contact-label">Phone &amp; WhatsApp</span>
                 <h2 class="qb-contact-value">{{ $phone }}</h2>
-                <p class="qb-contact-note">Available Sat – Thu · 10:00 AM – 8:00 PM</p>
+                <p class="qb-contact-note">
+                    @if($whatsapp)
+                        WhatsApp: {{ $whatsapp }} · Sat – Thu · 10:00 AM – 8:00 PM
+                    @else
+                        Available Sat – Thu · 10:00 AM – 8:00 PM
+                    @endif
+                </p>
             </a>
 
             <a href="mailto:{{ $email }}" class="qb-contact-card">
@@ -74,6 +92,27 @@
                 <p class="qb-contact-note">Nationwide Cash On Delivery across Bangladesh</p>
             </div>
         </div>
+
+        @if($whatsappDigits !== '' || !empty($socials))
+            <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 mb-4">
+                @if($whatsappDigits !== '')
+                    <a href="https://wa.me/{{ $whatsappDigits }}" target="_blank" rel="noopener noreferrer" class="cat-btn-red" style="padding:10px 20px;font-size:12px;">
+                        Chat on WhatsApp ({{ $whatsapp }})
+                    </a>
+                @endif
+                @foreach($socials as $network => $socialUrl)
+                    <a href="{{ $socialUrl }}" target="_blank" rel="noopener noreferrer" class="cat-btn-ghost" style="padding:10px 18px;font-size:12px;text-transform:capitalize;">
+                        {{ $network }}
+                    </a>
+                @endforeach
+            </div>
+        @endif
+
+        @if($googleMapSrc)
+            <div class="mb-4 rounded-4 overflow-hidden shadow-sm border" style="border-color: rgba(203, 29, 78, 0.14) !important;">
+                <iframe src="{{ $googleMapSrc }}" width="100%" height="320" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="{{ $siteName }} Location Map"></iframe>
+            </div>
+        @endif
 
         <!-- Customer Care Promise Banner -->
         <div class="cat-bottom-banner">

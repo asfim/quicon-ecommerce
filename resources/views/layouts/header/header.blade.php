@@ -24,14 +24,14 @@
             @endif
         </div>
         <div class="sh-announce-center">
-            <span>Cash On Delivery</span>
+            <span>{{ $branding['announcement_1'] }}</span>
             <span class="sh-announce-sep"></span>
-            <span class="sh-brand-accent">Cloud-Soft Comfort</span>
+            <span class="sh-brand-accent">{{ $branding['announcement_2'] }}</span>
             <span class="sh-announce-sep sh-hide-xs"></span>
-            <span class="sh-hide-xs">Easy Size Exchange</span>
+            <span class="sh-hide-xs">{{ $branding['announcement_3'] }}</span>
         </div>
         <div class="sh-announce-side is-right">
-            <a href="{{ route('contact') }}">Need Help?</a>
+            <a href="{{ route('contact') }}">{{ $branding['announcement_cta'] }}</a>
         </div>
     </div>
 </div>

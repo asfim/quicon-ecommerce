@@ -26,9 +26,9 @@
         letter-spacing: 0.04em;
     }
     table.table.sc-preview-table tbody tr:first-child td {
-        --bs-table-bg: #fff1f2;
-        background-color: #fff1f2 !important;
-        color: #881337 !important;
+        --bs-table-bg: #FDF2F5;
+        background-color: #FDF2F5 !important;
+        color: #CB1D4E !important;
         font-weight: 700;
     }
     .sc-preview-table tbody td {
@@ -167,7 +167,7 @@
                     <i class="bi bi-plus-lg"></i> Add Row
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" id="scLoadDefaultBtn">
-                    <i class="bi bi-magic"></i> Load Standard (M–XXL)
+                    <i class="bi bi-magic"></i> Load Standard (EU 36–41)
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-danger ms-auto" id="scClearAllBtn">
                     <i class="bi bi-trash"></i> Clear
@@ -182,18 +182,18 @@
                     <table class="table table-bordered align-middle mb-0 sc-editor-table">
                         <thead>
                             <tr>
-                                <th style="width: 24%;">SIZE</th>
-                                <th style="width: 31%;">CHEST<small>(INCHES)</small></th>
-                                <th style="width: 31%;">LENGTH<small>(INCHES)</small></th>
+                                <th style="width: 24%;">EU SIZE</th>
+                                <th style="width: 31%;">FOOT LENGTH<small>(CM)</small></th>
+                                <th style="width: 31%;">FOOT LENGTH<small>(INCHES)</small></th>
                                 <th style="width: 14%;">ACTION</th>
                             </tr>
                         </thead>
                         <tbody id="scEditorBody">
                             @forelse($rows as $i => $row)
                                 <tr class="sc-row">
-                                    <td><input type="text" name="rows[{{ $i }}][size]" class="form-control form-control-sm sc-input-size" value="{{ $row['size'] ?? '' }}" placeholder="M" required></td>
-                                    <td><input type="text" name="rows[{{ $i }}][chest]" class="form-control form-control-sm sc-input-chest" value="{{ $row['chest'] ?? '' }}" placeholder="41"></td>
-                                    <td><input type="text" name="rows[{{ $i }}][length]" class="form-control form-control-sm sc-input-length" value="{{ $row['length'] ?? '' }}" placeholder="27"></td>
+                                    <td><input type="text" name="rows[{{ $i }}][size]" class="form-control form-control-sm sc-input-size" value="{{ $row['size'] ?? '' }}" placeholder="36" required></td>
+                                    <td><input type="text" name="rows[{{ $i }}][chest]" class="form-control form-control-sm sc-input-chest" value="{{ $row['chest'] ?? '' }}" placeholder="23.0 cm"></td>
+                                    <td><input type="text" name="rows[{{ $i }}][length]" class="form-control form-control-sm sc-input-length" value="{{ $row['length'] ?? '' }}" placeholder='9.0"'></td>
                                     <td>
                                         <button type="button" class="btn btn-sm btn-outline-danger sc-remove-btn" title="Remove">
                                             <i class="bi bi-trash"></i>
@@ -203,7 +203,7 @@
                             @empty
                                 <tr id="scEmptyEditorRow">
                                     <td colspan="4" class="text-muted small py-4">
-                                        Using Default Size Chart. Click <strong>Add Row</strong> or <strong>Load Standard (M–XXL)</strong> to customize this category.
+                                        Using Default Size Chart. Click <strong>Add Row</strong> or <strong>Load Standard (EU 36–41)</strong> to customize this category.
                                     </td>
                                 </tr>
                             @endforelse
@@ -234,9 +234,9 @@
                 <table class="table table-bordered align-middle mb-0 sc-preview-table">
                     <thead>
                         <tr>
-                            <th>SIZE</th>
-                            <th>CHEST<small>(INCHES)</small></th>
-                            <th>LENGTH<small>(INCHES)</small></th>
+                            <th>EU SIZE</th>
+                            <th>FOOT LENGTH<small>(CM)</small></th>
+                            <th>FOOT LENGTH<small>(INCHES)</small></th>
                         </tr>
                     </thead>
                     <tbody id="scPreviewBody"></tbody>
@@ -290,9 +290,9 @@ document.addEventListener('DOMContentLoaded', function () {
         const tr = document.createElement('tr');
         tr.className = 'sc-row';
         tr.innerHTML = `
-            <td><input type="text" name="rows[${rowIdx}][size]" class="form-control form-control-sm sc-input-size" value="${escapeHtml(size)}" placeholder="M" required></td>
-            <td><input type="text" name="rows[${rowIdx}][chest]" class="form-control form-control-sm sc-input-chest" value="${escapeHtml(chest)}" placeholder="41"></td>
-            <td><input type="text" name="rows[${rowIdx}][length]" class="form-control form-control-sm sc-input-length" value="${escapeHtml(length)}" placeholder="27"></td>
+            <td><input type="text" name="rows[${rowIdx}][size]" class="form-control form-control-sm sc-input-size" value="${escapeHtml(size)}" placeholder="36" required></td>
+            <td><input type="text" name="rows[${rowIdx}][chest]" class="form-control form-control-sm sc-input-chest" value="${escapeHtml(chest)}" placeholder="23.0 cm"></td>
+            <td><input type="text" name="rows[${rowIdx}][length]" class="form-control form-control-sm sc-input-length" value="${escapeHtml(length)}" placeholder='9.0"'></td>
             <td>
                 <button type="button" class="btn btn-sm btn-outline-danger sc-remove-btn" title="Remove">
                     <i class="bi bi-trash"></i>
@@ -309,10 +309,12 @@ document.addEventListener('DOMContentLoaded', function () {
     loadDefaultBtn.addEventListener('click', () => {
         editorBody.innerHTML = '';
         [
-            { size: 'M', chest: '41', length: '27' },
-            { size: 'L', chest: '43', length: '28' },
-            { size: 'XL', chest: '45', length: '29' },
-            { size: 'XXL', chest: '47', length: '30' },
+            { size: '36', chest: '23.0 cm', length: '9.0"' },
+            { size: '37', chest: '23.5 cm', length: '9.3"' },
+            { size: '38', chest: '24.0 cm', length: '9.5"' },
+            { size: '39', chest: '24.5 cm', length: '9.7"' },
+            { size: '40', chest: '25.0 cm', length: '9.9"' },
+            { size: '41', chest: '25.5 cm', length: '10.1"' },
         ].forEach(r => appendRow(r.size, r.chest, r.length));
     });
 

@@ -49,6 +49,10 @@
         ];
     }
 @endphp
+@php
+    $hasDescription = trim(str_replace(['&nbsp;', "\u{00A0}"], ' ', strip_tags((string) $product->description, '<img><iframe><video><table>'))) !== '';
+@endphp
+
 
 <div
     id="product-details-page"
@@ -188,7 +192,7 @@
                     <h1 class="text-2xl md:text-4xl font-serif text-stone-900 mb-3 leading-snug">{{ $product->name }}</h1>
 
                     <!-- Price Display -->
-                    <div class="mb-1 flex items-baseline space-x-3">
+                    <div class="mb-3 flex items-baseline gap-3">
                         @if($product->is_variable)
                             <span id="pd-price-prefix" class="text-xs text-stone-500 font-medium">Starts from</span>
                         @endif
@@ -260,11 +264,11 @@
                 </div>
 
                 <!-- Add to Cart & Buy Now Form Actions -->
-                <div class="mt-4 border-t border-stone-100 pt-5">
+                <div class="pd-actions-block mt-4 border-t border-stone-100 pt-5">
                     <div id="pd-error-alert" class="hidden text-rose-600 text-xs font-bold mb-3 bg-rose-50 p-2.5 border border-rose-100"></div>
 
                     @if($inStock)
-                        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                        <div class="pd-inline-actions flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
                             <div class="pd-qty-box flex items-center h-12 w-full sm:w-28 bg-white shrink-0">
                                 <button type="button" data-qty-dec class="w-9 h-full text-stone-600 hover:bg-stone-100 font-bold transition">-</button>
                                 <input id="pd-qty-input" type="number" value="1" min="1" max="{{ $product->stock }}" class="w-full h-full text-center border-none focus:ring-0 text-stone-900 text-xs font-bold p-0 m-0">
@@ -311,10 +315,10 @@
         </div>
 
         <!-- Full HTML Description Section -->
-        @if(!empty($product->description) || !empty($product->specifications))
+        @if($hasDescription || !empty($product->specifications))
             <div class="pd-section-card mt-8">
                 <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-stone-900 mb-5 border-b border-stone-100 pb-3">Product Details &amp; Specifications</h2>
-                @if(!empty($product->description))
+                @if($hasDescription)
                     <div class="rich-text-content text-stone-700 text-sm md:text-base leading-relaxed font-light">
                         {!! $product->description !!}
                     </div>
@@ -421,7 +425,7 @@
 
         <!-- RELATED PRODUCTS SECTION -->
         @if($relatedProducts->isNotEmpty())
-            <div class="mt-12 px-4 md:px-0">
+            <div class="pd-related mt-12 md:px-0">
                 <h2 class="text-xl md:text-2xl font-serif text-stone-900 text-center mb-8">You May Also Like</h2>
 
                 <div class="shop-grid flash-grid">
@@ -517,7 +521,7 @@
 
     @if($inStock)
         <!-- MOBILE STICKY BOTTOM BAR (Add to Bag + Buy Now) -->
-        <div class="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-stone-200 px-3 py-2.5 shadow-[0_-8px_25px_-5px_rgba(0,0,0,0.1)] md:hidden">
+        <div class="pd-sticky-bar fixed bottom-0 inset-x-0 z-50 bg-white border-t border-stone-200 px-3 py-2.5 shadow-[0_-8px_25px_-5px_rgba(0,0,0,0.1)] md:hidden">
             <div class="flex items-center gap-2.5">
                 <div class="flex items-center border border-stone-300 h-11 w-20 bg-stone-50 shrink-0">
                     <button type="button" data-qty-dec class="w-6 h-full text-stone-700 font-bold text-xs flex items-center justify-center">-</button>

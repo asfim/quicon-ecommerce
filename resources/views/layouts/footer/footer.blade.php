@@ -41,7 +41,6 @@
                 <h4 class="qb-footer-heading">Customer Care</h4>
                 <ul class="qb-footer-links">
                     <li><a href="{{ route('contact') }}">Contact Us</a></li>
-                    <li><a href="{{ route('cart') }}">Shopping Bag</a></li>
                     <li><a href="{{ route('checkout') }}">Fast COD Checkout</a></li>
                     @if(!empty($branding['phone']))
                         <li><a href="tel:{{ preg_replace('/\s+/', '', $branding['phone']) }}">{{ $branding['phone'] }}</a></li>

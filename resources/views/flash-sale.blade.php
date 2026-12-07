@@ -39,7 +39,7 @@
                 <span class="shop-stat-sep" aria-hidden="true"></span>
                 <span class="shop-stat-item">
                     <span class="shop-stat-dot"></span>
-                    Nationwide Cash On Delivery
+                    <span class="qb-hide-phone">Nationwide</span> Cash On Delivery
                 </span>
                 <span class="shop-stat-sep" aria-hidden="true"></span>
                 <span class="shop-stat-item">

@@ -223,7 +223,7 @@
       <h5 class="fw-bold mb-0"><i class="bi bi-rulers me-2 text-primary"></i>Size Chart <small class="text-muted fw-normal">(Optional)</small></h5>
       <div class="d-flex gap-2">
         <button type="button" class="btn btn-sm btn-outline-secondary rounded-3" id="loadStandardSizeChart">
-          <i class="bi bi-magic me-1"></i> Load Standard (M–XXL)
+          <i class="bi bi-magic me-1"></i> Load Standard (EU 36–41)
         </button>
         <button type="button" class="btn btn-sm btn-outline-primary rounded-3" id="addSizeChartRow">
           <i class="bi bi-plus-lg me-1"></i> Add Size Row
@@ -236,24 +236,24 @@
           <table class="table table-bordered align-middle mb-0 sc-product-table">
             <thead>
               <tr>
-                <th style="width: 24%;">SIZE</th>
-                <th style="width: 31%;">CHEST<small>(INCHES)</small></th>
-                <th style="width: 31%;">LENGTH<small>(INCHES)</small></th>
+                <th style="width: 24%;">EU SIZE</th>
+                <th style="width: 31%;">FOOT LENGTH<small>(CM)</small></th>
+                <th style="width: 31%;">FOOT LENGTH<small>(INCHES)</small></th>
                 <th style="width: 14%;">ACTION</th>
               </tr>
             </thead>
             <tbody id="sizeChartContainer">
               @forelse(old('size_chart', []) as $sci => $scRow)
                 <tr class="size-chart-row">
-                  <td><input type="text" name="size_chart[{{ $sci }}][size]" class="form-control form-control-sm text-center fw-bold" value="{{ $scRow['size'] ?? '' }}" placeholder="M"></td>
-                  <td><input type="text" name="size_chart[{{ $sci }}][chest]" class="form-control form-control-sm text-center" value="{{ $scRow['chest'] ?? '' }}" placeholder="41"></td>
-                  <td><input type="text" name="size_chart[{{ $sci }}][length]" class="form-control form-control-sm text-center" value="{{ $scRow['length'] ?? '' }}" placeholder="27"></td>
+                  <td><input type="text" name="size_chart[{{ $sci }}][size]" class="form-control form-control-sm text-center fw-bold" value="{{ $scRow['size'] ?? '' }}" placeholder="36"></td>
+                  <td><input type="text" name="size_chart[{{ $sci }}][chest]" class="form-control form-control-sm text-center" value="{{ $scRow['chest'] ?? '' }}" placeholder="23.0 cm"></td>
+                  <td><input type="text" name="size_chart[{{ $sci }}][length]" class="form-control form-control-sm text-center" value="{{ $scRow['length'] ?? '' }}" placeholder='9.0"'></td>
                   <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger size-chart-remove-btn"><i class="bi bi-trash"></i></button></td>
                 </tr>
               @empty
                 <tr id="sizeChartEmptyHint">
                   <td colspan="4" class="text-center text-muted small py-3">
-                    No size chart added. Leave empty to use the category/default chart, or click <strong>Add Size Row</strong> / <strong>Load Standard (M–XXL)</strong>.
+                    No size chart added. Leave empty to use the category/default chart, or click <strong>Add Size Row</strong> / <strong>Load Standard (EU 36–41)</strong>.
                   </td>
                 </tr>
               @endforelse
@@ -579,15 +579,18 @@
   // ── Dynamic Size Chart Rows ────────────────────────────────────────
   let sizeChartIndex = {{ count(old('size_chart', [])) }};
   const sizeChartContainer = document.getElementById('sizeChartContainer');
+  function escapeSizeChartAttr(str) {
+    return String(str ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
   function appendSizeChartRow(size = '', chest = '', length = '') {
     const emptyHint = document.getElementById('sizeChartEmptyHint');
     if (emptyHint) emptyHint.remove();
     const row = document.createElement('tr');
     row.className = 'size-chart-row';
     row.innerHTML = `
-      <td><input type="text" name="size_chart[${sizeChartIndex}][size]" class="form-control form-control-sm text-center fw-bold" value="${size}" placeholder="M"></td>
-      <td><input type="text" name="size_chart[${sizeChartIndex}][chest]" class="form-control form-control-sm text-center" value="${chest}" placeholder="41"></td>
-      <td><input type="text" name="size_chart[${sizeChartIndex}][length]" class="form-control form-control-sm text-center" value="${length}" placeholder="27"></td>
+      <td><input type="text" name="size_chart[${sizeChartIndex}][size]" class="form-control form-control-sm text-center fw-bold" value="${escapeSizeChartAttr(size)}" placeholder="36"></td>
+      <td><input type="text" name="size_chart[${sizeChartIndex}][chest]" class="form-control form-control-sm text-center" value="${escapeSizeChartAttr(chest)}" placeholder="23.0 cm"></td>
+      <td><input type="text" name="size_chart[${sizeChartIndex}][length]" class="form-control form-control-sm text-center" value="${escapeSizeChartAttr(length)}" placeholder="9.0&quot;"></td>
       <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger size-chart-remove-btn"><i class="bi bi-trash"></i></button></td>
     `;
     sizeChartContainer.appendChild(row);
@@ -602,10 +605,12 @@
     loadStdSizeChartBtn.addEventListener('click', () => {
       sizeChartContainer.innerHTML = '';
       [
-        { size: 'M', chest: '41', length: '27' },
-        { size: 'L', chest: '43', length: '28' },
-        { size: 'XL', chest: '45', length: '29' },
-        { size: 'XXL', chest: '47', length: '30' },
+        { size: '36', chest: '23.0 cm', length: '9.0"' },
+        { size: '37', chest: '23.5 cm', length: '9.3"' },
+        { size: '38', chest: '24.0 cm', length: '9.5"' },
+        { size: '39', chest: '24.5 cm', length: '9.7"' },
+        { size: '40', chest: '25.0 cm', length: '9.9"' },
+        { size: '41', chest: '25.5 cm', length: '10.1"' },
       ].forEach(r => appendSizeChartRow(r.size, r.chest, r.length));
     });
   }

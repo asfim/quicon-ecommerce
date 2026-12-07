@@ -46,7 +46,7 @@
                 <span class="cat-stat-sep" aria-hidden="true"></span>
                 <span class="cat-stat-item">
                     <span class="cat-stat-dot"></span>
-                    Nationwide Cash On Delivery
+                    <span class="qb-hide-phone">Nationwide</span> Cash On Delivery
                 </span>
             </div>
         </div>

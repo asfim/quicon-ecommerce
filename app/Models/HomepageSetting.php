@@ -53,6 +53,11 @@ class HomepageSetting extends Model
      *     email: ?string,
      *     address: ?string,
      *     whatsapp: ?string,
+     *     google_map: ?string,
+     *     announcement_1: string,
+     *     announcement_2: string,
+     *     announcement_3: string,
+     *     announcement_cta: string,
      *     socials: array<string, string>
      * }
      */
@@ -109,6 +114,11 @@ class HomepageSetting extends Model
             'email' => trim((string) ($settings['email'] ?? '')) ?: null,
             'address' => trim((string) ($settings['address'] ?? '')) ?: null,
             'whatsapp' => trim((string) ($settings['whatsapp'] ?? '')) ?: null,
+            'google_map' => trim((string) ($settings['google_map'] ?? '')) ?: null,
+            'announcement_1' => trim((string) ($settings['announcement_1'] ?? '')) ?: 'Cash On Delivery',
+            'announcement_2' => trim((string) ($settings['announcement_2'] ?? '')) ?: 'Cloud-Soft Comfort',
+            'announcement_3' => trim((string) ($settings['announcement_3'] ?? '')) ?: 'Easy Size Exchange',
+            'announcement_cta' => trim((string) ($settings['announcement_cta'] ?? '')) ?: 'Need Help?',
             'socials' => $socials,
         ];
     }

@@ -112,6 +112,33 @@
     </div>
 
     <hr class="my-4">
+    <h5 class="fw-bold mb-2"><i class="bi bi-megaphone me-2 text-primary"></i>Top Header Announcement Bar</h5>
+    <p class="text-muted small mb-3">Controls the top bar above the storefront header. The left side automatically displays your Company Phone Number above, and the right CTA links to the Contact page.</p>
+
+    <div class="row">
+      <div class="col-md-3 mb-3">
+        <label class="form-label small fw-semibold">Highlight 1</label>
+        <input type="text" name="announcement_1" class="form-control form-control-sm" value="{{ old('announcement_1', $settings['announcement_1'] ?? 'Cash On Delivery') }}" placeholder="Cash On Delivery" style="border-color: #a1a1a1 !important;">
+        @error('announcement_1') <div class="text-danger small">{{ $message }}</div> @enderror
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label small fw-semibold">Center Accent Highlight</label>
+        <input type="text" name="announcement_2" class="form-control form-control-sm" value="{{ old('announcement_2', $settings['announcement_2'] ?? 'Cloud-Soft Comfort') }}" placeholder="Cloud-Soft Comfort" style="border-color: #a1a1a1 !important;">
+        @error('announcement_2') <div class="text-danger small">{{ $message }}</div> @enderror
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label small fw-semibold">Highlight 3</label>
+        <input type="text" name="announcement_3" class="form-control form-control-sm" value="{{ old('announcement_3', $settings['announcement_3'] ?? 'Easy Size Exchange') }}" placeholder="Easy Size Exchange" style="border-color: #a1a1a1 !important;">
+        @error('announcement_3') <div class="text-danger small">{{ $message }}</div> @enderror
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label small fw-semibold">Right Link Label</label>
+        <input type="text" name="announcement_cta" class="form-control form-control-sm" value="{{ old('announcement_cta', $settings['announcement_cta'] ?? 'Need Help?') }}" placeholder="Need Help?" style="border-color: #a1a1a1 !important;">
+        @error('announcement_cta') <div class="text-danger small">{{ $message }}</div> @enderror
+      </div>
+    </div>
+
+    <hr class="my-4">
     <h5 class="fw-bold mb-3"><i class="bi bi-share me-2 text-primary"></i>Social Media Links</h5>
 
     <div class="row">
