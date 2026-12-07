@@ -6475,3 +6475,4 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--brand-primary)
     /* 16px stops iPhones zooming in when a field is tapped */
     .qbco-input { font-size: 16px; }
 }
+.checkout-field-group .qbco-error:not(.hidden) { margin-bottom: 12px; }
