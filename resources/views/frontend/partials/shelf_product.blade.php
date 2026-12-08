@@ -24,13 +24,13 @@
         <div class="mlp-shoe-spot">
             <span class="mlp-contact" aria-hidden="true"></span>
             {{-- Prefer the AI cut-out made in the admin; otherwise storefront.js tries a plain-background cut-out --}}
-            <img src="{{ $product->cutout_image_url ?? $product->primary_image_url }}" alt="{{ $product->name }}" class="mlp-shoe" loading="lazy" decoding="async" data-mlp-cutout>
+            <img src="{{ \App\Support\WebImage::url($product->cutout_image_url ?? $product->primary_image_url, 600) }}" width="400" height="400" alt="{{ $product->name }}" class="mlp-shoe" loading="lazy" decoding="async" data-mlp-cutout>
         </div>
         <div class="mlp-plinth" aria-hidden="true">
             <span class="mlp-plinth-top"></span>
             <span class="mlp-plinth-front">
                 @if(!empty($boxLogoUrl))
-                    <img src="{{ $boxLogoUrl }}" alt="" class="mlp-plinth-logo" loading="lazy" decoding="async">
+                    <img src="{{ \App\Support\WebImage::url($boxLogoUrl, 240) }}" alt="" class="mlp-plinth-logo" loading="lazy" decoding="async">
                 @elseif(!empty($boxBrandName))
                     <span class="mlp-plinth-wordmark">{{ $boxBrandName }}</span>
                 @endif

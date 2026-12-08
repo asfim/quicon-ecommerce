@@ -50,7 +50,7 @@
 
             <a href="{{ route('home') }}" class="sh-logo sh-logo-desktop" data-dynamic-logo aria-label="{{ $siteName }}">
                 @if($hasCustomLogo && $logoUrl)
-                    <img src="{{ $logoUrl }}" alt="{{ $siteName }}" class="sh-logo-img" width="160" height="44" decoding="async">
+                    <img src="{{ \App\Support\WebImage::url($logoUrl, 320) }}" alt="{{ $siteName }}" class="sh-logo-img" width="160" height="44" decoding="async">
                 @else
                     <span class="sh-logo-wordmark">
                         <span class="sh-logo-crest" aria-hidden="true">{{ $logoInitial }}</span>
@@ -67,7 +67,7 @@
         <div class="sh-center">
             <a href="{{ route('home') }}" class="sh-logo sh-logo-mobile" data-dynamic-logo aria-label="{{ $siteName }}">
                 @if($hasCustomLogo && $logoUrl)
-                    <img src="{{ $logoUrl }}" alt="{{ $siteName }}" class="sh-logo-img" width="160" height="44" decoding="async">
+                    <img src="{{ \App\Support\WebImage::url($logoUrl, 320) }}" alt="{{ $siteName }}" class="sh-logo-img" width="160" height="44" decoding="async">
                 @else
                     <span class="sh-logo-wordmark is-compact">
                         <span class="sh-logo-crest" aria-hidden="true">{{ $logoInitial }}</span>
@@ -99,7 +99,7 @@
                                         $isCatActive = request()->routeIs('category.products') && (int) request()->route('id') === (int) $cat->id;
                                     @endphp
                                     <a href="{{ route('category.products', $cat->id) }}" class="sh-cat-card {{ $isCatActive ? 'is-active' : '' }}">
-                                        <img src="{{ $catThumb }}" alt="{{ $cat->name }}" class="sh-cat-thumb" width="32" height="32" loading="lazy" decoding="async">
+                                        <img src="{{ \App\Support\WebImage::url($catThumb, 96) }}" alt="{{ $cat->name }}" class="sh-cat-thumb" width="32" height="32" loading="lazy" decoding="async">
                                         <span class="sh-cat-name">{{ $cat->name }}</span>
                                     </a>
                                 @endforeach
@@ -232,7 +232,7 @@
         <div class="sh-drawer-head">
             <a href="{{ route('home') }}" class="sh-logo" data-dynamic-logo aria-label="{{ $siteName }}">
                 @if($hasCustomLogo && $logoUrl)
-                    <img src="{{ $logoUrl }}" alt="{{ $siteName }}" class="sh-logo-img" width="160" height="44" decoding="async">
+                    <img src="{{ \App\Support\WebImage::url($logoUrl, 320) }}" alt="{{ $siteName }}" class="sh-logo-img" width="160" height="44" decoding="async">
                 @else
                     <span class="sh-logo-wordmark is-compact">
                         <span class="sh-logo-crest" aria-hidden="true">{{ $logoInitial }}</span>
@@ -275,7 +275,7 @@
                                 $isCatActive = request()->routeIs('category.products') && (int) request()->route('id') === (int) $cat->id;
                             @endphp
                             <a href="{{ route('category.products', $cat->id) }}" class="sh-cat-card {{ $isCatActive ? 'is-active' : '' }}">
-                                <img src="{{ $catThumb }}" alt="{{ $cat->name }}" class="sh-cat-thumb">
+                                <img src="{{ \App\Support\WebImage::url($catThumb, 96) }}" alt="{{ $cat->name }}" class="sh-cat-thumb" width="32" height="32" loading="lazy" decoding="async">
                                 <span class="sh-cat-name">{{ $cat->name }}</span>
                             </a>
                         @endforeach

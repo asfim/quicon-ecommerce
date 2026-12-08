@@ -223,6 +223,7 @@
                                     $cleanSlidePath = strtolower((string) parse_url($slideUrl, PHP_URL_PATH));
                                     $isCutoutSlide = str_ends_with($cleanSlidePath, '.png') || str_contains($cleanSlidePath, '-cutout.') || str_contains($cleanSlidePath, '-hero.');
                                     $isTopAnchored = str_contains($cleanSlidePath, 'ribbon-cutout') || str_contains($cleanSlidePath, '-top-cutout.');
+                                    $slideUrl = \App\Support\WebImage::url($slideUrl, 900);
                                 @endphp
                                 <div
                                     class="mv-hero-hoodie-layer qb-hero-slide {{ $isCutoutSlide ? 'is-cutout' : 'is-editorial' }} {{ $isTopAnchored ? 'is-top-anchored' : '' }} {{ $slideIdx === 0 ? 'is-current' : ($slideIdx === 1 ? 'is-next' : 'is-hidden-right') }}"
@@ -258,7 +259,7 @@
                         >
                             <span class="qb-hero-next-thumb">
                                 <img
-                                    src="{{ $heroSlides[1] }}"
+                                    src="{{ \App\Support\WebImage::url($heroSlides[1], 900) }}"
                                     alt="Up next QuiconBD look"
                                     width="64"
                                     height="64"

@@ -11,7 +11,7 @@
             <div class="qb-footer-brand-col">
                 <a href="{{ route('home') }}" class="qb-footer-logo" aria-label="{{ $siteName }}">
                     @if($hasCustomLogo && $logoUrl)
-                        <img src="{{ $logoUrl }}" alt="{{ $siteName }}" class="qb-footer-logo-img" width="160" height="44" loading="lazy" decoding="async">
+                        <img src="{{ \App\Support\WebImage::url($logoUrl, 320) }}" alt="{{ $siteName }}" class="qb-footer-logo-img" width="160" height="44" loading="lazy" decoding="async">
                     @else
                         <span class="qb-footer-wordmark">
                             <span class="qb-footer-crest" aria-hidden="true">{{ $logoInitial }}</span>

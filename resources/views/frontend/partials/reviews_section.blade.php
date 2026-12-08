@@ -34,7 +34,7 @@
                                 <p class="qbr-text">{{ $testimonial->description }}</p>
                                 <div class="qbr-author">
                                     @if($testimonial->image_url)
-                                    <img src="{{ $testimonial->image_url }}" alt="" class="qbr-avatar" loading="lazy">
+                                    <img src="{{ \App\Support\WebImage::url($testimonial->image_url, 120) }}" width="48" height="48" alt="" class="qbr-avatar" loading="lazy">
                                     @else
                                     <span class="qbr-avatar" aria-hidden="true">{{ mb_substr($testimonial->name, 0, 1) }}</span>
                                     @endif

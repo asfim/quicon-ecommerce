@@ -2725,3 +2725,33 @@
         initCheckoutPage();
     });
 })();
+
+// Videos load only when they come near the screen, after the page itself has loaded.
+(function () {
+    const start = (video) => {
+        video.src = video.dataset.src;
+        video.removeAttribute('data-src');
+        video.play().catch(() => {});
+    };
+    const watch = () => {
+        const videos = document.querySelectorAll('video[data-lazy-video][data-src]');
+        if (!('IntersectionObserver' in window)) {
+            videos.forEach(start);
+            return;
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    observer.unobserve(entry.target);
+                    start(entry.target);
+                }
+            });
+        }, { rootMargin: '150px' });
+        videos.forEach((video) => observer.observe(video));
+    };
+    if (document.readyState === 'complete') {
+        watch();
+    } else {
+        window.addEventListener('load', watch, { once: true });
+    }
+})();

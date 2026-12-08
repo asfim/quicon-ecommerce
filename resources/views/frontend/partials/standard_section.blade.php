@@ -14,7 +14,7 @@
     <div class="qbs-panel">
         <div class="qbs-media">
             <div class="qbs-media-frame">
-                <img src="{{ $standardImage }}" alt="{{ $standardConfig['title'] }}" class="qbs-media-img" loading="lazy">
+                <img src="{{ \App\Support\WebImage::url($standardImage, 900) }}" alt="{{ $standardConfig['title'] }}" class="qbs-media-img" loading="lazy">
             </div>
 
         </div>

@@ -6,13 +6,14 @@
     @param string $catImage   Resolved image URL (falls back to the default image)
     @param string $mediaClass Existing card media class (e.g. mv-cat-card-img, cat-card-img)
 --}}
+@php($catImage = \App\Support\WebImage::url($catImage, 800))
 @if($category->displaysVideo())
     @if(!empty($category->image))
         <img src="{{ $catImage }}" alt="" class="cat-media-backdrop" aria-hidden="true" loading="lazy">
     @endif
-    <video src="{{ asset('storage/' . ltrim((string) $category->video, '/')) }}"
+    <video data-src="{{ asset('storage/' . ltrim((string) $category->video, '/')) }}"
            @if(!empty($category->image)) poster="{{ $catImage }}" @endif
-           class="{{ $mediaClass }} cat-media-fit" autoplay muted loop playsinline preload="metadata"
+           class="{{ $mediaClass }} cat-media-fit" muted loop playsinline preload="none" data-lazy-video
            aria-label="{{ $category->name }}"></video>
 @else
     <img src="{{ $catImage }}" alt="" class="cat-media-backdrop" aria-hidden="true" loading="lazy">
