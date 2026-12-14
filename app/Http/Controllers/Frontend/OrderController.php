@@ -7,13 +7,17 @@ use App\Models\BlockedIp;
 use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\ProductOrderLock;
 use App\Services\BizmationService;
 use App\Services\BulkSmsService;
 use App\Services\MetaCapiService;
 use App\Services\MultiCourierFraudService;
+use App\Services\ProductOrderLockService;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use Log;
@@ -21,7 +25,7 @@ use Raziul\Sslcommerz\Facades\Sslcommerz;
 
 class OrderController extends Controller
 {
-    public function store(Request $request): JsonResponse|RedirectResponse
+    public function store(Request $request, ProductOrderLockService $productOrderLocks): JsonResponse|RedirectResponse
     {
         $clientIp = $request->ip();
 
@@ -70,6 +74,15 @@ class OrderController extends Controller
             'items.*.variants' => 'nullable|array',
         ]);
 
+        // Early check (before fraud lookups): reject only items this customer ordered in the last 6 hours
+        $lockIdentity = $productOrderLocks->identityFor($request, $validated['customer_phone']);
+        $orderedProductIds = array_column($validated['items'], 'product_id');
+
+        $activeLocks = $productOrderLocks->activeLocks($lockIdentity, $orderedProductIds);
+        if ($activeLocks->isNotEmpty()) {
+            return $this->restrictedItemsResponse($productOrderLocks, $activeLocks);
+        }
+
         // Apply coupon if present
         $discountAmount = 0.00;
         $couponCode = null;
@@ -108,8 +121,8 @@ class OrderController extends Controller
         $utmCampaign = $validated['utm_campaign'] ?? session('utm_campaign');
         $utmContent = $validated['utm_content'] ?? session('utm_content');
 
-        // Create order in transaction
-        $order = DB::transaction(function () use ($validated, $couponCode, $discountAmount, $tax, $total, $clientIp, $isFraud, $fraudReason, $utmSource, $utmMedium, $utmCampaign, $utmContent) {
+        // Create order in transaction, serialised per customer and re-checking product locks inside the mutex
+        $createOrder = fn () => DB::transaction(function () use ($validated, $couponCode, $discountAmount, $tax, $total, $clientIp, $isFraud, $fraudReason, $utmSource, $utmMedium, $utmCampaign, $utmContent, $productOrderLocks, $lockIdentity) {
             $order = Order::create([
                 'user_id' => auth()->id(),
                 'ip_address' => $clientIp,
@@ -150,8 +163,27 @@ class OrderController extends Controller
                 ]);
             }
 
+            $productOrderLocks->lockOrderedProducts($order, $lockIdentity);
+
             return $order;
         });
+
+        try {
+            $order = $productOrderLocks->withCustomerMutex($lockIdentity, function () use ($productOrderLocks, $lockIdentity, $orderedProductIds, $createOrder) {
+                $activeLocks = $productOrderLocks->activeLocks($lockIdentity, $orderedProductIds);
+
+                return $activeLocks->isNotEmpty() ? $activeLocks : $createOrder();
+            });
+        } catch (LockTimeoutException) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Your previous order request is still being processed. Please wait a moment and try again.',
+            ], 429);
+        }
+
+        if (! $order instanceof Order) {
+            return $this->restrictedItemsResponse($productOrderLocks, $order);
+        }
 
         // Clear session UTM values after saving order and remember guest for Meta CAPI EMQ
         session()->forget(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']);
@@ -244,6 +276,41 @@ class OrderController extends Controller
                 'message' => 'An error occurred while processing your order. Please try again later.',
             ], 500);
         }
+    }
+
+    /**
+     * Active 6-hour product locks for the current customer, used by the cart, checkout and product pages.
+     */
+    public function productLocks(Request $request, ProductOrderLockService $productOrderLocks): JsonResponse
+    {
+        $validated = $request->validate([
+            'product_ids' => 'nullable|array|max:100',
+            'product_ids.*' => 'integer',
+            'phone' => 'nullable|string|max:20',
+        ]);
+
+        $identity = $productOrderLocks->identityFor($request, $validated['phone'] ?? null);
+        $locks = $productOrderLocks->activeLocks($identity, $validated['product_ids'] ?? []);
+
+        return response()->json([
+            'locks' => $productOrderLocks->present($locks),
+        ]);
+    }
+
+    /**
+     * @param  Collection<int, ProductOrderLock>  $activeLocks
+     */
+    private function restrictedItemsResponse(ProductOrderLockService $productOrderLocks, Collection $activeLocks): JsonResponse
+    {
+        $restricted = $productOrderLocks->present($activeLocks);
+        $names = collect($restricted)->pluck('product_name')->filter()->implode(', ');
+
+        return response()->json([
+            'success' => false,
+            'code' => 'products_locked',
+            'message' => ProductOrderLockService::MESSAGE.($names !== '' ? ' ('.$names.')' : ''),
+            'restricted_items' => $restricted,
+        ], 422);
     }
 
     public function invoice(string $invoiceNo): View

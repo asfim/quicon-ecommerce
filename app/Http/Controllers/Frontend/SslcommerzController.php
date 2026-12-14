@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Services\ProductOrderLockService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -44,7 +45,7 @@ class SslcommerzController extends Controller
     /**
      * Handle the failed payment callback.
      */
-    public function failure(Request $request): RedirectResponse
+    public function failure(Request $request, ProductOrderLockService $productOrderLocks): RedirectResponse
     {
         $tranId = $request->input('tran_id');
 
@@ -54,6 +55,7 @@ class SslcommerzController extends Controller
                 $order->update([
                     'payment_status' => 'failed',
                 ]);
+                $productOrderLocks->releaseOrder($order);
             }
         }
 
@@ -63,7 +65,7 @@ class SslcommerzController extends Controller
     /**
      * Handle the cancelled payment callback.
      */
-    public function cancel(Request $request): RedirectResponse
+    public function cancel(Request $request, ProductOrderLockService $productOrderLocks): RedirectResponse
     {
         $tranId = $request->input('tran_id');
 
@@ -73,6 +75,7 @@ class SslcommerzController extends Controller
                 $order->update([
                     'payment_status' => 'cancelled',
                 ]);
+                $productOrderLocks->releaseOrder($order);
             }
         }
 

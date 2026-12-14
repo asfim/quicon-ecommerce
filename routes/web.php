@@ -62,6 +62,9 @@ Route::get('/page/{slug}', [FrontendPageController::class, 'show'])->name('page.
 Route::get('/checkout', [HomeController::class, 'checkout'])->name('checkout');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::post('/order/place', [OrderController::class, 'store'])->name('order.store');
+Route::post('/order/product-locks', [OrderController::class, 'productLocks'])
+    ->middleware('throttle:60,1')
+    ->name('order.product-locks');
 Route::post('/coupon/apply', [CouponController::class, 'apply'])->name('coupon.apply');
 Route::get('/order/invoice/{invoiceNo}', [OrderController::class, 'invoice'])->name('order.invoice');
 

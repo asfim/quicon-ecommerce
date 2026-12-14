@@ -650,6 +650,119 @@
     }
 
     // ------------------------------------------
+    // Product re-order locks (6 hours after a successful order).
+    // The server decides; remaining time comes from the server clock, never the device clock.
+    // ------------------------------------------
+    const PRODUCT_LOCK_MESSAGE = 'You have already ordered this product. You can order it again after 6 hours.';
+    const productLocks = new Map(); // productId -> { productName, endsAt, message }
+
+    function applyProductLocks(locks) {
+        (locks || []).forEach((lock) => {
+            const productId = Number(lock.product_id);
+            const remainingSeconds = Number(lock.remaining_seconds || 0);
+            if (!productId) return;
+            if (remainingSeconds <= 0) {
+                productLocks.delete(productId);
+                return;
+            }
+            productLocks.set(productId, {
+                productName: lock.product_name || '',
+                endsAt: Date.now() + remainingSeconds * 1000,
+                message: lock.message || PRODUCT_LOCK_MESSAGE,
+            });
+        });
+    }
+
+    function fetchProductLocks(productIds, phone) {
+        const ids = [...new Set((productIds || []).map(Number).filter(Boolean))];
+        if (!ids.length || !CFG.productLocksUrl) return Promise.resolve([]);
+
+        return fetch(CFG.productLocksUrl, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+                'X-CSRF-TOKEN': CFG.csrfToken,
+            },
+            body: JSON.stringify({ product_ids: ids, phone: phone || null }),
+        })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+                if (!data) return [];
+                ids.forEach((id) => productLocks.delete(id));
+                applyProductLocks(data.locks);
+                return data.locks || [];
+            })
+            .catch(() => []);
+    }
+
+    function getProductLock(productId) {
+        const id = Number(productId);
+        const lock = productLocks.get(id);
+        if (!lock) return null;
+        if (lock.endsAt <= Date.now()) {
+            productLocks.delete(id);
+            return null;
+        }
+        return lock;
+    }
+
+    function formatLockRemaining(ms) {
+        const total = Math.max(0, Math.ceil(ms / 1000));
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${Math.floor(total / 3600)}h ${pad(Math.floor((total % 3600) / 60))}m ${pad(total % 60)}s`;
+    }
+
+    function productLockNoticeHtml(productId, options) {
+        const lock = getProductLock(productId);
+        if (!lock) return '';
+        const opts = options || {};
+        const name = opts.productName || lock.productName;
+        return `
+            <div class="qb-lock-notice">
+                ${name ? `<strong>${escapeHtml(name)} — temporarily unavailable</strong>` : ''}
+                <p>${escapeHtml(lock.message)}</p>
+                <span class="qb-lock-timer">⏳ Available again in <span data-lock-countdown="${Number(productId)}">${formatLockRemaining(lock.endsAt - Date.now())}</span></span>
+                ${opts.removeKey ? `<div><button type="button" class="qb-lock-remove" data-lock-remove="${escapeHtml(opts.removeKey)}">Remove from bag</button></div>` : ''}
+            </div>
+        `;
+    }
+
+    function removeCartItemByKey(key) {
+        saveCart(getCart().filter((item) => String(item.key) !== String(key)));
+    }
+
+    let productLockTickerStarted = false;
+    function startProductLockCountdowns() {
+        if (productLockTickerStarted) return;
+        productLockTickerStarted = true;
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-lock-remove]');
+            if (!btn) return;
+            removeCartItemByKey(btn.dataset.lockRemove);
+            showToast('Removed from bag');
+        });
+
+        setInterval(() => {
+            let anyExpired = false;
+            document.querySelectorAll('[data-lock-countdown]').forEach((el) => {
+                const lock = getProductLock(el.dataset.lockCountdown);
+                if (!lock) {
+                    anyExpired = true;
+                    el.textContent = formatLockRemaining(0);
+                    return;
+                }
+                el.textContent = formatLockRemaining(lock.endsAt - Date.now());
+            });
+            if (anyExpired) {
+                window.dispatchEvent(new CustomEvent('quicon:product-locks-changed'));
+            }
+        }, 1000);
+    }
+
+    // ------------------------------------------
     // 1. Mobile Navigation Drawer & Live Search
     // ------------------------------------------
     function initNavbar() {
@@ -1698,7 +1811,7 @@
                 addToCartItem(item, false);
                 const pdTrack = window.MARVIQUE_PAGE_TRACKING?.product;
                 trackAddToCart(pdTrack?.id || item.id, item.name, pdTrack?.category || 'Menswear', item.price, item.quantity);
-                showToast('Added to bag');
+                showToast(getProductLock(item.id) ? 'Added to bag — already ordered, available again soon' : 'Added to bag');
             });
         });
 
@@ -1710,38 +1823,28 @@
                 addToCartItem(item, true);
                 const pdTrack = window.MARVIQUE_PAGE_TRACKING?.product;
                 trackAddToCart(pdTrack?.id || item.id, item.name, pdTrack?.category || 'Menswear', item.price, item.quantity);
+                if (getProductLock(item.id)) {
+                    showToast('Added to bag — you already ordered this in the last 6 hours');
+                    if (lockNoticeEl) lockNoticeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
                 window.location.href = CFG.checkoutUrl;
             });
         });
 
-        // Customer Reviews Load More / Show Less
-        const toggleReviewsBtn = document.getElementById('pd-toggle-reviews-btn');
-        if (toggleReviewsBtn) {
-            const reviewItems = Array.from(document.querySelectorAll('#pd-reviews-list [data-review-item]'));
-            const initialLimit = parseInt(toggleReviewsBtn.dataset.initialLimit || '5', 10) || 5;
-            const step = parseInt(toggleReviewsBtn.dataset.step || '5', 10) || 5;
-            let visibleCount = initialLimit;
-
-            const syncReviewToggle = () => {
-                reviewItems.forEach((el, idx) => {
-                    el.classList.toggle('hidden', idx >= visibleCount);
-                });
-                const remaining = reviewItems.length - visibleCount;
-                if (remaining > 0) {
-                    toggleReviewsBtn.textContent = `Show More Reviews (${remaining} more)`;
-                } else {
-                    toggleReviewsBtn.textContent = 'Show Less Reviews';
-                }
-            };
-
-            toggleReviewsBtn.addEventListener('click', () => {
-                if (visibleCount < reviewItems.length) {
-                    visibleCount = Math.min(reviewItems.length, visibleCount + step);
-                } else {
-                    visibleCount = initialLimit;
-                }
-                syncReviewToggle();
-            });
+        // 6-hour re-order lock notice for this product
+        const lockNoticeEl = document.getElementById('pd-order-lock-notice');
+        const pageProductId = Number(root.dataset.productId);
+        function renderProductLockNotice() {
+            if (!lockNoticeEl) return;
+            const html = productLockNoticeHtml(pageProductId);
+            lockNoticeEl.innerHTML = html;
+            lockNoticeEl.hidden = html === '';
+        }
+        if (lockNoticeEl && pageProductId) {
+            startProductLockCountdowns();
+            fetchProductLocks([pageProductId]).then(renderProductLockNotice);
+            window.addEventListener('quicon:product-locks-changed', renderProductLockNotice);
         }
     }
 
@@ -1772,7 +1875,9 @@
             itemsList.innerHTML = cart
                 .map((item, idx) => {
                     const lineTotal = Number(item.price) * Number(item.quantity);
-                    subtotal += lineTotal;
+                    const isLocked = Boolean(getProductLock(item.id));
+                    if (!isLocked) subtotal += lineTotal;
+                    const lockHtml = isLocked ? productLockNoticeHtml(item.id, { productName: item.name, removeKey: item.key }) : '';
 
                     const attrsHtml =
                         item.attributes && Object.keys(item.attributes).length
@@ -1787,7 +1892,8 @@
                             : '';
 
                     return `
-                    <div class="p-4 md:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="p-4 md:p-6">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${isLocked ? 'qb-lock-item-muted' : ''}">
                         <div class="flex items-center space-x-4">
                             <div class="w-20 h-24 bg-stone-50 shrink-0 overflow-hidden border border-stone-100">
                                 <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover mix-blend-multiply">
@@ -1811,6 +1917,8 @@
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                             </button>
                         </div>
+                    </div>
+                    ${lockHtml}
                     </div>
                 `;
                 })
@@ -1877,6 +1985,11 @@
 
         renderCart();
         window.addEventListener('marvique:cart-updated', renderCart);
+
+        // Mark items this customer ordered within the last 6 hours (re-checked on every visit/refresh)
+        startProductLockCountdowns();
+        fetchProductLocks(getCart().map((item) => item.id)).then(renderCart);
+        window.addEventListener('quicon:product-locks-changed', renderCart);
     }
 
     // ------------------------------------------
@@ -1903,23 +2016,71 @@
         const couponLabel = document.getElementById('checkout-coupon-label');
         const discountEl = document.getElementById('checkout-discount');
 
-        const cart = getCart();
-        if (!cart.length) {
+        const restrictedBox = document.getElementById('checkout-restricted-items');
+        const submitBtnDefaultText = submitBtn ? submitBtn.textContent : 'Confirm Order (COD)';
+
+        if (!getCart().length) {
             form.classList.add('hidden');
             if (emptyBox) emptyBox.classList.remove('hidden');
             return;
         }
 
-        const hasFreeShipping = cart.some((item) => item.freeShipping);
-        const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
+        // `cart` holds only the items eligible for this order; items the customer
+        // ordered in the last 6 hours are listed separately and excluded from totals.
+        let cart = [];
+        let hasFreeShipping = false;
+        let subtotal = 0;
         let appliedCoupon = null;
         let discountAmount = 0;
 
-        if (freeBanner) {
-            freeBanner.classList.toggle('hidden', !hasFreeShipping);
+        function renderCheckoutItems() {
+            const fullCart = getCart();
+            if (!fullCart.length) {
+                form.classList.add('hidden');
+                if (emptyBox) emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            cart = fullCart.filter((item) => !getProductLock(item.id));
+            const restrictedItems = fullCart.filter((item) => getProductLock(item.id));
+
+            const newSubtotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
+            if (appliedCoupon && newSubtotal !== subtotal) {
+                appliedCoupon = null;
+                discountAmount = 0;
+                if (couponMsg) {
+                    couponMsg.className = 'text-[10px] font-bold mt-1.5 text-rose-600';
+                    couponMsg.textContent = 'Your order items changed — please apply the coupon again.';
+                }
+            }
+            subtotal = newSubtotal;
+            hasFreeShipping = cart.some((item) => item.freeShipping);
+
+            if (freeBanner) {
+                freeBanner.classList.toggle('hidden', !hasFreeShipping);
+            }
+
+            if (restrictedBox) {
+                restrictedBox.hidden = restrictedItems.length === 0;
+                restrictedBox.innerHTML = restrictedItems.length
+                    ? `<p class="qb-lock-list-title">${restrictedItems.length === 1 ? 'This item is' : 'These items are'} not included in this order:</p>` +
+                      restrictedItems
+                          .map((item) => productLockNoticeHtml(item.id, { productName: item.name, removeKey: item.key }))
+                          .join('')
+                    : '';
+            }
+
+            if (submitBtn && !submittingFinalOrder) {
+                submitBtn.disabled = cart.length === 0;
+                submitBtn.textContent = cart.length === 0 ? 'No items available to order' : submitBtnDefaultText;
+            }
+
+            renderEligibleItems();
+            updateTotals();
         }
 
-        if (itemsBox) {
+        function renderEligibleItems() {
+            if (!itemsBox) return;
             itemsBox.innerHTML = cart
                 .map((item) => {
                     const attrsText = Object.entries(item.attributes || {})
@@ -1980,13 +2141,39 @@
                 syncCheckoutGuestAndBizmation();
             });
         }
-        updateTotals();
 
         // Real-Time Guest Phone -> Meta AddPaymentInfo + BizMation Failed/Incomplete Order Sync
         let submittingFinalOrder = false;
         let lastBizmationSig = null;
         let guestPhoneTracked = false;
         let syncDebounce = null;
+
+        // Render, then check every bag item against the customer's active 6-hour product locks.
+        // Re-checked with the phone number once entered, so the same customer is recognised on any device.
+        const checkoutPhoneInput = document.getElementById('chk_guest_phone');
+        let lastLockPhone = null;
+        function refreshCheckoutLocks() {
+            const phone = checkoutPhoneInput ? normalizeBdPhone11(checkoutPhoneInput.value) : null;
+            lastLockPhone = phone || null;
+            return fetchProductLocks(getCart().map((item) => item.id), phone).then(renderCheckoutItems);
+        }
+
+        renderCheckoutItems();
+        startProductLockCountdowns();
+        refreshCheckoutLocks();
+        window.addEventListener('quicon:product-locks-changed', renderCheckoutItems);
+        window.addEventListener('marvique:cart-updated', renderCheckoutItems);
+        if (checkoutPhoneInput) {
+            const onPhoneChange = () => {
+                const phone = normalizeBdPhone11(checkoutPhoneInput.value);
+                if (phone && phone !== lastLockPhone) refreshCheckoutLocks();
+            };
+            checkoutPhoneInput.addEventListener('blur', onPhoneChange);
+            checkoutPhoneInput.addEventListener('input', () => {
+                clearTimeout(checkoutPhoneInput._lockDebounce);
+                checkoutPhoneInput._lockDebounce = setTimeout(onPhoneChange, 700);
+            });
+        }
 
         function syncCheckoutGuestAndBizmation() {
             const nameInput = document.getElementById('chk_guest_name');
@@ -2166,6 +2353,14 @@
                 return;
             }
 
+            if (!cart.length) {
+                if (globalError) {
+                    globalError.textContent = 'None of the items in your bag can be ordered right now. ' + PRODUCT_LOCK_MESSAGE;
+                    globalError.classList.remove('hidden');
+                }
+                return;
+            }
+
             submittingFinalOrder = true;
             const { shipping, total } = updateTotals();
             const cityVal = citySelect ? citySelect.value : 'Dhaka';
@@ -2217,9 +2412,22 @@
                 .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
                 .then(({ ok, data }) => {
                     if (ok && data.success) {
-                        saveCart([]);
+                        // Keep only the items that were held back by a 6-hour lock
+                        saveCart(getCart().filter((item) => getProductLock(item.id)));
                         window.location.href = data.redirect;
                     } else {
+                        submittingFinalOrder = false;
+                        if (data.code === 'products_locked') {
+                            applyProductLocks(data.restricted_items);
+                            renderCheckoutItems();
+                            if (globalError) {
+                                globalError.textContent =
+                                    data.message + (cart.length ? ' It has been removed from this order — please confirm again for the remaining items.' : '');
+                                globalError.classList.remove('hidden');
+                                globalError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                            return;
+                        }
                         const errMsg =
                             data.message ||
                             (data.errors ? Object.values(data.errors).flat()[0] : 'Failed to place order. Please check your details.');

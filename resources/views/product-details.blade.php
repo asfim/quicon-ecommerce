@@ -276,6 +276,8 @@
                 <div class="pd-actions-block mt-4 border-t border-stone-100 pt-5">
                     <div id="pd-error-alert" class="hidden text-rose-600 text-xs font-bold mb-3 bg-rose-50 p-2.5 border border-rose-100"></div>
 
+                    <div id="pd-order-lock-notice" role="status" hidden></div>
+
                     @if($inStock)
                         <div class="pd-inline-actions flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
                             <div class="pd-qty-box flex items-center h-12 w-full sm:w-28 bg-white shrink-0">

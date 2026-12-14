@@ -6476,3 +6476,17 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--brand-primary)
     .qbco-input { font-size: 16px; }
 }
 .checkout-field-group .qbco-error:not(.hidden) { margin-bottom: 12px; }
+
+/* ── 6-hour product re-order lock notices (cart, checkout, product page) ── */
+.qb-lock-notice { margin: 10px 0 14px; padding: 12px 14px; border: 1px solid #FDA4AF; border-radius: 12px; background: #FFF1F2; color: #9F1239; font-size: 12px; line-height: 1.5; }
+.qb-lock-notice[hidden] { display: none; }
+.qb-lock-notice strong { display: block; font-size: 12px; font-weight: 800; color: #881337; }
+.qb-lock-notice p { margin: 2px 0 0; }
+.qb-lock-timer { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 3px 9px; border-radius: 999px; background: #fff; border: 1px solid #FDA4AF; font-weight: 800; font-variant-numeric: tabular-nums; color: #BE123C; }
+.qb-lock-remove { margin-top: 8px; display: inline-block; padding: 5px 12px; border: 1px solid #BE123C; border-radius: 999px; background: #fff; color: #BE123C; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+.qb-lock-remove:hover { background: #BE123C; color: #fff; }
+.qb-lock-item-muted { opacity: .55; }
+.qb-lock-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.qb-lock-list[hidden] { display: none; }
+.qb-lock-list-title { font-size: 12px; font-weight: 800; color: #881337; }
+.qb-lock-list .qb-lock-notice { margin: 0; }

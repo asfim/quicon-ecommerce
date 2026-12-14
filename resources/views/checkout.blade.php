@@ -79,6 +79,8 @@
                         <div id="checkout-free-shipping-banner" class="hidden qbco-free">🎉 You unlocked Free Delivery on this order!</div>
 
                         <!-- Cart Items -->
+                        <div id="checkout-restricted-items" class="qb-lock-list" role="alert" hidden></div>
+
                         <div id="checkout-items-list" class="qbco-items custom-scroll"></div>
 
                         <div class="qbco-coupon">
