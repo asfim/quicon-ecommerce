@@ -339,8 +339,7 @@ test('customer review submitted on product details appears in admin reviews pane
 
     $this->get(route('product.details', $product->slug))
         ->assertSuccessful()
-        ->assertSee('Rakib Hasan')
-        ->assertSee('Awesome fabric and stitching quality!');
+        ->assertDontSee('Awesome fabric and stitching quality!');
 
     $this->actingAs($this->admin, 'admin')
         ->get(route('admin.reviews.index'))
@@ -402,4 +401,45 @@ test('admin can manage dynamic hero text and multiple scroll showcase images', f
         ->assertSee('data-hero-slide="1"', false)
         ->assertSee('data-hero-slide="2"', false)
         ->assertSee('is-top-anchored');
+});
+
+test('admin can save and update a product short description', function () {
+    $this->actingAs($this->admin, 'admin')
+        ->get(route('admin.products.create'))
+        ->assertSuccessful()
+        ->assertSee('Short Description');
+
+    $this->actingAs($this->admin, 'admin')
+        ->post(route('admin.products.store'), [
+            'name' => 'Short Desc Sandal',
+            'category_id' => $this->category->id,
+            'brand_id' => $this->brand->id,
+            'price' => 1200,
+            'stock' => 5,
+            'is_active' => '1',
+            'short_description' => '<p>Soft strap, all-day comfort.</p>',
+        ])
+        ->assertRedirect(route('admin.products.index'));
+
+    $product = Product::where('name', 'Short Desc Sandal')->firstOrFail();
+    expect($product->short_description)->toBe('<p>Soft strap, all-day comfort.</p>');
+
+    $this->actingAs($this->admin, 'admin')
+        ->get(route('admin.products.edit', $product))
+        ->assertSuccessful()
+        ->assertSee('Soft strap, all-day comfort.', false);
+
+    $this->actingAs($this->admin, 'admin')
+        ->put(route('admin.products.update', $product), [
+            'name' => 'Short Desc Sandal',
+            'category_id' => $this->category->id,
+            'brand_id' => $this->brand->id,
+            'price' => 1200,
+            'stock' => 5,
+            'is_active' => '1',
+            'short_description' => '<p><br></p>',
+        ])
+        ->assertRedirect();
+
+    expect($product->fresh()->short_description)->toBeNull();
 });

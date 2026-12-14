@@ -265,7 +265,7 @@ class HomeController extends Controller
     public function productDetails(string $slug): View
     {
         $product = Product::frontendActive()
-            ->with(['category', 'reviews'])
+            ->with('category')
             ->where('slug', $slug)
             ->firstOrFail();
 

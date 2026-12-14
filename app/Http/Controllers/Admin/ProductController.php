@@ -114,6 +114,7 @@ class ProductController extends Controller implements HasMiddleware
             'is_active' => 'boolean',
             'is_new_arrival' => 'boolean',
             'variants' => 'nullable|array',
+            'short_description' => 'nullable|string|max:5000',
             'description' => 'nullable|string',
             'specifications' => 'nullable|array',
             'specifications.*.label' => 'nullable|string|max:255',
@@ -172,6 +173,7 @@ class ProductController extends Controller implements HasMiddleware
         unset($validated['video_file']);
         $validated['youtube_url'] = trim((string) $request->input('youtube_url', '')) ?: null;
         $validated['description'] = $request->input('description');
+        $validated['short_description'] = $this->normalizeRichText($validated['short_description'] ?? null);
         $validated['specifications'] = $request->input('specifications') ? array_values(array_filter($request->input('specifications'), fn ($s) => ! empty($s['label']))) : null;
         $validated['size_chart'] = $this->sanitizeSizeChart($request->input('size_chart'));
 
@@ -229,6 +231,7 @@ class ProductController extends Controller implements HasMiddleware
             'is_active' => 'boolean',
             'is_new_arrival' => 'boolean',
             'variants' => 'nullable|array',
+            'short_description' => 'nullable|string|max:5000',
             'description' => 'nullable|string',
             'specifications' => 'nullable|array',
             'specifications.*.label' => 'nullable|string|max:255',
@@ -337,6 +340,7 @@ class ProductController extends Controller implements HasMiddleware
         $validated['youtube_url'] = trim((string) $request->input('youtube_url', '')) ?: null;
 
         $validated['description'] = $request->input('description');
+        $validated['short_description'] = $this->normalizeRichText($validated['short_description'] ?? null);
         $validated['specifications'] = $request->input('specifications') ? array_values(array_filter($request->input('specifications'), fn ($s) => ! empty($s['label']))) : null;
         $validated['size_chart'] = $this->sanitizeSizeChart($request->input('size_chart'));
 
@@ -430,6 +434,16 @@ class ProductController extends Controller implements HasMiddleware
             'is_new_arrival' => $product->is_new_arrival,
             'message' => $product->is_new_arrival ? 'Product marked as new arrival.' : 'Product removed from new arrivals.',
         ]);
+    }
+
+    /**
+     * Treat an empty editor value (e.g. "<p><br></p>") as no content.
+     */
+    private function normalizeRichText(?string $html): ?string
+    {
+        $text = trim(str_replace(['&nbsp;', "\u{00A0}"], ' ', strip_tags((string) $html)));
+
+        return $text === '' ? null : trim((string) $html);
     }
 
     /**

@@ -235,6 +235,18 @@
 
     <hr>
     <div class="d-flex align-items-center justify-content-between mb-3">
+      <h5 class="fw-bold mb-0"><i class="bi bi-text-paragraph me-2 text-primary"></i>Short Description</h5>
+    </div>
+    <div class="card border-0 shadow-sm rounded-4 mb-3">
+      <div class="card-body p-4">
+        <div id="short-description-editor" style="min-height: 100px; border-radius: 8px;">{!! old('short_description', $product->short_description) !!}</div>
+        <input type="hidden" name="short_description" id="short-description-input" value="{{ old('short_description', $product->short_description) }}">
+        <small class="text-muted d-block mt-2">Shown beside the price on the product page.</small>
+      </div>
+    </div>
+
+    <hr>
+    <div class="d-flex align-items-center justify-content-between mb-3">
       <h5 class="fw-bold mb-0"><i class="bi bi-card-text me-2 text-primary"></i>Description</h5>
     </div>
     <div class="card border-0 shadow-sm rounded-4 mb-3">
@@ -605,10 +617,22 @@
       ]
     }
   });
+  const shortDescriptionQuill = new Quill('#short-description-editor', {
+    theme: 'snow',
+    placeholder: 'Write a short summary (key highlights)...',
+    modules: {
+      toolbar: [
+        ['bold', 'italic', 'underline'],
+        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+        ['clean']
+      ]
+    }
+  });
   const productFormEl = document.getElementById('productForm');
   if (productFormEl) {
     productFormEl.addEventListener('submit', function() {
       document.getElementById('description-input').value = quill.root.innerHTML;
+      document.getElementById('short-description-input').value = shortDescriptionQuill.root.innerHTML;
     });
   }
 
