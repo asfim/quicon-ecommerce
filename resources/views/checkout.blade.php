@@ -19,7 +19,7 @@
         <div id="checkout-global-error" class="hidden qbco-alert" role="alert"></div>
 
         <!-- CHECKOUT FORM -->
-        <form id="checkout-form" method="POST" action="{{ route('order.store') }}" novalidate>
+        <form id="qc-checkout-order" method="POST" action="{{ route('order.store') }}" novalidate>
             @csrf
             <div class="qbco-layout">
                 <div class="qbco-main">
@@ -99,7 +99,7 @@
                             <div class="qbco-total"><span>Total</span><span id="checkout-total">৳0</span></div>
                         </div>
 
-                        <button type="submit" id="checkout-submit-btn" class="qbco-submit">Confirm Order (COD)</button>
+                        <button type="submit" id="qc-order-confirm" class="qbco-confirm">Confirm Order (COD)</button>
                         <p class="qbco-terms">By placing this order, you agree to our terms &amp; conditions.</p>
 
                         <ul class="qbco-trust">

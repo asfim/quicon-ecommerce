@@ -318,6 +318,32 @@ class OrderController extends Controller
         $order = Order::where('invoice_no', $invoiceNo)->firstOrFail();
         $order->load('items');
 
-        return view('invoice', compact('order'));
+        $trackPurchase = $this->claimPurchaseTracking($order);
+
+        if ($trackPurchase) {
+            // The browser Pixel sends the same event with the same event ID, so Meta counts it once.
+            defer(fn () => MetaCapiService::sendPurchase($order));
+        }
+
+        return view('invoice', compact('order', 'trackPurchase'));
+    }
+
+    /**
+     * The Purchase event is sent once per order, from the thank-you page, and only for
+     * cash-on-delivery orders or online orders that are paid. Atomic so two tabs cannot both send it.
+     */
+    private function claimPurchaseTracking(Order $order): bool
+    {
+        if ($order->purchase_tracked_at !== null) {
+            return false;
+        }
+
+        if ($order->payment_method !== 'cod' && $order->payment_status !== 'paid') {
+            return false;
+        }
+
+        return Order::whereKey($order->id)
+            ->whereNull('purchase_tracked_at')
+            ->update(['purchase_tracked_at' => now()]) === 1;
     }
 }

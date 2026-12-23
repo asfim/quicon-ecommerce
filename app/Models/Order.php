@@ -119,6 +119,7 @@ class Order extends Model
     {
         return [
             'is_fraud' => 'boolean',
+            'purchase_tracked_at' => 'datetime',
         ];
     }
 

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\MarketingSetting;
+use App\Models\Order;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -178,6 +179,49 @@ class MetaCapiService
         }
 
         return $userData;
+    }
+
+    public static function purchaseEventId(Order $order): string
+    {
+        return 'pur_'.$order->invoice_no;
+    }
+
+    /**
+     * Server-side Purchase for an order, built from the stored order so the value cannot be altered in the browser.
+     *
+     * @return array<string, mixed>
+     */
+    public static function sendPurchase(Order $order): array
+    {
+        $order->loadMissing('items');
+
+        $contents = $order->items->map(fn ($item) => [
+            'id' => (string) ($item->product_id ?? $item->id),
+            'quantity' => max(1, (int) $item->quantity),
+            'item_price' => round((float) $item->price, 2),
+        ])->values()->all();
+
+        return self::sendEvent(
+            eventName: 'Purchase',
+            customData: [
+                'order_id' => (string) $order->invoice_no,
+                'content_name' => $order->items->pluck('product_name')->implode(', '),
+                'content_ids' => array_values(array_unique(array_column($contents, 'id'))),
+                'content_type' => 'product',
+                'contents' => $contents,
+                'value' => (float) $order->total,
+                'currency' => 'BDT',
+                'num_items' => (int) array_sum(array_column($contents, 'quantity')),
+            ],
+            eventId: self::purchaseEventId($order),
+            customerData: array_filter([
+                'name' => $order->customer_name,
+                'phone' => self::normalizeBdPhone($order->customer_phone),
+                'email' => $order->user?->email,
+                'city' => $order->shipping_method === 'inside_dhaka' ? 'dhaka' : 'outside dhaka',
+            ]),
+            sourceUrl: route('order.invoice', $order->invoice_no),
+        );
     }
 
     /**

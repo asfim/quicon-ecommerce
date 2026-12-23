@@ -149,7 +149,8 @@
     window.MARVIQUE_PAGE_TRACKING = {
         page: 'order_success',
         pvEventId: @json('pv_ty_' . $order->invoice_no . '_' . time()),
-        purchaseEventId: @json('pur_' . $order->invoice_no),
+        trackPurchase: @json($trackPurchase ?? false),
+        purchaseEventId: @json(\App\Services\MetaCapiService::purchaseEventId($order)),
         customerInfo: {
             name: @json($rawName),
             fn: @json($firstName),

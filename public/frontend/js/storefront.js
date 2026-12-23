@@ -73,6 +73,11 @@
                 s.parentNode.insertBefore(t, s);
             })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
         }
+        // Stop Meta from guessing events from button clicks (e.g. counting the order button as a Purchase).
+        if (!window.__marviquePixelAutoConfigOff) {
+            window.__marviquePixelAutoConfigOff = true;
+            window.fbq('set', 'autoConfig', false, MKT.pixelId);
+        }
         if (advancedMatching) {
             window.fbq('init', MKT.pixelId, advancedMatching);
         } else if (!window.__marviquePixelInited) {
@@ -107,7 +112,7 @@
             window.dataLayer.push(dlPayload);
         }
 
-        if (MKT.capiEnabled && MKT.capiUrl && MKT.pixelId) {
+        if (MKT.capiEnabled && MKT.capiUrl && MKT.pixelId && !opts.serverSent) {
             fetch(MKT.capiUrl, {
                 method: 'POST',
                 keepalive: true,
@@ -324,6 +329,9 @@
                 const c = pageData.customerInfo || {};
                 trackEvent('PageView', pageData.pvEventId, {}, { customerData: c });
 
+                // The server decides: once per order, and only when it is COD or paid.
+                if (!pageData.trackPurchase) return;
+
                 const storageKey = 'marvique_purchased_' + o.orderNumber;
                 let alreadyTracked = false;
                 try {
@@ -348,12 +356,7 @@
                         num_items: Number(o.numItems),
                     },
                     {
-                        customerData: {
-                            name: c.name,
-                            phone: c.phone,
-                            email: c.email,
-                            city: c.city,
-                        },
+                        serverSent: true,
                         dlEventName: 'purchase',
                         dlUserData: {
                             customer_name: c.name,
@@ -1996,7 +1999,7 @@
     // 6. Checkout Page (Real Laravel Order + Coupon Submission)
     // ------------------------------------------
     function initCheckoutPage() {
-        const form = document.getElementById('checkout-form');
+        const form = document.getElementById('qc-checkout-order');
         if (!form) return;
 
         const itemsBox = document.getElementById('checkout-items-list');
@@ -2007,7 +2010,7 @@
         const citySelect = document.getElementById('chk_guest_city');
         const emptyBox = document.getElementById('checkout-empty-state');
         const globalError = document.getElementById('checkout-global-error');
-        const submitBtn = document.getElementById('checkout-submit-btn');
+        const submitBtn = document.getElementById('qc-order-confirm');
 
         const couponInput = document.getElementById('checkout-coupon-input');
         const applyCouponBtn = document.getElementById('checkout-apply-coupon');
